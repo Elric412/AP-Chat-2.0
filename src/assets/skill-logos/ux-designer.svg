@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+  <title>UX Designer</title>
+  <defs>
+    <linearGradient id="skux-lg1" gradientUnits="userSpaceOnUse" x1="7" y1="7" x2="38" y2="38">
+      <stop offset="0" stop-color="#fecdd3"/>
+      <stop offset="0.45" stop-color="#f43f5e"/>
+      <stop offset="1" stop-color="#be123c"/>
+    </linearGradient>
+    <radialGradient id="skux-rg2" gradientUnits="userSpaceOnUse" cx="21.3" cy="21.3" r="8.2">
+      <stop offset="0" stop-color="#ffe4e6" stop-opacity="0.92"/>
+      <stop offset="0.6" stop-color="#fb7185" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f43f5e" stop-opacity="0.14"/>
+    </radialGradient>
+    <linearGradient id="skux-lg3" gradientUnits="userSpaceOnUse" x1="19.8" y1="19.8" x2="25.8" y2="25.8">
+      <stop offset="0" stop-color="#fff1f2"/>
+      <stop offset="1" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="skux-lg4" gradientUnits="userSpaceOnUse" x1="25.2" y1="25.2" x2="38" y2="55.4">
+      <stop offset="0" stop-color="#f43f5e"/>
+      <stop offset="0.55" stop-color="#e11d48"/>
+      <stop offset="1" stop-color="#9f1239"/>
+    </linearGradient>
+    <clipPath id="skux-clip5" clipPathUnits="userSpaceOnUse">
+      <path d="M27.93 26.36L48.7 35.16A2.34 2.34 0 0 1 48.3 39.6L42.31 40.95A1.8 1.8 0 0 0 40.95 42.31L39.6 48.3A2.34 2.34 0 0 1 35.16 48.7L26.36 27.93A1.2 1.2 0 0 1 27.93 26.36Z"/>
+    </clipPath>
+    <linearGradient id="skux-lg6" gradientUnits="userSpaceOnUse" x1="25.2" y1="25.2" x2="55.4" y2="38">
+      <stop offset="0" stop-color="#fff1f2"/>
+      <stop offset="0.4" stop-color="#fda4af"/>
+      <stop offset="1" stop-color="#fb7185"/>
+    </linearGradient>
+  </defs>
+  <path d="M24.97 38.25A15.6 15.6 0 1 1 38.25 24.97A2.2 2.2 0 0 1 33.89 24.36A11.2 11.2 0 1 0 24.36 33.89A2.2 2.2 0 0 1 24.97 38.25Z" fill="url(#skux-lg1)"/>
+  <circle cx="22.8" cy="22.8" r="7.5" fill="url(#skux-rg2)"/>
+  <circle cx="22.8" cy="22.8" r="3.9" fill="url(#skux-lg3)"/>
+  <path d="M27.93 26.36L48.7 35.16A2.34 2.34 0 0 1 48.3 39.6L42.31 40.95A1.8 1.8 0 0 0 40.95 42.31L39.6 48.3A2.34 2.34 0 0 1 35.16 48.7L26.36 27.93A1.2 1.2 0 0 1 27.93 26.36Z" transform="translate(0 1.8)" fill="#4c0519" fill-opacity="0.38"/>
+  <path d="M27.93 26.36L48.7 35.16A2.34 2.34 0 0 1 48.3 39.6L42.31 40.95A1.8 1.8 0 0 0 40.95 42.31L39.6 48.3A2.34 2.34 0 0 1 35.16 48.7L26.36 27.93A1.2 1.2 0 0 1 27.93 26.36Z" fill="url(#skux-lg4)"/>
+  <path d="M25.2 25.2L55.4 38L41.2 41.2Z" clip-path="url(#skux-clip5)" fill="url(#skux-lg6)"/>
+  <path d="M26.599999999999998 26.599999999999998L40.6 40.6" fill="none" stroke="#ffffff" stroke-width="0.95" stroke-opacity="0.55" stroke-linecap="round"/>
+</svg>

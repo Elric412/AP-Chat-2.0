@@ -395,7 +395,7 @@ export function SkillEditor({
                     aria-expanded={iconPickerOpen}
                     aria-haspopup="listbox"
                   >
-                    <SkillIcon icon={icon} size={18} framed className={styles.iconTriggerWell} />
+                    <SkillIcon icon={icon} size={22} framed className={styles.iconTriggerWell} />
                   </button>
                   {iconPickerOpen && (
                     <div
@@ -420,7 +420,7 @@ export function SkillEditor({
                               setIconPickerOpen(false);
                             }}
                           >
-                            <SkillIcon icon={preset.id} size={18} framed />
+                            <SkillIcon icon={preset.id} size={22} framed />
                           </button>
                         );
                       })}

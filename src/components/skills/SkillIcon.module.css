@@ -16,6 +16,11 @@
     transform var(--duration-fast) var(--ease-silk);
 }
 
+.well[data-logo="true"] {
+  border-color: var(--color-border-1);
+  background: var(--color-surface-2);
+}
+
 .inline {
   --_accent: var(--color-text-2);
   display: inline-flex;

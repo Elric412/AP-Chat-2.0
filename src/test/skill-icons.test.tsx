@@ -5,7 +5,13 @@ import { BUILTIN_SKILLS } from '../constants/built-in-skills';
 import { SkillCard } from '../components/skills/SkillCard';
 import { SkillUsageBadge } from '../components/skills/SkillUsageBadge';
 import { SkillEditor } from '../components/skills/SkillEditor';
-import { SkillIcon, SKILL_ICON_PRESETS, resolveSkillIconKey } from '../components/skills/SkillIcon';
+import {
+  SkillIcon,
+  SKILL_ICON_PRESETS,
+  getSkillIconSvgString,
+  resolveSkillIconKey,
+} from '../components/skills/SkillIcon';
+import { BASE_SKILL_LOGO_KEYS } from '../components/skills/base-skill-logos';
 import { useAppStore } from '../store';
 
 describe('Skill bespoke SVG icons', () => {
@@ -18,6 +24,9 @@ describe('Skill bespoke SVG icons', () => {
   });
 
   it('assigns a unique non-emoji SVG icon key to every built-in skill', () => {
+    expect(BUILTIN_SKILLS).toHaveLength(18);
+    expect(BASE_SKILL_LOGO_KEYS).toHaveLength(18);
+
     const keys = BUILTIN_SKILLS.map((s) => resolveSkillIconKey({ icon: s.icon, skillId: s.id, category: s.category }));
     expect(new Set(keys).size).toBe(BUILTIN_SKILLS.length);
     for (const skill of BUILTIN_SKILLS) {
@@ -30,9 +39,34 @@ describe('Skill bespoke SVG icons', () => {
       );
       const svg = container.querySelector('svg');
       expect(svg).not.toBeNull();
+      expect(svg!.getAttribute('viewBox')).toBe('0 0 64 64');
       return svg!.innerHTML;
     });
     expect(new Set(renderedMarkups).size).toBe(BUILTIN_SKILLS.length);
+  });
+
+  it('serves self-contained 64x64 studio SVG logo strings for all 18 Base Skills', () => {
+    const svgs = BUILTIN_SKILLS.map((skill) =>
+      getSkillIconSvgString({ icon: skill.icon, skillId: skill.id, category: skill.category }),
+    );
+    expect(new Set(svgs).size).toBe(18);
+    for (const svg of svgs) {
+      expect(svg).toContain('viewBox="0 0 64 64"');
+      expect(svg).not.toMatch(/<image\b|<script\b|<filter\b|var\(--|oklch\(/i);
+    }
+  });
+
+  it('scopes inline SVG gradient/clip IDs per SkillIcon instance to prevent DOM collisions', () => {
+    const skill = BUILTIN_SKILLS[0];
+    const { container } = render(
+      <>
+        <SkillIcon icon={skill.icon} skillId={skill.id} category={skill.category} />
+        <SkillIcon icon={skill.icon} skillId={skill.id} category={skill.category} />
+      </>,
+    );
+    const ids = Array.from(container.querySelectorAll('[id]')).map((el) => el.id);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it('renders SVG graphics instead of emojis in SkillCard and SkillUsageBadge', () => {

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+  <title>Foundational Thinking</title>
+  <defs>
+    <linearGradient id="skft-lg1" gradientUnits="userSpaceOnUse" x1="8" y1="22" x2="28" y2="36">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+    <linearGradient id="skft-lg2" gradientUnits="userSpaceOnUse" x1="8" y1="32" x2="22" y2="50">
+      <stop offset="0" stop-color="#14b8a6"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="skft-lg3" gradientUnits="userSpaceOnUse" x1="20" y1="32" x2="34" y2="50">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#134e4a"/>
+    </linearGradient>
+    <linearGradient id="skft-lg4" gradientUnits="userSpaceOnUse" x1="28" y1="28" x2="52" y2="42">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="skft-lg5" gradientUnits="userSpaceOnUse" x1="28" y1="38" x2="44" y2="54">
+      <stop offset="0" stop-color="#0d9488"/>
+      <stop offset="1" stop-color="#115e59"/>
+    </linearGradient>
+    <linearGradient id="skft-lg6" gradientUnits="userSpaceOnUse" x1="42" y1="36" x2="56" y2="54">
+      <stop offset="0" stop-color="#115e59"/>
+      <stop offset="1" stop-color="#0c4240"/>
+    </linearGradient>
+    <linearGradient id="skft-lg7" gradientUnits="userSpaceOnUse" x1="20" y1="6" x2="44" y2="20">
+      <stop offset="0" stop-color="#fef08a"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="skft-lg8" gradientUnits="userSpaceOnUse" x1="18" y1="16" x2="32" y2="34">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="skft-lg9" gradientUnits="userSpaceOnUse" x1="32" y1="16" x2="46" y2="34">
+      <stop offset="0" stop-color="#b45309"/>
+      <stop offset="1" stop-color="#78350f"/>
+    </linearGradient>
+  </defs>
+  <path d="M27.31 23.42L38.27 29.75L27.31 36.08L16.35 29.75Z" fill="url(#skft-lg1)"/>
+  <path d="M16.35 29.75L27.31 36.08L27.31 46.9L16.35 40.58Z" fill="url(#skft-lg2)"/>
+  <path d="M27.31 36.08L38.27 29.75L38.27 40.58L27.31 46.9Z" fill="url(#skft-lg3)"/>
+  <path d="M16.35 29.75L27.31 36.08L38.27 29.75" fill="none" stroke="#ccfbf1" stroke-width="0.95" stroke-opacity="0.62" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42.46 32.16L53.42 38.49L42.46 44.82L31.5 38.49Z" fill="url(#skft-lg4)"/>
+  <path d="M31.5 38.49L42.46 44.82L42.46 55.65L31.5 49.32Z" fill="url(#skft-lg5)"/>
+  <path d="M42.46 44.82L53.42 38.49L53.42 49.32L42.46 55.65Z" fill="url(#skft-lg6)"/>
+  <path d="M31.5 38.49L42.46 44.82L53.42 38.49" fill="none" stroke="#99f6e4" stroke-width="0.95" stroke-opacity="0.62" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="27.31" cy="29.75" rx="2.6" ry="1.5" fill="#042f2e" fill-opacity="0.68"/>
+  <ellipse cx="42.46" cy="38.49" rx="2.6" ry="1.5" fill="#042f2e" fill-opacity="0.68"/>
+  <path d="M34.88 13.8L46.86 20.71L34.88 27.62L22.91 20.71Z" fill="url(#skft-lg7)"/>
+  <path d="M22.91 20.71L34.88 27.62L34.88 38.95L22.91 32.04Z" fill="url(#skft-lg8)"/>
+  <path d="M34.88 27.62L46.86 20.71L46.86 32.04L34.88 38.95Z" fill="url(#skft-lg9)"/>
+  <path d="M22.91 20.71L34.88 27.62L46.86 20.71" fill="none" stroke="#fef9c3" stroke-width="0.95" stroke-opacity="0.62" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

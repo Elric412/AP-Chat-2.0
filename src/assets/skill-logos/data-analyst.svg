@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+  <title>Data Analyst</title>
+  <defs>
+    <linearGradient id="skda-lg1" gradientUnits="userSpaceOnUse" x1="7" y1="52" x2="57" y2="56">
+      <stop offset="0" stop-color="#0891b2"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+    <linearGradient id="skda-lg2" gradientUnits="userSpaceOnUse" x1="10" y1="36.2" x2="16.496" y2="52.4">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="skda-lg3" gradientUnits="userSpaceOnUse" x1="26.2" y1="27.2" x2="32.696" y2="52.4">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#0891b2"/>
+    </linearGradient>
+    <linearGradient id="skda-lg4" gradientUnits="userSpaceOnUse" x1="42.4" y1="19.2" x2="48.896" y2="52.4">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="skda-lg5" gradientUnits="userSpaceOnUse" x1="15.8" y1="28.4" x2="32" y2="19.4">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="skda-lg6" gradientUnits="userSpaceOnUse" x1="32" y1="19.4" x2="48.8" y2="10.6">
+      <stop offset="0" stop-color="#bae6fd"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="skda-lg7" gradientUnits="userSpaceOnUse" x1="47.847" y1="16.97" x2="54.469" y2="7.63">
+      <stop offset="0" stop-color="#fde047"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <path d="M9.4 52.4L54.6 52.4A1.9 1.9 0 0 1 56.5 54.3L56.5 54.3A1.9 1.9 0 0 1 54.6 56.2L9.4 56.2A1.9 1.9 0 0 1 7.5 54.3L7.5 54.3A1.9 1.9 0 0 1 9.4 52.4Z" fill="url(#skda-lg1)"/>
+  <path d="M12.8 36.2L18.8 36.2A2.8 2.8 0 0 1 21.6 39L21.6 52A0.4 0.4 0 0 1 21.2 52.4L10.4 52.4A0.4 0.4 0 0 1 10 52L10 39A2.8 2.8 0 0 1 12.8 36.2Z" fill="#0369a1"/>
+  <path d="M12.8 36.2L16.496 36.2L16.496 52.4L10.4 52.4A0.4 0.4 0 0 1 10 52L10 39A2.8 2.8 0 0 1 12.8 36.2Z" fill="url(#skda-lg2)"/>
+  <path d="M12.4 37.2H19.200000000000003" fill="none" stroke="#e0f2fe" stroke-width="1" stroke-opacity="0.65" stroke-linecap="round"/>
+  <path d="M29 27.2L35 27.2A2.8 2.8 0 0 1 37.8 30L37.8 52A0.4 0.4 0 0 1 37.4 52.4L26.6 52.4A0.4 0.4 0 0 1 26.2 52L26.2 30A2.8 2.8 0 0 1 29 27.2Z" fill="#0e7490"/>
+  <path d="M29 27.2L32.696 27.2L32.696 52.4L26.6 52.4A0.4 0.4 0 0 1 26.2 52L26.2 30A2.8 2.8 0 0 1 29 27.2Z" fill="url(#skda-lg3)"/>
+  <path d="M28.599999999999998 28.2H35.4" fill="none" stroke="#e0f2fe" stroke-width="1" stroke-opacity="0.65" stroke-linecap="round"/>
+  <path d="M45.2 19.2L51.2 19.2A2.8 2.8 0 0 1 54 22L54 52A0.4 0.4 0 0 1 53.6 52.4L42.8 52.4A0.4 0.4 0 0 1 42.4 52L42.4 22A2.8 2.8 0 0 1 45.2 19.2Z" fill="#0f766e"/>
+  <path d="M45.2 19.2L48.896 19.2L48.896 52.4L42.8 52.4A0.4 0.4 0 0 1 42.4 52L42.4 22A2.8 2.8 0 0 1 45.2 19.2Z" fill="url(#skda-lg4)"/>
+  <path d="M44.8 20.2H51.6" fill="none" stroke="#e0f2fe" stroke-width="1" stroke-opacity="0.65" stroke-linecap="round"/>
+  <path d="M16.674 29.973L32.874 20.973A1.8 1.8 0 0 0 31.126 17.827L14.926 26.827A1.8 1.8 0 0 0 16.674 29.973Z" fill="url(#skda-lg5)"/>
+  <path d="M32.835 20.994L49.635 12.194A1.8 1.8 0 0 0 47.965 9.006L31.165 17.806A1.8 1.8 0 0 0 32.835 20.994Z" fill="url(#skda-lg6)"/>
+  <path d="M49.183 15.086L53.562 8.91A0.8 0.8 0 0 0 52.9 7.648L45.33 7.731A0.8 0.8 0 0 0 44.851 9.165L47.267 11.024A0.8 0.8 0 0 1 47.578 11.618L47.731 14.663A0.8 0.8 0 0 0 49.183 15.086Z" fill="url(#skda-lg7)"/>
+  <circle cx="15.8" cy="28.4" r="3.9" fill="#082f49" stroke="#7dd3fc" stroke-width="2"/>
+  <circle cx="32" cy="19.4" r="3.8" fill="#082f49" stroke="#5eead4" stroke-width="2"/>
+</svg>

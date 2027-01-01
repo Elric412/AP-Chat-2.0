@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+  <title>Anatomy</title>
+  <defs>
+    <linearGradient id="skan-lg1" gradientUnits="userSpaceOnUse" x1="12" y1="34" x2="52" y2="52">
+      <stop offset="0" stop-color="#64748b"/>
+      <stop offset="1" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="skan-lg2" gradientUnits="userSpaceOnUse" x1="10" y1="42" x2="32" y2="58">
+      <stop offset="0" stop-color="#334155"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="skan-lg3" gradientUnits="userSpaceOnUse" x1="32" y1="42" x2="54" y2="58">
+      <stop offset="0" stop-color="#1e293b"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="skan-lg4" gradientUnits="userSpaceOnUse" x1="18" y1="22" x2="46" y2="38">
+      <stop offset="0" stop-color="#fef08a"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="skan-lg5" gradientUnits="userSpaceOnUse" x1="16" y1="28" x2="32" y2="46">
+      <stop offset="0" stop-color="#d97706"/>
+      <stop offset="1" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="skan-lg6" gradientUnits="userSpaceOnUse" x1="32" y1="28" x2="48" y2="46">
+      <stop offset="0" stop-color="#92400e"/>
+      <stop offset="1" stop-color="#5c260a"/>
+    </linearGradient>
+    <linearGradient id="skan-lg7" gradientUnits="userSpaceOnUse" x1="12" y1="6" x2="52" y2="24">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="0.52" stop-color="#0ea5e9"/>
+      <stop offset="1" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="skan-lg8" gradientUnits="userSpaceOnUse" x1="10" y1="16" x2="32" y2="32">
+      <stop offset="0" stop-color="#0284c7"/>
+      <stop offset="1" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="skan-lg9" gradientUnits="userSpaceOnUse" x1="32" y1="16" x2="54" y2="32">
+      <stop offset="0" stop-color="#075985"/>
+      <stop offset="1" stop-color="#0c4a6e"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 32.42L50.03 42.83L32 53.24L13.97 42.83Z" fill="url(#skan-lg1)"/>
+  <path d="M13.97 42.83L32 53.24L32 57.57L13.97 47.16Z" fill="url(#skan-lg2)"/>
+  <path d="M32 53.24L50.03 42.83L50.03 47.16L32 57.57Z" fill="url(#skan-lg3)"/>
+  <path d="M13.97 42.83L32 53.24L50.03 42.83" fill="none" stroke="#cbd5e1" stroke-width="0.95" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16.13 42.83L16.13 23.34" fill="none" stroke="#38bdf8" stroke-width="1.05" stroke-opacity="0.6" stroke-dasharray="2 2.2"/>
+  <path d="M47.87 42.83L47.87 23.34" fill="none" stroke="#38bdf8" stroke-width="1.05" stroke-opacity="0.6" stroke-dasharray="2 2.2"/>
+  <path d="M32 24.42L44.84 31.83L32 39.25L19.16 31.83Z" fill="url(#skan-lg4)"/>
+  <path d="M19.16 31.83L32 39.25L32 44.58L19.16 37.16Z" fill="url(#skan-lg5)"/>
+  <path d="M32 39.25L44.84 31.83L44.84 37.16L32 44.58Z" fill="url(#skan-lg6)"/>
+  <path d="M19.16 31.83L32 39.25L44.84 31.83" fill="none" stroke="#fef3c7" stroke-width="0.95" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="32" cy="31.83" rx="4.3" ry="2.45" fill="#0c4a6e"/>
+  <path d="M33.35 31.83L33.35 23.34A1.35 1.35 0 0 0 30.65 23.34L30.65 31.83A1.35 1.35 0 0 0 33.35 31.83Z" fill="#fde68a"/>
+  <path d="M32 9.76L50.03 20.17L32 30.58L13.97 20.17Z" fill="url(#skan-lg7)"/>
+  <path d="M13.97 20.17L32 30.58L32 34.58L13.97 24.17Z" fill="url(#skan-lg8)"/>
+  <path d="M32 30.58L50.03 20.17L50.03 24.17L32 34.58Z" fill="url(#skan-lg9)"/>
+  <path d="M13.97 20.17L32 30.58L50.03 20.17" fill="none" stroke="#e0f2fe" stroke-width="0.95" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24.86 19.69L38.71 22.19A1.2 1.2 0 0 0 39.14 19.83L25.29 17.33A1.2 1.2 0 0 0 24.86 19.69Z" fill="#f0f9ff"/>
+  <circle cx="38.92" cy="21.01" r="2.35" fill="#fbbf24"/>
+</svg>

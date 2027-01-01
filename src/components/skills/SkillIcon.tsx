@@ -1,6 +1,12 @@
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import type { SkillCategory } from '../../types/skills';
 import { cn } from '../../lib/utils';
+import {
+  getBaseSkillLogoSvgString,
+  parseBaseSkillLogo,
+  scopeSvgMarkupIds,
+  type BaseSkillLogoKey,
+} from './base-skill-logos';
 import styles from './SkillIcon.module.css';
 
 export type SkillIconKey =
@@ -24,7 +30,10 @@ export type SkillIconKey =
   | 'interface-polish'
   | 'foundational-thinking'
   | 'security-baseline'
-  | 'debugging-trace';
+  | 'debugging-trace'
+  | 'anatomy'
+  | 'book-to-skill'
+  | 'j-space';
 
 type SkillIconTone =
   | 'violet'
@@ -423,9 +432,77 @@ const ICON_DEFINITIONS: Record<SkillIconKey, SkillIconDefinition> = {
     markup:
       '<path d="M4.5 19.5h4.75V14.5h5V9.5h5V4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4.5" cy="19.5" r="1.7" fill="currentColor"/><circle cx="14.25" cy="9.5" r="1.7" fill="currentColor" fill-opacity="0.7"/><circle cx="19.25" cy="4.5" r="2" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.5"/>',
   },
+  anatomy: {
+    id: 'anatomy',
+    label: 'Isometric Rig',
+    tone: 'cyan',
+    glyph: () => (
+      <>
+        <path d="M12 3l8 4.5-8 4.5-8-4.5z" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round" />
+        <path d="M4 12.5l8 4.5 8-4.5" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M4 16.5l8 4.5 8-4.5" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+    markup:
+      '<path d="M12 3l8 4.5-8 4.5-8-4.5z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/><path d="M4 12.5l8 4.5 8-4.5M4 16.5l8 4.5 8-4.5" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>',
+  },
+  'book-to-skill': {
+    id: 'book-to-skill',
+    label: 'Codex Extract',
+    tone: 'violet',
+    glyph: () => (
+      <>
+        <path d="M4 5.5C6.5 4.5 9.5 4.8 11.5 6v13c-2-1.2-5-1.5-7.5-.5z" fill="currentColor" fillOpacity="0.16" stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round" />
+        <rect x="14.5" y="4.5" width="5.5" height="4" rx="1" stroke="currentColor" strokeWidth="1.45" />
+        <rect x="14.5" y="10.25" width="5.5" height="4" rx="1" stroke="currentColor" strokeWidth="1.45" />
+        <rect x="14.5" y="16" width="5.5" height="4" rx="1" stroke="currentColor" strokeWidth="1.45" />
+      </>
+    ),
+    markup:
+      '<path d="M4 5.5C6.5 4.5 9.5 4.8 11.5 6v13c-2-1.2-5-1.5-7.5-.5z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/><rect x="14.5" y="4.5" width="5.5" height="4" rx="1" stroke="currentColor" stroke-width="1.45"/><rect x="14.5" y="10.25" width="5.5" height="4" rx="1" stroke="currentColor" stroke-width="1.45"/><rect x="14.5" y="16" width="5.5" height="4" rx="1" stroke="currentColor" stroke-width="1.45"/>',
+  },
+  'j-space': {
+    id: 'j-space',
+    label: 'Workspace Chamber',
+    tone: 'indigo',
+    glyph: () => (
+      <>
+        <path d="M12 2.8L20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="currentColor" fillOpacity="0.12" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d="M12 7.5L16.5 12 12 16.5 7.5 12z" stroke="currentColor" strokeWidth="1.45" strokeLinejoin="round" />
+        <circle cx="12" cy="12" r="1.8" fill="currentColor" />
+      </>
+    ),
+    markup:
+      '<path d="M12 2.8L20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 7.5L16.5 12 12 16.5 7.5 12z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/>',
+  },
 };
 
 export const SKILL_ICON_PRESETS: readonly SkillIconDefinition[] = Object.values(ICON_DEFINITIONS);
+
+/**
+ * Exact 18 Base Skill studio SVG logos loaded from `src/assets/skill-logos/`.
+ * Plugin-provided skills are intentionally excluded.
+ */
+const ICON_KEY_TO_LOGO: Partial<Record<SkillIconKey, BaseSkillLogoKey>> = {
+  'frontend-design': 'frontend-design',
+  'backend-developer': 'backend-developer',
+  'typescript-pro': 'typescript-pro',
+  'technical-writer': 'technical-writer',
+  'data-analyst': 'data-analyst',
+  'security-auditor': 'security-auditor',
+  'devops-engineer': 'devops-engineer',
+  'ux-designer': 'ux-designer',
+  docx: 'docx',
+  'multi-source-research': 'multi-source-research',
+  'transition-craft': 'transition-craft',
+  'interface-polish': 'make-interfaces-feel-better',
+  'foundational-thinking': 'principle-foundational-thinking',
+  'security-baseline': 'security-best-practices',
+  'debugging-trace': 'systematic-debugging',
+  anatomy: 'anatomy',
+  'book-to-skill': 'book-to-skill',
+  'j-space': 'j-space',
+};
 
 const SKILL_ID_TO_KEY: Record<string, SkillIconKey> = {
   'skill-frontend-design': 'frontend-design',
@@ -443,6 +520,9 @@ const SKILL_ID_TO_KEY: Record<string, SkillIconKey> = {
   'skill-principle-foundational-thinking': 'foundational-thinking',
   'skill-security-best-practices': 'security-baseline',
   'skill-systematic-debugging': 'debugging-trace',
+  'skill-anatomy': 'anatomy',
+  'skill-book-to-skill': 'book-to-skill',
+  'skill-j-space': 'j-space',
 };
 
 const LEGACY_EMOJI_TO_KEY: Record<string, SkillIconKey> = {
@@ -492,11 +572,17 @@ export function resolveSkillIconKey({
   skillId?: string | null;
   category?: SkillCategory | null;
 }): SkillIconKey {
-  if (icon && icon in ICON_DEFINITIONS) {
+  // Explicit non-default icon overrides take precedence.
+  if (icon && icon !== DEFAULT_CUSTOM_SKILL_ICON && icon in ICON_DEFINITIONS) {
     return icon as SkillIconKey;
   }
+  // Built-in skills (including standalone skills whose catalog default is `custom-core`)
+  // resolve to their dedicated Base Skill identity key.
   if (skillId && skillId in SKILL_ID_TO_KEY) {
     return SKILL_ID_TO_KEY[skillId];
+  }
+  if (icon && icon in ICON_DEFINITIONS) {
+    return icon as SkillIconKey;
   }
   if (icon && icon in LEGACY_EMOJI_TO_KEY) {
     return LEGACY_EMOJI_TO_KEY[icon];
@@ -513,6 +599,10 @@ export function getSkillIconSvgString(opts: {
   category?: SkillCategory | null;
 }): string {
   const key = resolveSkillIconKey(opts);
+  const logoKey = ICON_KEY_TO_LOGO[key];
+  if (logoKey) {
+    return getBaseSkillLogoSvgString(logoKey);
+  }
   const def = ICON_DEFINITIONS[key];
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">${def.markup}</svg>`;
 }
@@ -534,8 +624,32 @@ export function SkillIcon({
   framed = false,
   className,
 }: SkillIconProps): JSX.Element {
+  const instanceId = useId();
   const key = resolveSkillIconKey({ icon, skillId, category });
   const def = ICON_DEFINITIONS[key];
+  const logoKey = ICON_KEY_TO_LOGO[key];
+
+  if (logoKey) {
+    const parsed = parseBaseSkillLogo(logoKey);
+    const scopedMarkup = scopeSvgMarkupIds(parsed.innerMarkup, instanceId);
+    return (
+      <span
+        className={cn(framed ? styles.well : styles.inline, className)}
+        data-tone={def.tone}
+        data-logo="true"
+        aria-hidden="true"
+      >
+        <svg
+          viewBox={parsed.viewBox}
+          width={size}
+          height={size}
+          fill="none"
+          className={styles.svg}
+          dangerouslySetInnerHTML={{ __html: scopedMarkup }}
+        />
+      </span>
+    );
+  }
 
   return (
     <span

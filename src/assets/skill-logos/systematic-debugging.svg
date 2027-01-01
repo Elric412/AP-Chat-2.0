@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+  <title>Systematic Debugging</title>
+  <defs>
+    <linearGradient id="sksd-lg1" gradientUnits="userSpaceOnUse" x1="10" y1="13" x2="41" y2="42">
+      <stop offset="0" stop-color="#fef08a"/>
+      <stop offset="0.5" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+    <radialGradient id="sksd-rg2" gradientUnits="userSpaceOnUse" cx="9" cy="11.5" r="6.2">
+      <stop offset="0" stop-color="#fef9c3"/>
+      <stop offset="0.45" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#b45309"/>
+    </radialGradient>
+    <linearGradient id="sksd-lg3" gradientUnits="userSpaceOnUse" x1="28" y1="29.5" x2="54" y2="55.5">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="0.5" stop-color="#14b8a6"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+    <radialGradient id="sksd-rg4" gradientUnits="userSpaceOnUse" cx="39.8" cy="41.3" r="4.6">
+      <stop offset="0" stop-color="#f0fdfa"/>
+      <stop offset="0.5" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#0d9488"/>
+    </radialGradient>
+  </defs>
+  <path d="M10.5 15.6L26.5 15.6A2.6 2.6 0 0 0 26.5 10.4L10.5 10.4A2.6 2.6 0 0 0 10.5 15.6Z" fill="url(#sksd-lg1)"/>
+  <path d="M23.9 13L23.9 29A2.6 2.6 0 0 0 29.1 29L29.1 13A2.6 2.6 0 0 0 23.9 13Z" fill="url(#sksd-lg1)"/>
+  <path d="M26.5 31.6L41 31.6A2.6 2.6 0 0 0 41 26.4L26.5 26.4A2.6 2.6 0 0 0 26.5 31.6Z" fill="url(#sksd-lg1)"/>
+  <path d="M38.4 29L38.4 41.5A2.6 2.6 0 0 0 43.6 41.5L43.6 29A2.6 2.6 0 0 0 38.4 29Z" fill="url(#sksd-lg1)"/>
+  <circle cx="10.5" cy="13" r="5.4" fill="url(#sksd-rg2)"/>
+  <path d="M27.28 24.18L31.32 28.22A1.1 1.1 0 0 1 31.32 29.78L27.28 33.82A1.1 1.1 0 0 1 25.72 33.82L21.68 29.78A1.1 1.1 0 0 1 21.68 28.22L25.72 24.18A1.1 1.1 0 0 1 27.28 24.18Z" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+  <circle cx="41" cy="42.5" r="10" fill="#042f2e" fill-opacity="0.9"/>
+  <path d="M27.8 42.5A13.2 13.2 0 0 1 54.2 42.5A13.2 13.2 0 0 1 27.8 42.5ZM32.4 42.5A8.6 8.6 0 0 1 49.6 42.5A8.6 8.6 0 0 1 32.4 42.5Z" fill-rule="evenodd" fill="url(#sksd-lg3)"/>
+  <path d="M39.75 26.1L39.75 31.9A1.25 1.25 0 0 0 42.25 31.9L42.25 26.1A1.25 1.25 0 0 0 39.75 26.1Z" fill="#99f6e4"/>
+  <path d="M39.75 53.1L39.75 58.9A1.25 1.25 0 0 0 42.25 58.9L42.25 53.1A1.25 1.25 0 0 0 39.75 53.1Z" fill="#99f6e4"/>
+  <path d="M24.6 43.75L30.4 43.75A1.25 1.25 0 0 0 30.4 41.25L24.6 41.25A1.25 1.25 0 0 0 24.6 43.75Z" fill="#99f6e4"/>
+  <path d="M51.6 43.75L57.4 43.75A1.25 1.25 0 0 0 57.4 41.25L51.6 41.25A1.25 1.25 0 0 0 51.6 43.75Z" fill="#99f6e4"/>
+  <circle cx="41" cy="42.5" r="4.2" fill="url(#sksd-rg4)"/>
+</svg>

@@ -701,7 +701,7 @@ export function SkillsCard() {
                                 icon={item.icon}
                                 skillId={item.id}
                                 category={item.category}
-                                size={18}
+                                size={22}
                                 framed
                               />
                               <div className={styles.skillText}>

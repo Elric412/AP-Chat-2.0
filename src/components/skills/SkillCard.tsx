@@ -53,7 +53,7 @@ export function SkillCard({
         icon={skill.icon}
         skillId={skill.id}
         category={skill.category}
-        size={18}
+        size={22}
         framed
         className={styles.iconWell}
       />

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+  <title>Book-to-Skill</title>
+  <defs>
+    <linearGradient id="skbs-lg1" gradientUnits="userSpaceOnUse" x1="6" y1="17" x2="30" y2="53">
+      <stop offset="0" stop-color="#a855f7"/>
+      <stop offset="0.55" stop-color="#7e22ce"/>
+      <stop offset="1" stop-color="#4a044e"/>
+    </linearGradient>
+    <linearGradient id="skbs-lg2" gradientUnits="userSpaceOnUse" x1="9" y1="15" x2="30" y2="47">
+      <stop offset="0" stop-color="#fffbeb"/>
+      <stop offset="0.6" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#e5b869"/>
+    </linearGradient>
+    <linearGradient id="skbs-lg3" gradientUnits="userSpaceOnUse" x1="27" y1="20" x2="33" y2="53">
+      <stop offset="0" stop-color="#d8b4fe"/>
+      <stop offset="0.5" stop-color="#7e22ce"/>
+      <stop offset="1" stop-color="#3b0764"/>
+    </linearGradient>
+    <linearGradient id="skbs-lg4" gradientUnits="userSpaceOnUse" x1="35.05" y1="38" x2="55.35" y2="47.2">
+      <stop offset="0" stop-color="#a855f7"/>
+      <stop offset="1" stop-color="#7e22ce"/>
+    </linearGradient>
+    <linearGradient id="skbs-lg5" gradientUnits="userSpaceOnUse" x1="36.74" y1="24.16" x2="57.66" y2="31.04">
+      <stop offset="0" stop-color="#e879f9"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="skbs-lg6" gradientUnits="userSpaceOnUse" x1="38.39" y1="10.38" x2="59.21" y2="14.82">
+      <stop offset="0" stop-color="#fde047"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <path d="M6.5 20.5C14.5 16.8 24 18.2 29.8 22.6V53C23.5 48.8 14.5 47.4 6.5 50.8Z" fill="url(#skbs-lg1)"/>
+  <path d="M9.2 17.6C16 14.4 24.2 15.8 29.8 20.8V47.2C24 42.4 16 41.2 9.2 44.4Z" fill="url(#skbs-lg2)"/>
+  <path d="M13.2 26.0C17.2 24.5 21.0 24.9 25.4 26.6" fill="none" stroke="#92400e" stroke-width="2.1" stroke-opacity="0.52" stroke-linecap="round"/>
+  <path d="M13.2 33.0C17.2 31.5 21.0 31.9 23.8 33.6" fill="none" stroke="#92400e" stroke-width="2.1" stroke-opacity="0.52" stroke-linecap="round"/>
+  <path d="M30 20.4L30 20.4A2.5 2.5 0 0 1 32.5 22.9L32.5 50.9A2.5 2.5 0 0 1 30 53.4L30 53.4A2.5 2.5 0 0 1 27.5 50.9L27.5 22.9A2.5 2.5 0 0 1 30 20.4Z" fill="url(#skbs-lg3)"/>
+  <path d="M37.75 37.81L51.91 36.82A2.7 2.7 0 0 1 54.79 39.32L55.16 44.51A2.7 2.7 0 0 1 52.65 47.39L38.49 48.38A2.7 2.7 0 0 1 35.61 45.88L35.24 40.69A2.7 2.7 0 0 1 37.75 37.81Z" transform="translate(0 1.9)" fill="#3b0764"/>
+  <path d="M37.75 37.81L51.91 36.82A2.7 2.7 0 0 1 54.79 39.32L55.16 44.51A2.7 2.7 0 0 1 52.65 47.39L38.49 48.38A2.7 2.7 0 0 1 35.61 45.88L35.24 40.69A2.7 2.7 0 0 1 37.75 37.81Z" fill="url(#skbs-lg4)"/>
+  <path d="M39.66 43.59L49.03 42.93A1.2 1.2 0 0 0 48.87 40.54L39.49 41.2A1.2 1.2 0 0 0 39.66 43.59Z" fill="#f3e8ff" fill-opacity="0.9"/>
+  <path d="M39.4 23.69L53.19 21.26A2.7 2.7 0 0 1 56.32 23.45L57.19 28.38A2.7 2.7 0 0 1 55 31.51L41.21 33.94A2.7 2.7 0 0 1 38.08 31.75L37.21 26.82A2.7 2.7 0 0 1 39.4 23.69Z" transform="translate(0 1.9)" fill="#581c87"/>
+  <path d="M39.4 23.69L53.19 21.26A2.7 2.7 0 0 1 56.32 23.45L57.19 28.38A2.7 2.7 0 0 1 55 31.51L41.21 33.94A2.7 2.7 0 0 1 38.08 31.75L37.21 26.82A2.7 2.7 0 0 1 39.4 23.69Z" fill="url(#skbs-lg5)"/>
+  <path d="M41.89 29.15L50.95 27.55A1.2 1.2 0 0 0 50.53 25.18L41.47 26.78A1.2 1.2 0 0 0 41.89 29.15Z" fill="#fdf4ff" fill-opacity="0.9"/>
+  <path d="M40.98 9.64L53.86 5.95A2.7 2.7 0 0 1 57.2 7.8L58.47 12.22A2.7 2.7 0 0 1 56.62 15.56L43.74 19.25A2.7 2.7 0 0 1 40.4 17.4L39.13 12.98A2.7 2.7 0 0 1 40.98 9.64Z" transform="translate(0 1.9)" fill="#92400e"/>
+  <path d="M40.98 9.64L53.86 5.95A2.7 2.7 0 0 1 57.2 7.8L58.47 12.22A2.7 2.7 0 0 1 56.62 15.56L43.74 19.25A2.7 2.7 0 0 1 40.4 17.4L39.13 12.98A2.7 2.7 0 0 1 40.98 9.64Z" fill="url(#skbs-lg6)"/>
+  <path d="M43.97 14.61L52.23 12.24A1.2 1.2 0 0 0 51.57 9.93L43.31 12.3A1.2 1.2 0 0 0 43.97 14.61Z" fill="#78350f" fill-opacity="0.9"/>
+</svg>
