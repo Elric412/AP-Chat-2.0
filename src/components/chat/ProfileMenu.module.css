@@ -1,0 +1,175 @@
+/* Compact profile selector. It sits on the same header row as the context bar,
+   so it uses the pill shape and the same border/shadow language. */
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 9px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-1);
+  background: var(--color-surface-1);
+  color: var(--color-text-2);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.trigger:hover {
+  background: var(--color-surface-2);
+  border-color: var(--color-border-2);
+  color: var(--color-text-1);
+}
+
+.trigger:active {
+  transform: scale(0.97);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.triggerLabel {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  opacity: 0.6;
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.trigger[data-state='open'] .chevron {
+  transform: rotate(180deg);
+}
+
+.panel {
+  width: 300px;
+  max-height: min(62vh, 460px);
+  overflow: auto;
+  padding: 6px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-2);
+  background: color-mix(in srgb, var(--color-surface-1) 94%, transparent);
+  box-shadow: var(--glass-inner-glow), var(--shadow-xl);
+  backdrop-filter: blur(18px);
+  transform-origin: var(--radix-popover-content-transform-origin);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px 10px;
+}
+
+.headTitle {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-text-1);
+}
+
+.headHint {
+  font-size: var(--text-mini);
+  color: var(--color-text-3);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.row {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-2);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.row:hover {
+  background: var(--color-surface-2);
+}
+
+.row:active {
+  transform: scale(0.995);
+}
+
+.row[data-selected] {
+  background: var(--color-surface-3);
+  color: var(--color-text-1);
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: -2px;
+}
+
+.rowMain {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.rowName {
+  font-size: var(--text-caption);
+  font-weight: 550;
+  color: var(--color-text-1);
+}
+
+.rowMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-mini);
+  color: var(--color-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.rowDesc {
+  font-size: var(--text-micro);
+  line-height: 1.45;
+  color: var(--color-text-3);
+  text-wrap: pretty;
+}
+
+.rowCheck {
+  width: 16px;
+  display: flex;
+  justify-content: center;
+  padding-top: 2px;
+  color: var(--color-success-text);
+  flex: 0 0 auto;
+}
+
+.empty {
+  padding: 12px;
+  margin: 0;
+  font-size: var(--text-micro);
+  color: var(--color-text-3);
+}

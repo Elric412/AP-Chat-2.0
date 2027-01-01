@@ -1,0 +1,828 @@
+/* AgentPlanPanel — docked execution checklist above suggestions and composer. */
+
+.clip {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--dur-large) var(--ease-sheet),
+    opacity var(--dur-enter) var(--ease-out);
+}
+
+.clip[data-visible="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.clipInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.card {
+  --plan-bg: var(--color-surface-1);
+  --plan-line: var(--color-border-1);
+  --plan-fg: var(--color-text-1);
+  --plan-muted: var(--color-text-2);
+  --plan-dim: var(--color-text-2);
+  --plan-dash: var(--color-text-3);
+  --plan-lift: var(--color-text-1);
+  --plan-hover: var(--color-primary-ghost);
+  --plan-active-bg: var(--color-surface-2);
+  --plan-accent: var(--color-text-1);
+
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 0fr;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto var(--space-1-5);
+  padding: 5px 6px;
+  color: var(--plan-fg);
+  background: var(--plan-bg);
+  border: 1px solid var(--plan-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-inner-glow), var(--shadow-sm);
+  font: 400 var(--text-body)/1.3 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition:
+    grid-template-rows var(--dur-large) var(--ease-sheet),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.card[data-expanded="true"] {
+  grid-template-rows: auto 1fr;
+}
+
+.card[data-outcome="failed"] {
+  border-color: color-mix(in srgb, var(--color-error) 35%, var(--color-border-1));
+}
+
+.card[data-outcome="waiting_for_approval"] {
+  border-color: color-mix(in srgb, var(--color-warning) 40%, var(--color-border-1));
+}
+
+.card *,
+.card *::before,
+.card *::after {
+  box-sizing: border-box;
+}
+
+.headWrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.head {
+  appearance: none;
+  margin: 0;
+  border: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    background-color var(--dur-release) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.head:active {
+  background: var(--plan-hover);
+  transform: scale(calc(1 - 0.01 * var(--m, 1)));
+}
+
+.head:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .head:hover {
+    background: var(--color-surface-hover);
+  }
+
+  .head:hover .title {
+    color: var(--plan-lift);
+  }
+}
+
+.titleSlot {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.eyebrow {
+  font-size: var(--text-mini);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--color-text-3);
+}
+
+.eyebrow[data-outcome="failed"] {
+  color: var(--color-error-text);
+}
+
+.eyebrow[data-outcome="waiting_for_approval"],
+.eyebrow[data-outcome="interrupted"] {
+  color: var(--color-warning-text);
+}
+
+.eyebrow[data-outcome="completed"] {
+  color: var(--color-success-text);
+}
+
+.titleRow {
+  display: grid;
+  min-width: 0;
+}
+
+.title {
+  grid-area: 1 / 1;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.006em;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.meta {
+  flex: none;
+  margin-left: auto;
+  color: var(--plan-muted);
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.card[data-complete="true"] .meta {
+  color: var(--color-success-text);
+}
+
+.card[data-outcome="failed"] .meta {
+  color: var(--color-error-text);
+}
+
+.card[data-outcome="waiting_for_approval"] .meta,
+.card[data-outcome="interrupted"] .meta {
+  color: var(--color-warning-text);
+}
+
+.chevron {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  color: var(--plan-dash);
+  transition:
+    transform var(--spring-snappy-ms) var(--spring-snappy),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.chevron svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chevron[data-open="true"] {
+  transform: rotate(180deg);
+}
+
+.meter {
+  display: block;
+  height: 2px;
+  margin: 4px 8px 1px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-border-1);
+}
+
+.meterFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--plan-accent);
+  transition: width var(--dur-large) var(--ease-move);
+}
+
+.card[data-complete="true"] .meterFill {
+  background: var(--color-success);
+}
+
+.card[data-outcome="failed"] .meterFill {
+  background: var(--color-error-text);
+}
+
+.card[data-outcome="waiting_for_approval"] .meterFill,
+.card[data-outcome="interrupted"] .meterFill {
+  background: var(--color-warning);
+}
+
+.card[data-outcome="cancelled"] .meterFill,
+.card[data-outcome="paused"] .meterFill {
+  background: var(--color-text-3);
+}
+
+.body {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.bodyInner {
+  padding-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+.summaryBar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 4px;
+  padding: 6px 8px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-1);
+}
+
+.summaryTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.statusTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.01em;
+  background: var(--color-surface-3);
+  color: var(--color-text-2);
+}
+
+.statusTag[data-outcome="running"] {
+  background: var(--color-brand-ghost);
+  color: var(--color-brand-text);
+}
+
+.statusTag[data-outcome="completed"] {
+  background: var(--color-success-ghost);
+  color: var(--color-success-text);
+}
+
+.statusTag[data-outcome="failed"] {
+  background: var(--color-error-ghost);
+  color: var(--color-error-text);
+}
+
+.statusTag[data-outcome="waiting_for_approval"],
+.statusTag[data-outcome="interrupted"] {
+  background: var(--color-warning-ghost);
+  color: var(--color-warning-text);
+}
+
+.breakdown {
+  font-size: var(--text-micro);
+  color: var(--color-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.statusNote {
+  margin: 0;
+  font-size: var(--text-caption);
+  line-height: 1.35;
+  color: var(--color-text-2);
+  overflow-wrap: anywhere;
+}
+
+.summaryActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+  margin-top: 2px;
+}
+
+.actionBtn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-2);
+  background: var(--color-surface-1);
+  color: var(--color-text-1);
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.actionBtn:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+
+.actionPrimary {
+  background: var(--color-text-1);
+  color: var(--color-surface-0);
+  border-color: var(--color-text-1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .actionBtn:hover {
+    background: var(--color-surface-3);
+    border-color: var(--color-border-3);
+  }
+
+  .actionPrimary:hover {
+    opacity: 0.9;
+    background: var(--color-text-1);
+  }
+}
+
+.scroller {
+  position: relative;
+  max-height: 36dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 4px 8px;
+  border-radius: var(--radius-md);
+  color: var(--plan-dim);
+  line-height: 1.35;
+}
+
+.textCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.deps {
+  color: var(--plan-dash);
+  font-size: var(--text-caption);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--plan-muted);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.label {
+  min-width: 0;
+  color: var(--plan-dim);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  background: linear-gradient(currentColor, currentColor) 0 58% / 0% 1.4px no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-size var(--duration-fast) var(--ease-out);
+}
+
+.dash {
+  stroke: var(--plan-dash);
+  stroke-width: 1.4;
+  stroke-dasharray: 1 1;
+  stroke-linecap: butt;
+  opacity: 0;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    stroke var(--duration-fast) var(--ease-out);
+}
+
+.ring {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(calc(1 - 0.12 * var(--m, 1)));
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-normal) var(--spring-snappy);
+}
+
+.check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset var(--duration-fast) var(--ease-out),
+    opacity 60ms linear 60ms;
+}
+
+.arrow {
+  stroke-width: 1.5;
+  opacity: 0;
+  transform: translateX(calc(-4px * var(--m, 1)));
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-normal) var(--spring-snappy);
+}
+
+.x {
+  stroke-width: 1.4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset var(--duration-normal) var(--ease-out) 70ms,
+    opacity 60ms linear 70ms;
+}
+
+.skip {
+  stroke-width: 1.3;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.waiting {
+  stroke-width: 1.6;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.stop {
+  stroke-width: 1.6;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.row[data-status="pending"] .dash {
+  opacity: 1;
+}
+
+.row[data-status="done"] .ring,
+.row[data-status="active"] .ring,
+.row[data-status="failed"] .ring,
+.row[data-status="interrupted"] .ring,
+.row[data-status="waiting"] .ring,
+.row[data-status="cancelled"] .ring {
+  opacity: 1;
+  transform: none;
+}
+
+.row[data-status="done"] .check {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset var(--duration-normal) var(--ease-out) 70ms,
+    opacity 60ms linear 70ms;
+}
+
+.row[data-status="active"] {
+  background: var(--plan-active-bg);
+}
+
+.row[data-status="active"] .arrow {
+  opacity: 1;
+  transform: none;
+  transition-delay: 40ms;
+}
+
+.row[data-status="active"] .icon,
+.row[data-status="active"] .label {
+  color: var(--plan-fg);
+  font-weight: var(--weight-medium);
+}
+
+.row[data-status="done"] .label {
+  color: var(--plan-muted);
+  background-size: 100% 1.4px;
+  transition:
+    color var(--duration-fast) var(--ease-out) 40ms,
+    background-size var(--duration-normal) var(--ease-move) 60ms;
+}
+
+.row[data-status="failed"] .icon,
+.row[data-status="failed"] .label {
+  color: var(--color-error-text);
+}
+
+.row[data-status="failed"] .x {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+.row[data-status="skipped"] .dash,
+.row[data-status="skipped"] .skip {
+  opacity: 1;
+}
+
+.row[data-status="skipped"] .label {
+  color: var(--plan-dash);
+}
+
+.row[data-status="waiting"] {
+  background: var(--plan-active-bg);
+}
+
+.row[data-status="waiting"] .waiting {
+  opacity: 1;
+}
+
+.row[data-status="waiting"] .icon,
+.row[data-status="waiting"] .label {
+  color: var(--color-warning-text);
+  font-weight: var(--weight-medium);
+}
+
+.row[data-status="cancelled"] .stop,
+.row[data-status="interrupted"] .stop {
+  opacity: 1;
+}
+
+.row[data-status="cancelled"] .label {
+  color: var(--plan-dim);
+}
+
+.row[data-status="interrupted"] .icon,
+.row[data-status="interrupted"] .label {
+  color: var(--color-warning-text);
+}
+
+.reason {
+  display: block;
+  margin-top: 1px;
+  color: var(--color-error-text);
+  font-size: var(--text-caption);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.prog {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--plan-fg);
+}
+
+.prog .dash {
+  opacity: 1;
+}
+
+.progRing {
+  stroke: currentColor;
+  opacity: 0.9;
+}
+
+.progRingMuted {
+  stroke: var(--color-text-3);
+  opacity: 0.85;
+}
+
+.progDot {
+  fill: var(--color-text-2);
+  stroke: none;
+}
+
+.progStopBox {
+  fill: currentColor;
+  stroke: none;
+}
+
+.progGlyph {
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.progCheck {
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.prog[data-outcome="cancelled"],
+.prog[data-outcome="paused"] {
+  color: var(--color-text-2);
+}
+
+.prog[data-outcome="failed"] {
+  color: var(--color-error-text);
+}
+
+.prog[data-outcome="waiting_for_approval"],
+.prog[data-outcome="interrupted"] {
+  color: var(--color-warning-text);
+}
+
+.prog[data-outcome="completed"] {
+  color: var(--color-success-text);
+}
+
+.prog .solid {
+  stroke: currentColor;
+  opacity: 1;
+}
+
+.pie {
+  stroke: var(--plan-fg);
+  stroke-width: 4.8;
+  stroke-linecap: butt;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--p, 0));
+  transform: rotate(-90deg);
+  transform-origin: 8px 8px;
+  transition: stroke-dashoffset var(--duration-normal) var(--ease-move);
+}
+
+.group + .group {
+  margin-top: 5px;
+}
+
+.groupHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 3px 8px 1px;
+  color: var(--plan-dash);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+}
+
+.groupCount {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (pointer: coarse), (max-width: 768px) {
+  .head {
+    min-height: 44px;
+  }
+
+  .card {
+    padding: 4px;
+  }
+
+  .scroller {
+    max-height: 34dvh;
+  }
+
+  .actionBtn {
+    min-height: 36px;
+    padding: 5px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    font-size: var(--text-label);
+  }
+
+  .head {
+    padding: 5px 8px;
+    align-items: center;
+  }
+
+  .meta {
+    font-size: var(--text-micro);
+  }
+}
+
+@media (forced-colors: active) {
+  .card {
+    border-color: CanvasText;
+  }
+
+  .label {
+    background: none;
+  }
+
+  .row[data-status="done"] .label {
+    text-decoration: line-through;
+  }
+
+  .row[data-status="done"] .label,
+  .row[data-status="done"] .icon {
+    color: GrayText;
+  }
+
+  .row[data-status="pending"] .icon,
+  .row[data-status="pending"] .label,
+  .row[data-status="active"] .icon,
+  .row[data-status="active"] .label,
+  .row[data-status="interrupted"] .icon,
+  .row[data-status="interrupted"] .label,
+  .meta {
+    color: CanvasText;
+  }
+
+  .row[data-status="active"] {
+    background: Highlight;
+  }
+
+  .row[data-status="active"] .label,
+  .row[data-status="active"] .icon {
+    color: HighlightText;
+  }
+
+  .dash {
+    stroke: GrayText;
+  }
+
+  .pie,
+  .prog .solid,
+  .meterFill {
+    stroke: CanvasText;
+    background: CanvasText;
+  }
+
+  .head:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clip,
+  .card,
+  .pie,
+  .meterFill,
+  .chevron {
+    transition-duration: 1ms;
+  }
+}

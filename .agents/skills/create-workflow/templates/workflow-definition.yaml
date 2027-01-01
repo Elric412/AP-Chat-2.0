@@ -1,0 +1,55 @@
+# Blank scaffold. Every field is shown — required fields uncommented,
+# optional fields commented. Copy this file, rename it to `<name>.yaml`,
+# and fill in the blanks. Delete every comment that you do not need.
+#
+# Required: version, name, steps[].id, steps[].name, steps[].prompt.
+# Everything else is optional.
+
+version: 1
+name: my-workflow
+# description: >-
+#   One- or two-sentence summary of what this workflow accomplishes,
+#   plus any params the caller must override at run time.
+
+# params:
+#   topic: "default value"
+#   target: "another default"
+
+steps:
+  - id: step-one
+    name: First step
+    prompt: >-
+      Imperative instruction for the executor. State the input, the
+      work, and the named artifact this step must write. Reference any
+      {{ params }} explicitly. Self-contained — the executor will not
+      see prior conversation.
+    # requires: []
+    produces:
+      - output.md
+    # context_from:
+    #   - some-prior-step
+
+    # Pick exactly one verifier. Prefer deterministic gates
+    # (shell-command, content-heuristic). Use prompt-verify only when the
+    # judgment is genuinely subjective. Use human-review for irreversible
+    # or public-facing steps.
+
+    # verify:
+    #   policy: content-heuristic
+    #   minSize: 100
+    #   pattern: "## Summary"
+
+    # verify:
+    #   policy: shell-command
+    #   command: "test -f output.md"
+
+    # verify:
+    #   policy: prompt-verify
+    #   prompt: "Does the output meet the stated quality bar? Answer PASS or FAIL with one sentence."
+
+    # verify:
+    #   policy: human-review
+
+    # iterate:
+    #   source: file-list.txt
+    #   pattern: "^(.+)$"

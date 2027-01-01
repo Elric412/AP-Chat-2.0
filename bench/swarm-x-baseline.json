@@ -1,0 +1,171 @@
+{
+  "mode": "baseline",
+  "timestamp": "2026-12-19T11:25:26.572Z",
+  "nodeVersion": "v22.24.0",
+  "cases": [
+    {
+      "name": "swarm_4_independent_pool4",
+      "category": "swarm",
+      "durationMs": 22.324,
+      "p50Ms": 21.905,
+      "p95Ms": 22.086,
+      "p99Ms": 22.086,
+      "throughputPerSec": 179.176,
+      "maxConcurrent": 4,
+      "firstWorkerStartMs": 0.294,
+      "fullFanOutMs": 0.463,
+      "notes": "pool=4, tasks=4, taskDelay=20ms"
+    },
+    {
+      "name": "swarm_8_independent_pool3",
+      "category": "swarm",
+      "durationMs": 94.49,
+      "p50Ms": 73.666,
+      "p95Ms": 94.264,
+      "p99Ms": 94.264,
+      "throughputPerSec": 84.665,
+      "maxConcurrent": 3,
+      "firstWorkerStartMs": 0.254,
+      "fullFanOutMs": 73.84,
+      "notes": "pool=3, tasks=8, taskDelay=20ms"
+    },
+    {
+      "name": "swarm_8_independent_pool8",
+      "category": "swarm",
+      "durationMs": 20.786,
+      "p50Ms": 20.707,
+      "p95Ms": 20.735,
+      "p99Ms": 20.735,
+      "throughputPerSec": 384.878,
+      "maxConcurrent": 8,
+      "firstWorkerStartMs": 0.074,
+      "fullFanOutMs": 0.121,
+      "notes": "pool=8, tasks=8, taskDelay=20ms"
+    },
+    {
+      "name": "swarm_16_independent_pool3",
+      "category": "swarm",
+      "durationMs": 101.55,
+      "p50Ms": 55.197,
+      "p95Ms": 101.315,
+      "p99Ms": 101.315,
+      "throughputPerSec": 157.558,
+      "maxConcurrent": 3,
+      "firstWorkerStartMs": 0.247,
+      "fullFanOutMs": 86.253,
+      "notes": "pool=3, tasks=16, taskDelay=15ms"
+    },
+    {
+      "name": "swarm_16_independent_pool8",
+      "category": "swarm",
+      "durationMs": 34.135,
+      "p50Ms": 15.539,
+      "p95Ms": 34.067,
+      "p99Ms": 34.067,
+      "throughputPerSec": 468.725,
+      "maxConcurrent": 8,
+      "firstWorkerStartMs": 0.079,
+      "fullFanOutMs": 15.575,
+      "notes": "pool=8, tasks=16, taskDelay=15ms"
+    },
+    {
+      "name": "swarm_straggler_pool4",
+      "category": "swarm",
+      "durationMs": 81.282,
+      "p50Ms": 10.322,
+      "p95Ms": 81.096,
+      "maxConcurrent": 4,
+      "stragglerRatio": 8.467,
+      "notes": "1x80ms + 7x10ms across pool=4"
+    },
+    {
+      "name": "swarm_parent_spawn_4_plus_work",
+      "category": "swarm",
+      "durationMs": 57.411,
+      "parentWaitMs": 26.089,
+      "maxConcurrent": 5,
+      "notes": "blocking yieldWhile spawn (parent waits 25ms before starting 30ms independent work)"
+    },
+    {
+      "name": "swarm_pool_drain_latency",
+      "category": "swarm",
+      "durationMs": 3.267,
+      "p50Ms": 1.331,
+      "p95Ms": 20.376,
+      "p99Ms": 20.376,
+      "notes": "10 runs of 1ms task + pool.drain() (baseline polls every 25ms)"
+    },
+    {
+      "name": "swarm_pool_dispatch_overhead_1k",
+      "category": "swarm",
+      "durationMs": 3.907,
+      "dispatchOverheadMs": 0.004,
+      "throughputPerSec": 255972.019,
+      "notes": "1000 zero-delay pool submissions"
+    },
+    {
+      "name": "swarm_task_graph_ready_200x96",
+      "category": "swarm",
+      "durationMs": 5.196,
+      "throughputPerSec": 38491.51,
+      "notes": "200 calls to getReadyNodes() on 96-node DAG"
+    },
+    {
+      "name": "coord_artifact_lookup_600_queries",
+      "category": "coordination",
+      "durationMs": 1.998,
+      "throughputPerSec": 300241.244,
+      "notes": "500 artifacts, 600 queries (totalFound=135400)"
+    },
+    {
+      "name": "swarm_oqr_independent_regions_decision",
+      "category": "swarm",
+      "durationMs": 0,
+      "maxConcurrent": 4,
+      "notes": "decision=fork (Forking 4 independent regions with no cross-region boundaries.)"
+    },
+    {
+      "name": "tool_32_independent_reads",
+      "category": "tool",
+      "durationMs": 44.284,
+      "p50Ms": 5.611,
+      "p95Ms": 5.998,
+      "p99Ms": 6.001,
+      "throughputPerSec": 722.609,
+      "maxConcurrent": 4,
+      "notes": "parallelLimit=4 (legacy chunked Promise.all)"
+    },
+    {
+      "name": "tool_mixed_reads_independent_writes",
+      "category": "tool",
+      "durationMs": 138.07,
+      "maxConcurrent": 3,
+      "throughputPerSec": 86.912,
+      "notes": "9 independent reads + 3 independent writes (10ms each)"
+    },
+    {
+      "name": "tool_straggler_chunks_16",
+      "category": "tool",
+      "durationMs": 79.264,
+      "p50Ms": 5.793,
+      "p95Ms": 62.154,
+      "maxConcurrent": 4,
+      "notes": "1x60ms + 15x5ms (legacy chunked Promise.all limit=4 stalls entire chunk)"
+    },
+    {
+      "name": "tool_16_duplicate_reads_single_agent",
+      "category": "tool",
+      "durationMs": 18.885,
+      "dedupCount": 15,
+      "duplicateExecutions": 0,
+      "notes": "executions=1 (ideal=1)"
+    },
+    {
+      "name": "tool_4_same_path_writes_serialized",
+      "category": "tool",
+      "durationMs": 50.319,
+      "maxConcurrent": 1,
+      "notes": "must have maxConcurrent=1 for safety"
+    }
+  ]
+}

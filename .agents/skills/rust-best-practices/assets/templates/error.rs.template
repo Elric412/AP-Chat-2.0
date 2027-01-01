@@ -1,0 +1,70 @@
+//! Error type template for a library crate.
+//!
+//! Drop this into `src/error.rs` and adapt the variants. Re-export
+//! `Error` and `Result` from `lib.rs`:
+//!
+//! ```ignore
+//! pub use crate::error::{Error, Result};
+//! ```
+
+use std::path::PathBuf;
+use thiserror::Error;
+
+/// Convenience alias for `Result<T, Error>`.
+pub type Result<T, E = Error> = std::result::Result<T, E>;
+
+/// All errors this crate produces.
+///
+/// Marked `#[non_exhaustive]` so adding new variants is a non-breaking
+/// change. Callers should always include a `_ =>` arm in `match`.
+#[derive(Debug, Error)]
+#[non_exhaustive]
+pub enum Error {
+    /// The requested resource was not found.
+    #[error("not found: {what}")]
+    NotFound { what: String },
+
+    /// Input failed validation.
+    #[error("invalid input for {field}: {reason}")]
+    Invalid { field: &'static str, reason: String },
+
+    /// I/O failure with context.
+    #[error("I/O failure while {context}")]
+    Io {
+        context: &'static str,
+        #[source]
+        source: std::io::Error,
+    },
+
+    /// JSON parse failure with the path that was being read.
+    #[error("failed to parse JSON at {path}")]
+    Json {
+        path: PathBuf,
+        #[source]
+        source: serde_json::Error,
+    },
+    // Add variants per genuine failure mode the caller might react to differently.
+    // - One variant per failure mode (not "Other(String)").
+    // - Typed fields so callers can match on details.
+    // - #[source] preserves the underlying error chain.
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::error::Error as _;
+
+    #[test]
+    fn error_chain_is_preserved() {
+        let io_err = std::io::Error::new(std::io::ErrorKind::NotFound, "missing");
+        let err = Error::Io { context: "loading config", source: io_err };
+        assert!(err.to_string().contains("loading config"));
+        assert!(err.source().is_some());
+    }
+
+    #[test]
+    fn display_messages_are_useful() {
+        let err = Error::NotFound { what: "user 42".into() };
+        assert_eq!(err.to_string(), "not found: user 42");
+    }
+}

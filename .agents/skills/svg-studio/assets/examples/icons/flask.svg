@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img">
+  <title>flask</title>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8.5 3h7"/>
+    <path d="M10 3L10 9L4.5 18.6Q3.125 21 5.6 21L18.4 21Q20.875 21 19.5 18.6L14 9V3"/>
+    <path d="M6.56 15H17.44"/>
+  </g>
+</svg>

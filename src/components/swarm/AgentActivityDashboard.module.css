@@ -1,0 +1,683 @@
+/* ═══════════════════════════════════════════════════════════════
+   AgentActivityDashboard — Real-time observability dashboard for AI agents
+   ═══════════════════════════════════════════════════════════════ */
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  width: 100%;
+}
+
+/* ─── Hero Telemetry Bar ───────────────────────────────── */
+.telemetryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+}
+
+@media (max-width: 480px) {
+  .telemetryGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.metricCard {
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  padding: var(--space-2-5) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--dur-release) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .metricCard:hover {
+    border-color: var(--color-border-2);
+  }
+}
+
+.metricLabel {
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.metricValue {
+  font-size: var(--text-h4);
+  font-weight: var(--weight-bold);
+  font-family: var(--font-mono);
+  color: var(--color-text-1);
+  line-height: 1.2;
+}
+
+.metricSub {
+  font-size: var(--text-micro);
+  color: var(--color-text-3);
+}
+
+/* ─── Filter & Search Bar ──────────────────────────────── */
+.controlsBar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+}
+
+.controlsTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.filterSegment {
+  display: inline-flex;
+  background: var(--color-surface-2);
+  padding: 2px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-1);
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+.filterBtn {
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-3);
+  border: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-release) var(--ease-out),
+    color var(--dur-release) var(--ease-out),
+    box-shadow var(--dur-release) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .filterBtn:hover {
+    color: var(--color-text-1);
+  }
+}
+
+.filterBtn:active {
+  transform: scale(calc(1 - 0.04 * var(--m)));
+}
+
+.filterBtn[data-active="true"] {
+  background: var(--color-surface-0);
+  color: var(--color-text-1);
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--shadow-xs);
+}
+
+.filterCount {
+  font-family: var(--font-mono);
+  font-size: var(--text-mini);
+  opacity: 0.8;
+}
+
+.searchInputWrapper {
+  position: relative;
+  flex: 1;
+  min-width: 140px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-3);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 5px 8px 5px 28px;
+  font-size: var(--text-caption);
+  background: var(--color-surface-0);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  color: var(--color-text-1);
+  outline: none;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.searchInput:focus {
+  border-color: var(--color-border-2);
+}
+
+/* ─── Live Agent Cards Grid ────────────────────────────── */
+.agentGrid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.agentCard {
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color var(--dur-release) var(--ease-out),
+    box-shadow var(--dur-release) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .agentCard:hover {
+    border-color: var(--color-border-2);
+    background: var(--color-surface-1);
+  }
+}
+
+.agentCard[data-active="true"] {
+  border-color: var(--color-border-2);
+  box-shadow: 0 0 0 1px var(--color-border-2);
+}
+
+.agentCard[data-status="thinking"] {
+  border-left: 3px solid var(--color-warning);
+}
+
+.agentCard[data-status="calling_tool"] {
+  border-left: 3px solid var(--color-violet);
+}
+
+.agentCard[data-status="awaiting_child"] {
+  border-left: 3px solid var(--color-info);
+}
+
+.agentCard[data-status="done"],
+.agentCard[data-status="succeeded"] {
+  border-left: 3px solid var(--color-success);
+}
+
+.agentCard[data-status="failed"],
+.agentCard[data-status="cancelled"] {
+  border-left: 3px solid var(--color-error);
+}
+
+.agentCard[data-status="idle"],
+.agentCard[data-status="pending"],
+.agentCard[data-status="ready"] {
+  border-left: 3px solid var(--color-border-2);
+}
+
+/* ─── Agent Card Header ────────────────────────────────── */
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.identityRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2-5);
+  min-width: 0;
+  flex: 1;
+}
+
+.roleAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-text-1);
+}
+
+.identityText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.agentName {
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-1);
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.metaLine {
+  font-size: var(--text-micro);
+  color: var(--color-text-3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.dotSep {
+  color: var(--color-border-2);
+  font-weight: var(--weight-bold);
+}
+
+.depthIndicator {
+  font-family: var(--font-mono);
+  font-size: var(--text-mini);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-3);
+}
+
+/* ─── Live Status Pulse Indicator ──────────────────────── */
+.statusBadgeWrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.liveIndicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-micro);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  color: var(--color-text-2);
+  border: 1px solid var(--color-border-1);
+}
+
+.beaconDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.liveIndicator[data-status="thinking"] {
+  background: color-mix(in srgb, var(--color-warning) 12%, transparent);
+  color: var(--color-warning-text);
+  border-color: color-mix(in srgb, var(--color-warning) 25%, transparent);
+}
+
+.liveIndicator[data-status="calling_tool"] {
+  background: color-mix(in srgb, var(--color-violet) 12%, transparent);
+  color: var(--color-violet-text);
+  border-color: color-mix(in srgb, var(--color-violet) 25%, transparent);
+}
+
+.liveIndicator[data-status="awaiting_child"] {
+  background: color-mix(in srgb, var(--color-info) 12%, transparent);
+  color: var(--color-info);
+  border-color: color-mix(in srgb, var(--color-info) 25%, transparent);
+}
+
+.liveIndicator[data-status="done"],
+.liveIndicator[data-status="succeeded"] {
+  background: color-mix(in srgb, var(--color-success) 12%, transparent);
+  color: var(--color-success-text);
+  border-color: color-mix(in srgb, var(--color-success) 25%, transparent);
+}
+
+.liveIndicator[data-status="failed"] {
+  background: color-mix(in srgb, var(--color-error) 12%, transparent);
+  color: var(--color-error);
+  border-color: color-mix(in srgb, var(--color-error) 25%, transparent);
+}
+
+/* ─── Active Processing Cycle Heartbeat Animation ────────── */
+.liveIndicator[data-status="thinking"],
+.liveIndicator[data-status="calling_tool"],
+.liveIndicator[data-status="awaiting_child"],
+.liveIndicator[data-status="running"] {
+  animation: agentHeartbeat 1.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-origin: center center;
+  will-change: transform, box-shadow;
+}
+
+.liveIndicator[data-status="thinking"] .beaconDot,
+.liveIndicator[data-status="calling_tool"] .beaconDot,
+.liveIndicator[data-status="awaiting_child"] .beaconDot,
+.liveIndicator[data-status="running"] .beaconDot {
+  animation: dotHeartbeat 1.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes agentHeartbeat {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  14% {
+    transform: scale(1.035);
+    box-shadow: 0 0 6px 1px color-mix(in srgb, currentColor 28%, transparent);
+  }
+  28% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  42% {
+    transform: scale(1.045);
+    box-shadow: 0 0 8px 2px color-mix(in srgb, currentColor 38%, transparent);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes dotHeartbeat {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.65;
+  }
+  14% {
+    transform: scale(1.35);
+    opacity: 1;
+    filter: drop-shadow(0 0 2px currentColor);
+  }
+  28% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  42% {
+    transform: scale(1.5);
+    opacity: 1;
+    filter: drop-shadow(0 0 3px currentColor);
+  }
+  70% {
+    transform: scale(0.9);
+    opacity: 0.65;
+    filter: none;
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 0.65;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liveIndicator[data-status="thinking"],
+  .liveIndicator[data-status="calling_tool"],
+  .liveIndicator[data-status="awaiting_child"],
+  .liveIndicator[data-status="running"] {
+    animation: none;
+    transform: none;
+  }
+  .beaconDot {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* ─── Multi-Turn Pipeline Tracker ──────────────────────── */
+.turnsSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-2-5);
+  border: 1px solid var(--color-border-1);
+}
+
+.turnsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-micro);
+  color: var(--color-text-3);
+}
+
+.turnStepsTrack {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.turnStepNode {
+  flex: 1;
+  height: 4px;
+  background: var(--color-surface-3);
+  border-radius: var(--radius-xs);
+  position: relative;
+  overflow: hidden;
+  transition: background-color var(--duration-fast);
+}
+
+.turnStepNode[data-active="true"] {
+  background: var(--color-violet);
+}
+
+.turnStepNode[data-completed="true"] {
+  background: var(--color-success);
+}
+
+.turnStepNode[data-failed="true"] {
+  background: var(--color-error);
+}
+
+/* ─── Live Action Stream Excerpt ───────────────────────── */
+.liveFeedBox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  background: var(--color-surface-0);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-2-5);
+  font-size: var(--text-caption);
+  color: var(--color-text-2);
+  line-height: 1.45;
+}
+
+.feedIcon {
+  color: var(--color-text-3);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.feedText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.feedToolBadge {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--color-violet-text);
+  font-weight: var(--weight-medium);
+}
+
+/* ─── Stats Footnote Row ───────────────────────────────── */
+.cardFootnote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-micro);
+  color: var(--color-text-3);
+  padding-top: 2px;
+}
+
+.statsCluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+}
+
+.statItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.inspectBtn {
+  font-size: var(--text-micro);
+  color: var(--color-text-2);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+  transition:
+    background-color var(--dur-release) var(--ease-out),
+    color var(--dur-release) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .inspectBtn:hover {
+    background: var(--color-surface-2);
+    color: var(--color-text-1);
+  }
+}
+
+.inspectBtn:active {
+  transform: scale(calc(1 - 0.04 * var(--m)));
+}
+
+.inspectChevron {
+  transition: transform var(--dur-enter) var(--ease-out);
+  transform: rotate(-90deg);
+}
+
+.inspectChevron[data-open="true"] {
+  transform: rotate(0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inspectChevron {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* ─── Detailed Drawer / Accordion ──────────────────────── */
+.drawerContent {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2-5);
+  border-top: 1px dashed var(--color-border-1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--text-caption);
+}
+
+.detailSection {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detailTitle {
+  font-size: var(--text-micro);
+  text-transform: uppercase;
+  color: var(--color-text-3);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.05em;
+}
+
+.detailBody {
+  background: var(--color-surface-0);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  font-size: var(--text-caption);
+  color: var(--color-text-2);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.outputPreview {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+}
+
+/* ─── Empty State ──────────────────────────────────────── */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-6) var(--space-4);
+  gap: var(--space-3);
+  border: 1px dashed var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-1);
+}
+
+.emptyIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-3);
+}
+
+.emptyTitle {
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-1);
+}
+
+.emptyText {
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+  max-width: 320px;
+  line-height: 1.5;
+}

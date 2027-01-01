@@ -1,0 +1,73 @@
+//! Binary entry point template — keep this thin.
+//!
+//! `main.rs` should parse arguments, set up logging, and delegate to
+//! library functions. Real logic lives in `lib.rs` so it can be tested
+//! and reused.
+
+use anyhow::{Context, Result};
+use clap::Parser;
+
+#[derive(Parser, Debug)]
+#[command(name = env!("CARGO_PKG_NAME"), version, about)]
+struct Cli {
+    /// Verbosity (-v info, -vv debug, -vvv trace).
+    #[arg(short, long, action = clap::ArgAction::Count)]
+    verbose: u8,
+
+    #[command(subcommand)]
+    command: Command,
+}
+
+#[derive(clap::Subcommand, Debug)]
+enum Command {
+    /// Replace with your subcommand(s).
+    Run {
+        /// Replace with your arguments.
+        #[arg(short, long)]
+        input: String,
+    },
+}
+
+fn main() {
+    match real_main() {
+        Ok(()) => {}
+        Err(e) => {
+            eprintln!("error: {e:#}");
+            std::process::exit(1);
+        }
+    }
+}
+
+fn real_main() -> Result<()> {
+    let cli = Cli::parse();
+    init_logging(cli.verbose);
+
+    match cli.command {
+        Command::Run { input } => {
+            run(&input).with_context(|| format!("running with input {input:?}"))
+        }
+    }
+}
+
+fn init_logging(verbosity: u8) {
+    let default = match verbosity {
+        0 => "warn",
+        1 => "info",
+        2 => "debug",
+        _ => "trace",
+    };
+    let filter = tracing_subscriber::EnvFilter::try_from_default_env()
+        .unwrap_or_else(|_| default.into());
+    tracing_subscriber::fmt()
+        .with_env_filter(filter)
+        .with_writer(std::io::stderr)
+        .compact()
+        .init();
+}
+
+fn run(input: &str) -> Result<()> {
+    tracing::info!(%input, "running");
+    // Delegate to library functions. Replace this stub.
+    println!("{input}");
+    Ok(())
+}

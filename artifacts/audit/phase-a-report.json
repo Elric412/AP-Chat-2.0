@@ -1,0 +1,2599 @@
+{
+  "dark-w360": {
+    "docScrollWidth": 360,
+    "docClientWidth": 360,
+    "horizontalOverflow": false,
+    "header": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 48,
+        "right": 360,
+        "bottom": 48
+      },
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflow": 0,
+      "controls": [
+        {
+          "label": "Open sidebar",
+          "x": 8,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 40,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Select model",
+          "x": 46,
+          "y": 10,
+          "w": 140,
+          "h": 28,
+          "right": 186,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Enable web search",
+          "x": 192,
+          "y": 11,
+          "w": 23,
+          "h": 26,
+          "right": 215,
+          "bottom": 37,
+          "visible": true
+        },
+        {
+          "label": "Thinking Orbs Gallery & Playground",
+          "x": 256,
+          "y": 10,
+          "w": 28,
+          "h": 28,
+          "right": 284,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Toggle agent swarm mode",
+          "x": 290,
+          "y": 10,
+          "w": 28,
+          "h": 28,
+          "right": 318,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Toggle parameters",
+          "x": 324,
+          "y": 10,
+          "w": 28,
+          "h": 28,
+          "right": 352,
+          "bottom": 38,
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "offRightEdge": [],
+      "minX": 8
+    },
+    "composer": {
+      "textColor": "rgb(240, 240, 240)",
+      "fontSize": "15px",
+      "lineHeight": "21.75px",
+      "caretColor": "rgb(240, 240, 240)",
+      "placeholderClass": "composer-textarea relative block h-full w-full resize-none b",
+      "pillTag": "DIV.relative border border-white/10 shadow-l",
+      "pillBg": "rgba(28, 28, 31, 0.95)",
+      "pillBorderRadius": "26px",
+      "pillHeight": 50,
+      "contrastTextOnPill": 14.92,
+      "placeholderColor": "rgb(240, 240, 240)"
+    },
+    "smallTargets": [
+      "23x26 \"Enable web search\"",
+      "320x4 \"Temperature\"",
+      "320x4 \"Top P\"",
+      "320x4 \"Top K\"",
+      "320x4 \"Presence penalty\"",
+      "40x22 \"Toggle thinking\"",
+      "40x22 \"Toggle streaming\""
+    ],
+    "promptCards": [
+      {
+        "i": 1,
+        "x": 28,
+        "y": 480,
+        "w": 304,
+        "h": 92,
+        "right": 332,
+        "bottom": 572,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 2,
+        "x": 28,
+        "y": 582,
+        "w": 304,
+        "h": 92,
+        "right": 332,
+        "bottom": 673,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 3,
+        "x": 28,
+        "y": 683,
+        "w": 304,
+        "h": 92,
+        "right": 332,
+        "bottom": 775,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 4,
+        "x": 28,
+        "y": 785,
+        "w": 304,
+        "h": 92,
+        "right": 332,
+        "bottom": 877,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 5,
+        "x": 28,
+        "y": 887,
+        "w": 304,
+        "h": 92,
+        "right": 332,
+        "bottom": 978,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 6,
+        "x": 28,
+        "y": 988,
+        "w": 304,
+        "h": 92,
+        "right": 332,
+        "bottom": 1080,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 7,
+        "x": 28,
+        "y": 1090,
+        "w": 304,
+        "h": 92,
+        "right": 332,
+        "bottom": 1181,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 8,
+        "x": 28,
+        "y": 1191,
+        "w": 304,
+        "h": 92,
+        "right": 332,
+        "bottom": 1283,
+        "transform": "none",
+        "inlineTransform": "none"
+      }
+    ],
+    "sidebar": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 740,
+        "right": 1,
+        "bottom": 740
+      },
+      "visible": true,
+      "overflowX": 84,
+      "shortcuts": [
+        {
+          "label": "Skills ●",
+          "x": 8,
+          "y": 58,
+          "w": 24,
+          "h": 44,
+          "right": 32,
+          "bottom": 102,
+          "visible": true
+        },
+        {
+          "label": "Artifacts",
+          "x": 8,
+          "y": 102,
+          "w": 24,
+          "h": 44,
+          "right": 32,
+          "bottom": 146,
+          "visible": true
+        },
+        {
+          "label": "Projects",
+          "x": 8,
+          "y": 146,
+          "w": 24,
+          "h": 44,
+          "right": 32,
+          "bottom": 190,
+          "visible": true
+        }
+      ]
+    },
+    "fonts": {
+      "body": "Outfit, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "h1": "\"Space Grotesk\", Outfit, sans-serif",
+      "bodySize": "14px",
+      "outfitLoaded": true,
+      "groteskLoaded": false,
+      "monoLoaded": false
+    },
+    "theme": "dark",
+    "glass": "standard",
+    "transcript": null
+  },
+  "dark-w414": {
+    "docScrollWidth": 414,
+    "docClientWidth": 414,
+    "horizontalOverflow": false,
+    "header": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 414,
+        "h": 48,
+        "right": 414,
+        "bottom": 48
+      },
+      "scrollWidth": 414,
+      "clientWidth": 414,
+      "overflow": 0,
+      "controls": [
+        {
+          "label": "Open sidebar",
+          "x": 8,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 40,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Select model",
+          "x": 46,
+          "y": 10,
+          "w": 140,
+          "h": 28,
+          "right": 186,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Enable web search",
+          "x": 192,
+          "y": 11,
+          "w": 23,
+          "h": 26,
+          "right": 215,
+          "bottom": 37,
+          "visible": true
+        },
+        {
+          "label": "Thinking Orbs Gallery & Playground",
+          "x": 310,
+          "y": 10,
+          "w": 28,
+          "h": 28,
+          "right": 338,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Toggle agent swarm mode",
+          "x": 344,
+          "y": 10,
+          "w": 28,
+          "h": 28,
+          "right": 372,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Toggle parameters",
+          "x": 378,
+          "y": 10,
+          "w": 28,
+          "h": 28,
+          "right": 406,
+          "bottom": 38,
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "offRightEdge": [],
+      "minX": 8
+    },
+    "composer": {
+      "textColor": "rgb(240, 240, 240)",
+      "fontSize": "15px",
+      "lineHeight": "21.75px",
+      "caretColor": "rgb(240, 240, 240)",
+      "placeholderClass": "composer-textarea relative block h-full w-full resize-none b",
+      "pillTag": "DIV.relative border border-white/10 shadow-l",
+      "pillBg": "rgba(28, 28, 31, 0.95)",
+      "pillBorderRadius": "26px",
+      "pillHeight": 50,
+      "contrastTextOnPill": 14.92,
+      "placeholderColor": "rgb(240, 240, 240)"
+    },
+    "smallTargets": [
+      "23x26 \"Enable web search\"",
+      "374x4 \"Temperature\"",
+      "374x4 \"Top P\"",
+      "374x4 \"Top K\"",
+      "374x4 \"Presence penalty\"",
+      "40x22 \"Toggle thinking\"",
+      "40x22 \"Toggle streaming\""
+    ],
+    "promptCards": [
+      {
+        "i": 1,
+        "x": 28,
+        "y": 480,
+        "w": 358,
+        "h": 92,
+        "right": 386,
+        "bottom": 572,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 2,
+        "x": 28,
+        "y": 582,
+        "w": 358,
+        "h": 92,
+        "right": 386,
+        "bottom": 673,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 3,
+        "x": 28,
+        "y": 683,
+        "w": 358,
+        "h": 92,
+        "right": 386,
+        "bottom": 775,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 4,
+        "x": 28,
+        "y": 785,
+        "w": 358,
+        "h": 92,
+        "right": 386,
+        "bottom": 877,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 5,
+        "x": 28,
+        "y": 887,
+        "w": 358,
+        "h": 92,
+        "right": 386,
+        "bottom": 978,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 6,
+        "x": 28,
+        "y": 988,
+        "w": 358,
+        "h": 92,
+        "right": 386,
+        "bottom": 1080,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 7,
+        "x": 28,
+        "y": 1090,
+        "w": 358,
+        "h": 92,
+        "right": 386,
+        "bottom": 1181,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 8,
+        "x": 28,
+        "y": 1191,
+        "w": 358,
+        "h": 92,
+        "right": 386,
+        "bottom": 1283,
+        "transform": "none",
+        "inlineTransform": "none"
+      }
+    ],
+    "sidebar": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 896,
+        "right": 1,
+        "bottom": 896
+      },
+      "visible": true,
+      "overflowX": 84,
+      "shortcuts": [
+        {
+          "label": "Skills ●",
+          "x": 8,
+          "y": 58,
+          "w": 24,
+          "h": 44,
+          "right": 32,
+          "bottom": 102,
+          "visible": true
+        },
+        {
+          "label": "Artifacts",
+          "x": 8,
+          "y": 102,
+          "w": 24,
+          "h": 44,
+          "right": 32,
+          "bottom": 146,
+          "visible": true
+        },
+        {
+          "label": "Projects",
+          "x": 8,
+          "y": 146,
+          "w": 24,
+          "h": 44,
+          "right": 32,
+          "bottom": 190,
+          "visible": true
+        }
+      ]
+    },
+    "fonts": {
+      "body": "Outfit, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "h1": "\"Space Grotesk\", Outfit, sans-serif",
+      "bodySize": "14px",
+      "outfitLoaded": true,
+      "groteskLoaded": false,
+      "monoLoaded": false
+    },
+    "theme": "dark",
+    "glass": "standard",
+    "transcript": null
+  },
+  "dark-w768": {
+    "docScrollWidth": 768,
+    "docClientWidth": 768,
+    "horizontalOverflow": false,
+    "header": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 768,
+        "h": 48,
+        "right": 768,
+        "bottom": 48
+      },
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": 0,
+      "controls": [
+        {
+          "label": "Open sidebar",
+          "x": 8,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 40,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Select model",
+          "x": 46,
+          "y": 10,
+          "w": 140,
+          "h": 28,
+          "right": 186,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Enable web search",
+          "x": 192,
+          "y": 11,
+          "w": 23,
+          "h": 26,
+          "right": 215,
+          "bottom": 37,
+          "visible": true
+        },
+        {
+          "label": "Thinking Orbs Gallery & Playground",
+          "x": 664,
+          "y": 10,
+          "w": 28,
+          "h": 28,
+          "right": 692,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Toggle agent swarm mode",
+          "x": 698,
+          "y": 10,
+          "w": 28,
+          "h": 28,
+          "right": 726,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Toggle parameters",
+          "x": 732,
+          "y": 10,
+          "w": 28,
+          "h": 28,
+          "right": 760,
+          "bottom": 38,
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "offRightEdge": [],
+      "minX": 8
+    },
+    "composer": {
+      "textColor": "rgb(240, 240, 240)",
+      "fontSize": "15px",
+      "lineHeight": "21.75px",
+      "caretColor": "rgb(240, 240, 240)",
+      "placeholderClass": "composer-textarea relative block h-full w-full resize-none b",
+      "pillTag": "DIV.relative border border-white/10 shadow-l",
+      "pillBg": "rgba(28, 28, 31, 0.95)",
+      "pillBorderRadius": "26px",
+      "pillHeight": 50,
+      "contrastTextOnPill": 14.92,
+      "placeholderColor": "rgb(240, 240, 240)"
+    },
+    "smallTargets": [
+      "23x26 \"Enable web search\"",
+      "728x4 \"Temperature\"",
+      "728x4 \"Top P\"",
+      "728x4 \"Top K\"",
+      "728x4 \"Presence penalty\"",
+      "40x22 \"Toggle thinking\"",
+      "40x22 \"Toggle streaming\""
+    ],
+    "promptCards": [
+      {
+        "i": 1,
+        "x": 90,
+        "y": 457,
+        "w": 588,
+        "h": 72,
+        "right": 678,
+        "bottom": 529,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 2,
+        "x": 90,
+        "y": 539,
+        "w": 588,
+        "h": 72,
+        "right": 678,
+        "bottom": 611,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 3,
+        "x": 90,
+        "y": 621,
+        "w": 588,
+        "h": 72,
+        "right": 678,
+        "bottom": 694,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 4,
+        "x": 90,
+        "y": 704,
+        "w": 588,
+        "h": 72,
+        "right": 678,
+        "bottom": 776,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 5,
+        "x": 90,
+        "y": 786,
+        "w": 588,
+        "h": 72,
+        "right": 678,
+        "bottom": 858,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 6,
+        "x": 90,
+        "y": 868,
+        "w": 588,
+        "h": 72,
+        "right": 678,
+        "bottom": 941,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 7,
+        "x": 90,
+        "y": 951,
+        "w": 588,
+        "h": 72,
+        "right": 678,
+        "bottom": 1023,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 8,
+        "x": 90,
+        "y": 1033,
+        "w": 588,
+        "h": 72,
+        "right": 678,
+        "bottom": 1106,
+        "transform": "none",
+        "inlineTransform": "none"
+      }
+    ],
+    "sidebar": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1024,
+        "right": 1,
+        "bottom": 1024
+      },
+      "visible": true,
+      "overflowX": 84,
+      "shortcuts": [
+        {
+          "label": "Skills ●",
+          "x": 8,
+          "y": 58,
+          "w": 24,
+          "h": 44,
+          "right": 32,
+          "bottom": 102,
+          "visible": true
+        },
+        {
+          "label": "Artifacts",
+          "x": 8,
+          "y": 102,
+          "w": 24,
+          "h": 44,
+          "right": 32,
+          "bottom": 146,
+          "visible": true
+        },
+        {
+          "label": "Projects",
+          "x": 8,
+          "y": 146,
+          "w": 24,
+          "h": 44,
+          "right": 32,
+          "bottom": 190,
+          "visible": true
+        }
+      ]
+    },
+    "fonts": {
+      "body": "Outfit, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "h1": "\"Space Grotesk\", Outfit, sans-serif",
+      "bodySize": "14px",
+      "outfitLoaded": true,
+      "groteskLoaded": false,
+      "monoLoaded": false
+    },
+    "theme": "dark",
+    "glass": "standard",
+    "transcript": null
+  },
+  "dark-w1280": {
+    "docScrollWidth": 1280,
+    "docClientWidth": 1280,
+    "horizontalOverflow": false,
+    "header": {
+      "rect": {
+        "x": 260,
+        "y": 0,
+        "w": 1020,
+        "h": 48,
+        "right": 1280,
+        "bottom": 48
+      },
+      "scrollWidth": 1020,
+      "clientWidth": 1020,
+      "overflow": 0,
+      "controls": [
+        {
+          "label": "Select model",
+          "x": 276,
+          "y": 7,
+          "w": 183,
+          "h": 34,
+          "right": 459,
+          "bottom": 41,
+          "visible": true
+        },
+        {
+          "label": "Enable web search",
+          "x": 467,
+          "y": 10,
+          "w": 74,
+          "h": 28,
+          "right": 541,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Toggle parallel compare",
+          "x": 1032,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1064,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Toggle canvas",
+          "x": 1072,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1104,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Thinking Orbs Gallery & Playground",
+          "x": 1112,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1144,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Toggle agent swarm mode",
+          "x": 1152,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1184,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Toggle parameters",
+          "x": 1192,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1224,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Settings",
+          "x": 1232,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1264,
+          "bottom": 40,
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "offRightEdge": [],
+      "minX": 276
+    },
+    "composer": {
+      "textColor": "rgb(240, 240, 240)",
+      "fontSize": "15px",
+      "lineHeight": "21.75px",
+      "caretColor": "rgb(240, 240, 240)",
+      "placeholderClass": "composer-textarea relative block h-full w-full resize-none b",
+      "pillTag": "DIV.relative border border-white/10 shadow-l",
+      "pillBg": "rgba(28, 28, 31, 0.95)",
+      "pillBorderRadius": "26px",
+      "pillHeight": 50,
+      "contrastTextOnPill": 14.92,
+      "placeholderColor": "rgb(240, 240, 240)"
+    },
+    "smallTargets": [
+      "279x4 \"Temperature\"",
+      "279x4 \"Top P\"",
+      "279x4 \"Top K\"",
+      "279x4 \"Presence penalty\"",
+      "40x22 \"Toggle thinking\"",
+      "40x22 \"Toggle streaming\""
+    ],
+    "promptCards": [
+      {
+        "i": 1,
+        "x": 492,
+        "y": 470,
+        "w": 272,
+        "h": 96,
+        "right": 764,
+        "bottom": 566,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 2,
+        "x": 776,
+        "y": 470,
+        "w": 272,
+        "h": 96,
+        "right": 1048,
+        "bottom": 566,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 3,
+        "x": 492,
+        "y": 578,
+        "w": 272,
+        "h": 96,
+        "right": 764,
+        "bottom": 673,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 4,
+        "x": 776,
+        "y": 578,
+        "w": 272,
+        "h": 96,
+        "right": 1048,
+        "bottom": 673,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 5,
+        "x": 492,
+        "y": 685,
+        "w": 272,
+        "h": 96,
+        "right": 764,
+        "bottom": 781,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 6,
+        "x": 776,
+        "y": 685,
+        "w": 272,
+        "h": 96,
+        "right": 1048,
+        "bottom": 781,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 7,
+        "x": 492,
+        "y": 793,
+        "w": 272,
+        "h": 96,
+        "right": 764,
+        "bottom": 888,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 8,
+        "x": 776,
+        "y": 793,
+        "w": 272,
+        "h": 96,
+        "right": 1048,
+        "bottom": 888,
+        "transform": "none",
+        "inlineTransform": "none"
+      }
+    ],
+    "sidebar": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 800,
+        "right": 260,
+        "bottom": 800
+      },
+      "visible": true,
+      "overflowX": 0,
+      "shortcuts": [
+        {
+          "label": "Skills ●",
+          "x": 8,
+          "y": 62,
+          "w": 243,
+          "h": 40,
+          "right": 251,
+          "bottom": 102,
+          "visible": true
+        },
+        {
+          "label": "Artifacts",
+          "x": 8,
+          "y": 102,
+          "w": 243,
+          "h": 40,
+          "right": 251,
+          "bottom": 142,
+          "visible": true
+        },
+        {
+          "label": "Projects",
+          "x": 8,
+          "y": 142,
+          "w": 243,
+          "h": 40,
+          "right": 251,
+          "bottom": 182,
+          "visible": true
+        }
+      ]
+    },
+    "fonts": {
+      "body": "Outfit, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "h1": "\"Space Grotesk\", Outfit, sans-serif",
+      "bodySize": "14px",
+      "outfitLoaded": true,
+      "groteskLoaded": false,
+      "monoLoaded": false
+    },
+    "theme": "dark",
+    "glass": "standard",
+    "transcript": null
+  },
+  "dark-w1920": {
+    "docScrollWidth": 1920,
+    "docClientWidth": 1920,
+    "horizontalOverflow": false,
+    "header": {
+      "rect": {
+        "x": 284,
+        "y": 0,
+        "w": 1636,
+        "h": 48,
+        "right": 1920,
+        "bottom": 48
+      },
+      "scrollWidth": 1636,
+      "clientWidth": 1636,
+      "overflow": 0,
+      "controls": [
+        {
+          "label": "Select model",
+          "x": 300,
+          "y": 7,
+          "w": 183,
+          "h": 34,
+          "right": 483,
+          "bottom": 41,
+          "visible": true
+        },
+        {
+          "label": "Enable web search",
+          "x": 491,
+          "y": 10,
+          "w": 74,
+          "h": 28,
+          "right": 565,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Toggle parallel compare",
+          "x": 1672,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1704,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Toggle canvas",
+          "x": 1712,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1744,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Thinking Orbs Gallery & Playground",
+          "x": 1752,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1784,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Toggle agent swarm mode",
+          "x": 1792,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1824,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Toggle parameters",
+          "x": 1832,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1864,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Settings",
+          "x": 1872,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1904,
+          "bottom": 40,
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "offRightEdge": [],
+      "minX": 300
+    },
+    "composer": {
+      "textColor": "rgb(240, 240, 240)",
+      "fontSize": "15px",
+      "lineHeight": "21.75px",
+      "caretColor": "rgb(240, 240, 240)",
+      "placeholderClass": "composer-textarea relative block h-full w-full resize-none b",
+      "pillTag": "DIV.relative border border-white/10 shadow-l",
+      "pillBg": "rgba(28, 28, 31, 0.95)",
+      "pillBorderRadius": "26px",
+      "pillHeight": 50,
+      "contrastTextOnPill": 14.92,
+      "placeholderColor": "rgb(240, 240, 240)"
+    },
+    "smallTargets": [
+      "279x4 \"Temperature\"",
+      "279x4 \"Top P\"",
+      "279x4 \"Top K\"",
+      "279x4 \"Presence penalty\"",
+      "40x22 \"Toggle thinking\"",
+      "40x22 \"Toggle streaming\""
+    ],
+    "promptCards": [
+      {
+        "i": 1,
+        "x": 824,
+        "y": 470,
+        "w": 272,
+        "h": 96,
+        "right": 1096,
+        "bottom": 566,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 2,
+        "x": 1108,
+        "y": 470,
+        "w": 272,
+        "h": 96,
+        "right": 1380,
+        "bottom": 566,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 3,
+        "x": 824,
+        "y": 578,
+        "w": 272,
+        "h": 96,
+        "right": 1096,
+        "bottom": 673,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 4,
+        "x": 1108,
+        "y": 578,
+        "w": 272,
+        "h": 96,
+        "right": 1380,
+        "bottom": 673,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 5,
+        "x": 824,
+        "y": 685,
+        "w": 272,
+        "h": 96,
+        "right": 1096,
+        "bottom": 781,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 6,
+        "x": 1108,
+        "y": 685,
+        "w": 272,
+        "h": 96,
+        "right": 1380,
+        "bottom": 781,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 7,
+        "x": 824,
+        "y": 793,
+        "w": 272,
+        "h": 96,
+        "right": 1096,
+        "bottom": 888,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 8,
+        "x": 1108,
+        "y": 793,
+        "w": 272,
+        "h": 96,
+        "right": 1380,
+        "bottom": 888,
+        "transform": "none",
+        "inlineTransform": "none"
+      }
+    ],
+    "sidebar": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 284,
+        "h": 1080,
+        "right": 284,
+        "bottom": 1080
+      },
+      "visible": true,
+      "overflowX": 0,
+      "shortcuts": [
+        {
+          "label": "Skills ●",
+          "x": 8,
+          "y": 62,
+          "w": 267,
+          "h": 40,
+          "right": 275,
+          "bottom": 102,
+          "visible": true
+        },
+        {
+          "label": "Artifacts",
+          "x": 8,
+          "y": 102,
+          "w": 267,
+          "h": 40,
+          "right": 275,
+          "bottom": 142,
+          "visible": true
+        },
+        {
+          "label": "Projects",
+          "x": 8,
+          "y": 142,
+          "w": 267,
+          "h": 40,
+          "right": 275,
+          "bottom": 182,
+          "visible": true
+        }
+      ]
+    },
+    "fonts": {
+      "body": "Outfit, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "h1": "\"Space Grotesk\", Outfit, sans-serif",
+      "bodySize": "14px",
+      "outfitLoaded": true,
+      "groteskLoaded": false,
+      "monoLoaded": false
+    },
+    "theme": "dark",
+    "glass": "standard",
+    "transcript": null
+  },
+  "light-w360": {
+    "docScrollWidth": 360,
+    "docClientWidth": 360,
+    "horizontalOverflow": false,
+    "header": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 48,
+        "right": 360,
+        "bottom": 48
+      },
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflow": 0,
+      "controls": [
+        {
+          "label": "Open sidebar",
+          "x": 8,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 40,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Select model",
+          "x": 46,
+          "y": 10,
+          "w": 140,
+          "h": 28,
+          "right": 186,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Enable web search",
+          "x": 192,
+          "y": 11,
+          "w": 23,
+          "h": 26,
+          "right": 215,
+          "bottom": 37,
+          "visible": true
+        },
+        {
+          "label": "Thinking Orbs Gallery & Playground",
+          "x": 256,
+          "y": 10,
+          "w": 28,
+          "h": 28,
+          "right": 284,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Toggle agent swarm mode",
+          "x": 290,
+          "y": 10,
+          "w": 28,
+          "h": 28,
+          "right": 318,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Toggle parameters",
+          "x": 324,
+          "y": 10,
+          "w": 28,
+          "h": 28,
+          "right": 352,
+          "bottom": 38,
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "offRightEdge": [],
+      "minX": 8
+    },
+    "composer": {
+      "textColor": "rgb(23, 23, 28)",
+      "fontSize": "15px",
+      "lineHeight": "21.75px",
+      "caretColor": "rgb(23, 23, 28)",
+      "placeholderClass": "composer-textarea relative block h-full w-full resize-none b",
+      "pillTag": "DIV.relative border border-white/10 shadow-l",
+      "pillBg": "rgba(28, 28, 31, 0.95)",
+      "pillBorderRadius": "26px",
+      "pillHeight": 50,
+      "contrastTextOnPill": 1.05,
+      "placeholderColor": "rgb(23, 23, 28)"
+    },
+    "smallTargets": [
+      "23x26 \"Enable web search\"",
+      "320x4 \"Temperature\"",
+      "320x4 \"Top P\"",
+      "320x4 \"Top K\"",
+      "320x4 \"Presence penalty\"",
+      "40x22 \"Toggle thinking\"",
+      "40x22 \"Toggle streaming\""
+    ],
+    "promptCards": [
+      {
+        "i": 1,
+        "x": 28,
+        "y": 480,
+        "w": 304,
+        "h": 92,
+        "right": 332,
+        "bottom": 572,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 2,
+        "x": 28,
+        "y": 582,
+        "w": 304,
+        "h": 92,
+        "right": 332,
+        "bottom": 673,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 3,
+        "x": 28,
+        "y": 683,
+        "w": 304,
+        "h": 92,
+        "right": 332,
+        "bottom": 775,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 4,
+        "x": 28,
+        "y": 785,
+        "w": 304,
+        "h": 92,
+        "right": 332,
+        "bottom": 877,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 5,
+        "x": 28,
+        "y": 887,
+        "w": 304,
+        "h": 92,
+        "right": 332,
+        "bottom": 978,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 6,
+        "x": 28,
+        "y": 988,
+        "w": 304,
+        "h": 92,
+        "right": 332,
+        "bottom": 1080,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 7,
+        "x": 28,
+        "y": 1090,
+        "w": 304,
+        "h": 92,
+        "right": 332,
+        "bottom": 1181,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 8,
+        "x": 28,
+        "y": 1191,
+        "w": 304,
+        "h": 92,
+        "right": 332,
+        "bottom": 1283,
+        "transform": "none",
+        "inlineTransform": "none"
+      }
+    ],
+    "sidebar": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 740,
+        "right": 1,
+        "bottom": 740
+      },
+      "visible": true,
+      "overflowX": 84,
+      "shortcuts": [
+        {
+          "label": "Skills ●",
+          "x": 8,
+          "y": 58,
+          "w": 24,
+          "h": 44,
+          "right": 32,
+          "bottom": 102,
+          "visible": true
+        },
+        {
+          "label": "Artifacts",
+          "x": 8,
+          "y": 102,
+          "w": 24,
+          "h": 44,
+          "right": 32,
+          "bottom": 146,
+          "visible": true
+        },
+        {
+          "label": "Projects",
+          "x": 8,
+          "y": 146,
+          "w": 24,
+          "h": 44,
+          "right": 32,
+          "bottom": 190,
+          "visible": true
+        }
+      ]
+    },
+    "fonts": {
+      "body": "Outfit, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "h1": "\"Space Grotesk\", Outfit, sans-serif",
+      "bodySize": "14px",
+      "outfitLoaded": true,
+      "groteskLoaded": false,
+      "monoLoaded": false
+    },
+    "theme": "light",
+    "glass": "standard",
+    "transcript": null
+  },
+  "light-w414": {
+    "docScrollWidth": 414,
+    "docClientWidth": 414,
+    "horizontalOverflow": false,
+    "header": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 414,
+        "h": 48,
+        "right": 414,
+        "bottom": 48
+      },
+      "scrollWidth": 414,
+      "clientWidth": 414,
+      "overflow": 0,
+      "controls": [
+        {
+          "label": "Open sidebar",
+          "x": 8,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 40,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Select model",
+          "x": 46,
+          "y": 10,
+          "w": 140,
+          "h": 28,
+          "right": 186,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Enable web search",
+          "x": 192,
+          "y": 11,
+          "w": 23,
+          "h": 26,
+          "right": 215,
+          "bottom": 37,
+          "visible": true
+        },
+        {
+          "label": "Thinking Orbs Gallery & Playground",
+          "x": 310,
+          "y": 10,
+          "w": 28,
+          "h": 28,
+          "right": 338,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Toggle agent swarm mode",
+          "x": 344,
+          "y": 10,
+          "w": 28,
+          "h": 28,
+          "right": 372,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Toggle parameters",
+          "x": 378,
+          "y": 10,
+          "w": 28,
+          "h": 28,
+          "right": 406,
+          "bottom": 38,
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "offRightEdge": [],
+      "minX": 8
+    },
+    "composer": {
+      "textColor": "rgb(23, 23, 28)",
+      "fontSize": "15px",
+      "lineHeight": "21.75px",
+      "caretColor": "rgb(23, 23, 28)",
+      "placeholderClass": "composer-textarea relative block h-full w-full resize-none b",
+      "pillTag": "DIV.relative border border-white/10 shadow-l",
+      "pillBg": "rgba(28, 28, 31, 0.95)",
+      "pillBorderRadius": "26px",
+      "pillHeight": 50,
+      "contrastTextOnPill": 1.05,
+      "placeholderColor": "rgb(23, 23, 28)"
+    },
+    "smallTargets": [
+      "23x26 \"Enable web search\"",
+      "374x4 \"Temperature\"",
+      "374x4 \"Top P\"",
+      "374x4 \"Top K\"",
+      "374x4 \"Presence penalty\"",
+      "40x22 \"Toggle thinking\"",
+      "40x22 \"Toggle streaming\""
+    ],
+    "promptCards": [
+      {
+        "i": 1,
+        "x": 28,
+        "y": 480,
+        "w": 358,
+        "h": 92,
+        "right": 386,
+        "bottom": 572,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 2,
+        "x": 28,
+        "y": 582,
+        "w": 358,
+        "h": 92,
+        "right": 386,
+        "bottom": 673,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 3,
+        "x": 28,
+        "y": 683,
+        "w": 358,
+        "h": 92,
+        "right": 386,
+        "bottom": 775,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 4,
+        "x": 28,
+        "y": 785,
+        "w": 358,
+        "h": 92,
+        "right": 386,
+        "bottom": 877,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 5,
+        "x": 28,
+        "y": 887,
+        "w": 358,
+        "h": 92,
+        "right": 386,
+        "bottom": 978,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 6,
+        "x": 28,
+        "y": 988,
+        "w": 358,
+        "h": 92,
+        "right": 386,
+        "bottom": 1080,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 7,
+        "x": 28,
+        "y": 1090,
+        "w": 358,
+        "h": 92,
+        "right": 386,
+        "bottom": 1181,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 8,
+        "x": 28,
+        "y": 1191,
+        "w": 358,
+        "h": 92,
+        "right": 386,
+        "bottom": 1283,
+        "transform": "none",
+        "inlineTransform": "none"
+      }
+    ],
+    "sidebar": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 896,
+        "right": 1,
+        "bottom": 896
+      },
+      "visible": true,
+      "overflowX": 84,
+      "shortcuts": [
+        {
+          "label": "Skills ●",
+          "x": 8,
+          "y": 58,
+          "w": 24,
+          "h": 44,
+          "right": 32,
+          "bottom": 102,
+          "visible": true
+        },
+        {
+          "label": "Artifacts",
+          "x": 8,
+          "y": 102,
+          "w": 24,
+          "h": 44,
+          "right": 32,
+          "bottom": 146,
+          "visible": true
+        },
+        {
+          "label": "Projects",
+          "x": 8,
+          "y": 146,
+          "w": 24,
+          "h": 44,
+          "right": 32,
+          "bottom": 190,
+          "visible": true
+        }
+      ]
+    },
+    "fonts": {
+      "body": "Outfit, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "h1": "\"Space Grotesk\", Outfit, sans-serif",
+      "bodySize": "14px",
+      "outfitLoaded": true,
+      "groteskLoaded": false,
+      "monoLoaded": false
+    },
+    "theme": "light",
+    "glass": "standard",
+    "transcript": null
+  },
+  "light-w768": {
+    "docScrollWidth": 768,
+    "docClientWidth": 768,
+    "horizontalOverflow": false,
+    "header": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 768,
+        "h": 48,
+        "right": 768,
+        "bottom": 48
+      },
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": 0,
+      "controls": [
+        {
+          "label": "Open sidebar",
+          "x": 8,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 40,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Select model",
+          "x": 46,
+          "y": 10,
+          "w": 140,
+          "h": 28,
+          "right": 186,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Enable web search",
+          "x": 192,
+          "y": 11,
+          "w": 23,
+          "h": 26,
+          "right": 215,
+          "bottom": 37,
+          "visible": true
+        },
+        {
+          "label": "Thinking Orbs Gallery & Playground",
+          "x": 664,
+          "y": 10,
+          "w": 28,
+          "h": 28,
+          "right": 692,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Toggle agent swarm mode",
+          "x": 698,
+          "y": 10,
+          "w": 28,
+          "h": 28,
+          "right": 726,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Toggle parameters",
+          "x": 732,
+          "y": 10,
+          "w": 28,
+          "h": 28,
+          "right": 760,
+          "bottom": 38,
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "offRightEdge": [],
+      "minX": 8
+    },
+    "composer": {
+      "textColor": "rgb(23, 23, 28)",
+      "fontSize": "15px",
+      "lineHeight": "21.75px",
+      "caretColor": "rgb(23, 23, 28)",
+      "placeholderClass": "composer-textarea relative block h-full w-full resize-none b",
+      "pillTag": "DIV.relative border border-white/10 shadow-l",
+      "pillBg": "rgba(28, 28, 31, 0.95)",
+      "pillBorderRadius": "26px",
+      "pillHeight": 50,
+      "contrastTextOnPill": 1.05,
+      "placeholderColor": "rgb(23, 23, 28)"
+    },
+    "smallTargets": [
+      "23x26 \"Enable web search\"",
+      "728x4 \"Temperature\"",
+      "728x4 \"Top P\"",
+      "728x4 \"Top K\"",
+      "728x4 \"Presence penalty\"",
+      "40x22 \"Toggle thinking\"",
+      "40x22 \"Toggle streaming\""
+    ],
+    "promptCards": [
+      {
+        "i": 1,
+        "x": 90,
+        "y": 457,
+        "w": 588,
+        "h": 72,
+        "right": 678,
+        "bottom": 529,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 2,
+        "x": 90,
+        "y": 539,
+        "w": 588,
+        "h": 72,
+        "right": 678,
+        "bottom": 611,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 3,
+        "x": 90,
+        "y": 621,
+        "w": 588,
+        "h": 72,
+        "right": 678,
+        "bottom": 694,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 4,
+        "x": 90,
+        "y": 704,
+        "w": 588,
+        "h": 72,
+        "right": 678,
+        "bottom": 776,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 5,
+        "x": 90,
+        "y": 786,
+        "w": 588,
+        "h": 72,
+        "right": 678,
+        "bottom": 858,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 6,
+        "x": 90,
+        "y": 868,
+        "w": 588,
+        "h": 72,
+        "right": 678,
+        "bottom": 941,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 7,
+        "x": 90,
+        "y": 951,
+        "w": 588,
+        "h": 72,
+        "right": 678,
+        "bottom": 1023,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 8,
+        "x": 90,
+        "y": 1033,
+        "w": 588,
+        "h": 72,
+        "right": 678,
+        "bottom": 1106,
+        "transform": "none",
+        "inlineTransform": "none"
+      }
+    ],
+    "sidebar": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1024,
+        "right": 1,
+        "bottom": 1024
+      },
+      "visible": true,
+      "overflowX": 84,
+      "shortcuts": [
+        {
+          "label": "Skills ●",
+          "x": 8,
+          "y": 58,
+          "w": 24,
+          "h": 44,
+          "right": 32,
+          "bottom": 102,
+          "visible": true
+        },
+        {
+          "label": "Artifacts",
+          "x": 8,
+          "y": 102,
+          "w": 24,
+          "h": 44,
+          "right": 32,
+          "bottom": 146,
+          "visible": true
+        },
+        {
+          "label": "Projects",
+          "x": 8,
+          "y": 146,
+          "w": 24,
+          "h": 44,
+          "right": 32,
+          "bottom": 190,
+          "visible": true
+        }
+      ]
+    },
+    "fonts": {
+      "body": "Outfit, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "h1": "\"Space Grotesk\", Outfit, sans-serif",
+      "bodySize": "14px",
+      "outfitLoaded": true,
+      "groteskLoaded": false,
+      "monoLoaded": false
+    },
+    "theme": "light",
+    "glass": "standard",
+    "transcript": null
+  },
+  "light-w1280": {
+    "docScrollWidth": 1280,
+    "docClientWidth": 1280,
+    "horizontalOverflow": false,
+    "header": {
+      "rect": {
+        "x": 260,
+        "y": 0,
+        "w": 1020,
+        "h": 48,
+        "right": 1280,
+        "bottom": 48
+      },
+      "scrollWidth": 1020,
+      "clientWidth": 1020,
+      "overflow": 0,
+      "controls": [
+        {
+          "label": "Select model",
+          "x": 276,
+          "y": 7,
+          "w": 183,
+          "h": 34,
+          "right": 459,
+          "bottom": 41,
+          "visible": true
+        },
+        {
+          "label": "Enable web search",
+          "x": 467,
+          "y": 10,
+          "w": 74,
+          "h": 28,
+          "right": 541,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Toggle parallel compare",
+          "x": 1032,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1064,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Toggle canvas",
+          "x": 1072,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1104,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Thinking Orbs Gallery & Playground",
+          "x": 1112,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1144,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Toggle agent swarm mode",
+          "x": 1152,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1184,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Toggle parameters",
+          "x": 1192,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1224,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Settings",
+          "x": 1232,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1264,
+          "bottom": 40,
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "offRightEdge": [],
+      "minX": 276
+    },
+    "composer": {
+      "textColor": "rgb(23, 23, 28)",
+      "fontSize": "15px",
+      "lineHeight": "21.75px",
+      "caretColor": "rgb(23, 23, 28)",
+      "placeholderClass": "composer-textarea relative block h-full w-full resize-none b",
+      "pillTag": "DIV.relative border border-white/10 shadow-l",
+      "pillBg": "rgba(28, 28, 31, 0.95)",
+      "pillBorderRadius": "26px",
+      "pillHeight": 50,
+      "contrastTextOnPill": 1.05,
+      "placeholderColor": "rgb(23, 23, 28)"
+    },
+    "smallTargets": [
+      "279x4 \"Temperature\"",
+      "279x4 \"Top P\"",
+      "279x4 \"Top K\"",
+      "279x4 \"Presence penalty\"",
+      "40x22 \"Toggle thinking\"",
+      "40x22 \"Toggle streaming\""
+    ],
+    "promptCards": [
+      {
+        "i": 1,
+        "x": 492,
+        "y": 470,
+        "w": 272,
+        "h": 96,
+        "right": 764,
+        "bottom": 566,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 2,
+        "x": 776,
+        "y": 470,
+        "w": 272,
+        "h": 96,
+        "right": 1048,
+        "bottom": 566,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 3,
+        "x": 492,
+        "y": 578,
+        "w": 272,
+        "h": 96,
+        "right": 764,
+        "bottom": 673,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 4,
+        "x": 776,
+        "y": 578,
+        "w": 272,
+        "h": 96,
+        "right": 1048,
+        "bottom": 673,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 5,
+        "x": 492,
+        "y": 685,
+        "w": 272,
+        "h": 96,
+        "right": 764,
+        "bottom": 781,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 6,
+        "x": 776,
+        "y": 685,
+        "w": 272,
+        "h": 96,
+        "right": 1048,
+        "bottom": 781,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 7,
+        "x": 492,
+        "y": 793,
+        "w": 272,
+        "h": 96,
+        "right": 764,
+        "bottom": 888,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 8,
+        "x": 776,
+        "y": 793,
+        "w": 272,
+        "h": 96,
+        "right": 1048,
+        "bottom": 888,
+        "transform": "none",
+        "inlineTransform": "none"
+      }
+    ],
+    "sidebar": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 800,
+        "right": 260,
+        "bottom": 800
+      },
+      "visible": true,
+      "overflowX": 0,
+      "shortcuts": [
+        {
+          "label": "Skills ●",
+          "x": 8,
+          "y": 62,
+          "w": 243,
+          "h": 40,
+          "right": 251,
+          "bottom": 102,
+          "visible": true
+        },
+        {
+          "label": "Artifacts",
+          "x": 8,
+          "y": 102,
+          "w": 243,
+          "h": 40,
+          "right": 251,
+          "bottom": 142,
+          "visible": true
+        },
+        {
+          "label": "Projects",
+          "x": 8,
+          "y": 142,
+          "w": 243,
+          "h": 40,
+          "right": 251,
+          "bottom": 182,
+          "visible": true
+        }
+      ]
+    },
+    "fonts": {
+      "body": "Outfit, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "h1": "\"Space Grotesk\", Outfit, sans-serif",
+      "bodySize": "14px",
+      "outfitLoaded": true,
+      "groteskLoaded": false,
+      "monoLoaded": false
+    },
+    "theme": "light",
+    "glass": "standard",
+    "transcript": null
+  },
+  "light-w1920": {
+    "docScrollWidth": 1920,
+    "docClientWidth": 1920,
+    "horizontalOverflow": false,
+    "header": {
+      "rect": {
+        "x": 284,
+        "y": 0,
+        "w": 1636,
+        "h": 48,
+        "right": 1920,
+        "bottom": 48
+      },
+      "scrollWidth": 1636,
+      "clientWidth": 1636,
+      "overflow": 0,
+      "controls": [
+        {
+          "label": "Select model",
+          "x": 300,
+          "y": 7,
+          "w": 183,
+          "h": 34,
+          "right": 483,
+          "bottom": 41,
+          "visible": true
+        },
+        {
+          "label": "Enable web search",
+          "x": 491,
+          "y": 10,
+          "w": 74,
+          "h": 28,
+          "right": 565,
+          "bottom": 38,
+          "visible": true
+        },
+        {
+          "label": "Toggle parallel compare",
+          "x": 1672,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1704,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Toggle canvas",
+          "x": 1712,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1744,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Thinking Orbs Gallery & Playground",
+          "x": 1752,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1784,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Toggle agent swarm mode",
+          "x": 1792,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1824,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Toggle parameters",
+          "x": 1832,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1864,
+          "bottom": 40,
+          "visible": true
+        },
+        {
+          "label": "Settings",
+          "x": 1872,
+          "y": 8,
+          "w": 32,
+          "h": 32,
+          "right": 1904,
+          "bottom": 40,
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "offRightEdge": [],
+      "minX": 300
+    },
+    "composer": {
+      "textColor": "rgb(23, 23, 28)",
+      "fontSize": "15px",
+      "lineHeight": "21.75px",
+      "caretColor": "rgb(23, 23, 28)",
+      "placeholderClass": "composer-textarea relative block h-full w-full resize-none b",
+      "pillTag": "DIV.relative border border-white/10 shadow-l",
+      "pillBg": "rgba(28, 28, 31, 0.95)",
+      "pillBorderRadius": "26px",
+      "pillHeight": 50,
+      "contrastTextOnPill": 1.05,
+      "placeholderColor": "rgb(23, 23, 28)"
+    },
+    "smallTargets": [
+      "279x4 \"Temperature\"",
+      "279x4 \"Top P\"",
+      "279x4 \"Top K\"",
+      "279x4 \"Presence penalty\"",
+      "40x22 \"Toggle thinking\"",
+      "40x22 \"Toggle streaming\""
+    ],
+    "promptCards": [
+      {
+        "i": 1,
+        "x": 824,
+        "y": 470,
+        "w": 272,
+        "h": 96,
+        "right": 1096,
+        "bottom": 566,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 2,
+        "x": 1108,
+        "y": 470,
+        "w": 272,
+        "h": 96,
+        "right": 1380,
+        "bottom": 566,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 3,
+        "x": 824,
+        "y": 578,
+        "w": 272,
+        "h": 96,
+        "right": 1096,
+        "bottom": 673,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 4,
+        "x": 1108,
+        "y": 578,
+        "w": 272,
+        "h": 96,
+        "right": 1380,
+        "bottom": 673,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 5,
+        "x": 824,
+        "y": 685,
+        "w": 272,
+        "h": 96,
+        "right": 1096,
+        "bottom": 781,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 6,
+        "x": 1108,
+        "y": 685,
+        "w": 272,
+        "h": 96,
+        "right": 1380,
+        "bottom": 781,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 7,
+        "x": 824,
+        "y": 793,
+        "w": 272,
+        "h": 96,
+        "right": 1096,
+        "bottom": 888,
+        "transform": "none",
+        "inlineTransform": "none"
+      },
+      {
+        "i": 8,
+        "x": 1108,
+        "y": 793,
+        "w": 272,
+        "h": 96,
+        "right": 1380,
+        "bottom": 888,
+        "transform": "none",
+        "inlineTransform": "none"
+      }
+    ],
+    "sidebar": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 284,
+        "h": 1080,
+        "right": 284,
+        "bottom": 1080
+      },
+      "visible": true,
+      "overflowX": 0,
+      "shortcuts": [
+        {
+          "label": "Skills ●",
+          "x": 8,
+          "y": 62,
+          "w": 267,
+          "h": 40,
+          "right": 275,
+          "bottom": 102,
+          "visible": true
+        },
+        {
+          "label": "Artifacts",
+          "x": 8,
+          "y": 102,
+          "w": 267,
+          "h": 40,
+          "right": 275,
+          "bottom": 142,
+          "visible": true
+        },
+        {
+          "label": "Projects",
+          "x": 8,
+          "y": 142,
+          "w": 267,
+          "h": 40,
+          "right": 275,
+          "bottom": 182,
+          "visible": true
+        }
+      ]
+    },
+    "fonts": {
+      "body": "Outfit, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "h1": "\"Space Grotesk\", Outfit, sans-serif",
+      "bodySize": "14px",
+      "outfitLoaded": true,
+      "groteskLoaded": false,
+      "monoLoaded": false
+    },
+    "theme": "light",
+    "glass": "standard",
+    "transcript": null
+  },
+  "hoverPromptCard": {
+    "before": {
+      "x": 492,
+      "y": 470.078125,
+      "width": 272,
+      "height": 95.5625
+    },
+    "after": {
+      "x": 492,
+      "y": 468.07415771484375,
+      "width": 272,
+      "height": 95.5625
+    },
+    "deltaY": -2
+  },
+  "reducedMotion": {
+    "runningAnimationCount": 1,
+    "sample": [
+      "CSSTransition"
+    ]
+  }
+}

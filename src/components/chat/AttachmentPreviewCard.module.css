@@ -1,0 +1,105 @@
+/* ═══════════════════════════════════════════════════════════════
+   AttachmentPreviewCard — owned styles (no cross-module imports)
+   ═══════════════════════════════════════════════════════════════ */
+
+.attachmentPreview {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 240px;
+  padding: var(--space-1-5) var(--space-2);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+}
+
+.attachmentThumb {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.attachmentFile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+}
+
+.attachmentFileIcon {
+  flex: 0 0 auto;
+  color: var(--color-text-3);
+}
+
+.attachmentFileName {
+  max-width: 132px;
+  overflow: hidden;
+  font-size: var(--text-caption);
+  color: var(--color-text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attachmentSize {
+  flex: 0 0 auto;
+  font-size: var(--text-micro);
+  color: var(--color-text-3);
+}
+
+.attachmentTypeBadge {
+  flex: 0 0 auto;
+  padding: 2px 5px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-3);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.04em;
+  color: var(--color-text-3);
+}
+
+.attachmentTypeBadge[data-type="image"] { color: var(--color-brand-text); }
+.attachmentTypeBadge[data-type="audio"] { color: var(--color-violet-text); }
+.attachmentTypeBadge[data-type="video"] { color: var(--color-error-text); }
+.attachmentTypeBadge[data-type="document"] { color: var(--color-success-text); }
+
+.attachmentRemove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-3);
+  color: var(--color-text-2);
+  cursor: pointer;
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-out-quart);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .attachmentRemove:hover {
+    background: var(--color-error);
+    border-color: var(--color-error);
+    color: var(--color-text-on-primary);
+  }
+}
+
+@media (pointer: coarse) {
+  .attachmentRemove::after {
+    content: '';
+    position: absolute;
+    inset: -13px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

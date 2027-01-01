@@ -1,0 +1,68 @@
+# Cargo.toml — edition 2024 starter for a binary application.
+# Replace placeholders marked __PLACEHOLDER__.
+# Edition 2024 is stable since Rust 1.85 (March 2025).
+
+[package]
+name = "__CRATE_NAME__"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"           # MSRV — bump this only when you genuinely use newer features
+license = "MIT OR Apache-2.0"
+description = "__ONE_LINE_DESCRIPTION__"
+repository = "__REPO_URL__"
+readme = "README.md"
+
+[dependencies]
+# Error handling at the binary edge.
+anyhow = "1"
+# Argument parsing.
+clap = { version = "4", features = ["derive", "env"] }
+# Structured logging.
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+# Async runtime — keep features minimal.
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal", "fs", "net"] }
+# Serialization.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Custom error types in internal modules.
+thiserror = "1"
+
+[dev-dependencies]
+proptest = "1"
+assert_cmd = "2"
+predicates = "3"
+# Modern test runner — alternative to cargo test, faster on big suites.
+# Install separately: cargo install cargo-nextest --locked
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Speed up dependency builds even in dev mode.
+[profile.dev.package."*"]
+opt-level = 3
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unreachable_pub = "warn"
+elided_lifetimes_in_paths = "warn"
+# Edition 2024 turns this on by default; declare explicitly for clarity.
+unsafe_op_in_unsafe_fn = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "warn"
+panic = "warn"
+todo = "warn"
+unimplemented = "warn"
+missing_errors_doc = "warn"
+missing_panics_doc = "warn"
+# Allow common pedantic-but-OK patterns at the crate level rather than scattered #[allow]s.
+module_name_repetitions = "allow"
+must_use_candidate = "allow"

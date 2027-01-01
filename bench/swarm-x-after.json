@@ -1,0 +1,171 @@
+{
+  "mode": "after",
+  "timestamp": "2026-12-19T11:32:22.720Z",
+  "nodeVersion": "v22.24.0",
+  "cases": [
+    {
+      "name": "swarm_4_independent_pool4",
+      "category": "swarm",
+      "durationMs": 30.016,
+      "p50Ms": 29.408,
+      "p95Ms": 29.79,
+      "p99Ms": 29.79,
+      "throughputPerSec": 133.261,
+      "maxConcurrent": 4,
+      "firstWorkerStartMs": 0.562,
+      "fullFanOutMs": 0.757,
+      "notes": "pool=4, tasks=4, taskDelay=20ms"
+    },
+    {
+      "name": "swarm_8_independent_pool3",
+      "category": "swarm",
+      "durationMs": 62.891,
+      "p50Ms": 42.718,
+      "p95Ms": 62.666,
+      "p99Ms": 62.666,
+      "throughputPerSec": 127.205,
+      "maxConcurrent": 3,
+      "firstWorkerStartMs": 0.253,
+      "fullFanOutMs": 42.871,
+      "notes": "pool=3, tasks=8, taskDelay=20ms"
+    },
+    {
+      "name": "swarm_8_independent_pool8",
+      "category": "swarm",
+      "durationMs": 21.387,
+      "p50Ms": 21.288,
+      "p95Ms": 21.329,
+      "p99Ms": 21.329,
+      "throughputPerSec": 374.058,
+      "maxConcurrent": 8,
+      "firstWorkerStartMs": 0.084,
+      "fullFanOutMs": 0.133,
+      "notes": "pool=8, tasks=8, taskDelay=20ms"
+    },
+    {
+      "name": "swarm_16_independent_pool3",
+      "category": "swarm",
+      "durationMs": 97.312,
+      "p50Ms": 49.521,
+      "p95Ms": 97.051,
+      "p99Ms": 97.051,
+      "throughputPerSec": 164.419,
+      "maxConcurrent": 3,
+      "firstWorkerStartMs": 0.276,
+      "fullFanOutMs": 81.559,
+      "notes": "pool=3, tasks=16, taskDelay=15ms"
+    },
+    {
+      "name": "swarm_16_independent_pool8",
+      "category": "swarm",
+      "durationMs": 31.846,
+      "p50Ms": 16.257,
+      "p95Ms": 31.768,
+      "p99Ms": 31.768,
+      "throughputPerSec": 502.41,
+      "maxConcurrent": 8,
+      "firstWorkerStartMs": 0.091,
+      "fullFanOutMs": 16.299,
+      "notes": "pool=8, tasks=16, taskDelay=15ms"
+    },
+    {
+      "name": "swarm_straggler_pool4",
+      "category": "swarm",
+      "durationMs": 81.618,
+      "p50Ms": 11.329,
+      "p95Ms": 80.744,
+      "maxConcurrent": 4,
+      "stragglerRatio": 7.741,
+      "notes": "1x80ms + 7x10ms across pool=4"
+    },
+    {
+      "name": "swarm_parent_spawn_4_plus_work",
+      "category": "swarm",
+      "durationMs": 30.757,
+      "parentWaitMs": 0.421,
+      "maxConcurrent": 5,
+      "notes": "async spawn/join (parent overlaps 30ms work with 4x25ms children)"
+    },
+    {
+      "name": "swarm_pool_drain_latency",
+      "category": "swarm",
+      "durationMs": 1.635,
+      "p50Ms": 1.312,
+      "p95Ms": 4.387,
+      "p99Ms": 4.387,
+      "notes": "10 runs of 1ms task + pool.drain() (baseline polls every 25ms)"
+    },
+    {
+      "name": "swarm_pool_dispatch_overhead_1k",
+      "category": "swarm",
+      "durationMs": 3.843,
+      "dispatchOverheadMs": 0.004,
+      "throughputPerSec": 260199.495,
+      "notes": "1000 zero-delay pool submissions"
+    },
+    {
+      "name": "swarm_task_graph_ready_200x96",
+      "category": "swarm",
+      "durationMs": 6.492,
+      "throughputPerSec": 30807.902,
+      "notes": "200 calls to getReadyNodes() on 96-node DAG"
+    },
+    {
+      "name": "coord_artifact_lookup_600_queries",
+      "category": "coordination",
+      "durationMs": 1.567,
+      "throughputPerSec": 382872.334,
+      "notes": "500 artifacts, 600 queries (totalFound=135400)"
+    },
+    {
+      "name": "swarm_oqr_independent_regions_decision",
+      "category": "swarm",
+      "durationMs": 0,
+      "maxConcurrent": 4,
+      "notes": "decision=fork (Forking 4 independent regions with no cross-region boundaries.)"
+    },
+    {
+      "name": "tool_32_independent_reads",
+      "category": "tool",
+      "durationMs": 15.419,
+      "p50Ms": 5.929,
+      "p95Ms": 6.475,
+      "p99Ms": 6.498,
+      "throughputPerSec": 2075.362,
+      "maxConcurrent": 16,
+      "notes": "ToolScheduler sliding-window limit=16"
+    },
+    {
+      "name": "tool_mixed_reads_independent_writes",
+      "category": "tool",
+      "durationMs": 11.338,
+      "maxConcurrent": 12,
+      "throughputPerSec": 1058.388,
+      "notes": "9 independent reads + 3 independent writes (10ms each)"
+    },
+    {
+      "name": "tool_straggler_chunks_16",
+      "category": "tool",
+      "durationMs": 61.035,
+      "p50Ms": 6.241,
+      "p95Ms": 60.705,
+      "maxConcurrent": 16,
+      "notes": "1x60ms + 15x5ms (sliding window replenishes immediately)"
+    },
+    {
+      "name": "tool_16_duplicate_reads_single_agent",
+      "category": "tool",
+      "durationMs": 11.532,
+      "dedupCount": 15,
+      "duplicateExecutions": 0,
+      "notes": "executions=1 (ideal=1)"
+    },
+    {
+      "name": "tool_4_same_path_writes_serialized",
+      "category": "tool",
+      "durationMs": 43.992,
+      "maxConcurrent": 1,
+      "notes": "must have maxConcurrent=1 for safety"
+    }
+  ]
+}

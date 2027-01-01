@@ -1,0 +1,28 @@
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-0-5) var(--space-1-5);
+  min-width: 22px;
+  height: 22px;
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-micro);
+  line-height: 1;
+  color: var(--color-text-3);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-1);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 1px 0 var(--color-border-1), inset 0 1px 0 var(--overlay-1);
+  transition-property: background-color, border-color, color, box-shadow, transform, opacity;
+  transition-duration: var(--duration-instant);
+  transition-timing-function: var(--ease-mechanical);
+}
+
+.kbd:hover {
+  background: var(--color-surface-3);
+  border-color: var(--color-border-2);
+  color: var(--color-text-2);
+}

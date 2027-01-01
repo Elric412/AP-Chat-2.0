@@ -1,0 +1,44 @@
+//! libFuzzer harness for `__CRATE_NAME__`'s parser.
+//!
+//! Setup:
+//!   cargo install cargo-fuzz
+//!   cargo fuzz init                    # creates fuzz/ directory
+//!   # Replace fuzz/fuzz_targets/parse.rs with this file.
+//!   cargo fuzz run parse -- -max_total_time=300
+//!
+//! What this enforces:
+//!   - The parser must never panic on any input.
+//!   - The parser must never loop forever (libFuzzer aborts after a timeout).
+//!   - The parser must never allocate unboundedly.
+//!   - Round-trip property (optional): parse -> format -> parse should be a fixed point.
+
+#![no_main]
+
+use libfuzzer_sys::fuzz_target;
+
+fuzz_target!(|data: &[u8]| {
+    // 1. Parse from raw bytes (the "untrusted input" surface).
+    let _ = __CRATE_NAME__::parse(data);
+
+    // 2. If your parser takes &str, gate behind UTF-8 validation.
+    if let Ok(s) = std::str::from_utf8(data) {
+        let _ = __CRATE_NAME__::parse_str(s);
+
+        // 3. (Optional) Round-trip property:
+        // if let Ok(parsed) = __CRATE_NAME__::parse_str(s) {
+        //     let formatted = parsed.to_string();
+        //     // Parsing the formatted form should always succeed and produce an equal value.
+        //     let reparsed = __CRATE_NAME__::parse_str(&formatted).unwrap();
+        //     assert_eq!(parsed, reparsed);
+        // }
+    }
+});
+
+// Tips for effective fuzzing:
+// - Run with a corpus of valid inputs to seed the explorer:
+//     cargo fuzz run parse fuzz/corpus/parse/
+// - For very fast targets, fuzz_target! also supports a structured Arbitrary input:
+//     fuzz_target!(|input: ArbitraryInputs| { ... });
+//   where ArbitraryInputs derives `arbitrary::Arbitrary`.
+// - For long-term hardening, integrate with OSS-Fuzz so the fuzzer runs continuously
+//   across releases. The OSS-Fuzz contributor guide is rust-friendly.

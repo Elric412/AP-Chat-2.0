@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Trace — the AI-native debugger</title>
+<meta name="description" content="Open Trace reads your stack traces and answers with root causes, runnable repros, and reviewable patches.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' rx='7' fill='%23305DDE'/%3E%3Cpath d='M4 12h3l2-5 3 9 2-6h4' stroke='%23fff' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<!-- Fonts: production self-hosts the woff2 in-repo. CDN used here only so the single file runs anywhere. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ============ tokens ============ */
+:root{
+  --ink:#292929; --mute:#6D6D6D; --bg:#F6F6F6; --surface:#FFFFFF; --secondary:#E9E9E9;
+  --border:#E3E3E3; --input:#D9D9D9; --wash:#F4F4F4;
+  --primary:#305DDE; --primary-hover:#2748B8; --indigo:#3A3480; --ring:rgba(59,166,241,.5); --chart:#296FF0; --peri:#7998F6;
+  --dark:#1C1C21; --dark-text:#F5F5F7; --dark-mute:#A1A1AA; --dark-ctrl:#2C2C33;
+  --ok:#047857; --bad:#B91C1C;
+  --tb-bg:#E2EBFF; --tb-tx:#1D4ED8;
+  --tp-bg:#EEE9FE; --tp-tx:#6D28D9;
+  --tc-bg:#E0F2F9; --tc-tx:#0E7490;
+  --tt-bg:#E0F5F0; --tt-tx:#0F766E;
+  --tg-bg:#E4F5E9; --tg-tx:#166534;
+  --tpk-bg:#FBE7F3; --tpk-tx:#BE185D;
+  --ta-bg:#FBEEDF; --ta-tx:#92400E;
+  --r-sm:6px; --r-md:8px; --r-lg:10px; --r-xl:14px; --r-2xl:18px; --r-3xl:22px;
+  --r-card:26px; --r-inset:22px;
+  --rest:0 1px 2px rgba(0,0,0,.06);
+  --float:0 1px 2px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.08);
+  --morph:cubic-bezier(.32,.72,0,1);
+  --layout:cubic-bezier(.3,.85,.3,1);
+  --panel:cubic-bezier(.3,1.15,.4,1);
+  --f:'Inter Tight',Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --fm:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (min-width:640px){ :root{ --r-card:50px; } }
+
+/* ============ base ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip; scroll-behavior:smooth}
+body{
+  margin:0; overflow-x:clip; background:#fff; color:var(--ink);
+  font:400 1rem/1.6 var(--f); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+::selection{background:var(--tb-bg)}
+h1,h2,h3,h4,p,figure{margin:0}
+a{color:inherit; text-decoration:none}
+button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer}
+svg{display:block}
+:focus-visible{outline:3px solid var(--ring); outline-offset:2px; border-radius:var(--r-md)}
+.tnum{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--fm)}
+.skip{position:absolute; left:-999px; top:8px; z-index:200; background:var(--surface); border:1px solid var(--border); border-radius:9999px; padding:10px 18px; font-size:.875rem; font-weight:500}
+.skip:focus{left:8px}
+
+.frame{max-width:76rem; margin-inline:auto; padding-inline:16px}
+@media (min-width:640px){ .frame{padding-inline:24px} }
+
+main{padding-top:72px}
+@media (min-width:640px){ main{padding-top:96px} }
+main > section{margin-bottom:48px; scroll-margin-top:84px}
+@media (min-width:640px){ main > section{margin-bottom:80px} }
+
+/* type */
+.h1{font-size:clamp(2rem,6.4vw,2.625rem); font-weight:500; line-height:1.08; letter-spacing:-.03em; text-wrap:balance}
+.h2{font-size:clamp(1.625rem,4.2vw,2rem); font-weight:500; line-height:1.15; letter-spacing:-.02em; text-wrap:balance}
+.h2 .m{color:var(--mute)}
+.h3{font-size:1.125rem; font-weight:500; line-height:1.3; letter-spacing:-.01em}
+.lede{font-size:1.125rem; font-weight:400; line-height:1.55; color:var(--mute)}
+.body-sm{font-size:.875rem; line-height:1.55}
+.cap{font-size:.75rem; line-height:1.4; color:var(--mute)}
+.mute{color:var(--mute)}
+.sec-head{text-align:center; max-width:34rem; margin:0 auto 24px}
+.sec-head .lede{margin-top:12px}
+.hl{color:var(--primary)}
+
+/* plates & wells */
+.plate{background:var(--surface); border:1px solid var(--border); border-radius:var(--r-card); box-shadow:var(--rest)}
+.pad{padding:20px}
+@media (min-width:640px){ .pad{padding:28px} }
+.well{background:var(--bg); border-radius:var(--r-inset)}
+.strip{display:flex; align-items:center; gap:8px; padding:10px 12px 14px}
+.strip svg{width:16px; height:16px; color:var(--mute); flex:none}
+.strip .t{font-size:.875rem; font-weight:500; color:rgba(41,41,41,.8)}
+.strip .end{margin-left:auto}
+
+/* buttons — all pills, all press */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:9999px;
+  padding:14px 22px; font-size:.875rem; font-weight:500; line-height:1.25; border:1px solid transparent;
+  transition:background-color .15s ease, border-color .15s ease, box-shadow .15s ease; white-space:nowrap}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn svg{width:14px; height:14px; flex:none}
+.btn-primary{background:var(--primary); background:color-mix(in srgb,var(--primary) 90%,var(--indigo));
+  border-color:color-mix(in srgb,var(--primary) 68%,var(--indigo)); color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(0,0,0,.22)}
+.btn-primary:hover{background:var(--primary-hover); border-color:color-mix(in srgb,var(--primary-hover) 70%,var(--indigo))}
+.btn-secondary{background:var(--secondary); color:var(--ink)}
+.btn-secondary:hover{background:var(--wash)}
+.btn-ghost{color:var(--ink); padding:10px 14px}
+.btn-ghost:hover{background:var(--wash)}
+.btn-sm{padding:8px 16px}
+.btn-block{width:100%}
+.shimmer{position:relative; overflow:hidden}
+.shimmer::after{content:""; position:absolute; top:0; bottom:0; left:-60%; width:40%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+  animation:shimmer 3.5s ease-in-out infinite}
+@keyframes shimmer{0%{left:-60%}75%{left:130%}100%{left:130%}}
+
+/* chips */
+.chip{display:inline-flex; align-items:center; gap:6px; border-radius:9999px; padding:4px 10px; font-size:.75rem; line-height:1.4; vertical-align:middle}
+.chip-blue{background:var(--tb-bg); color:var(--tb-tx)}
+.chip-cyan{background:var(--tc-bg); color:var(--tc-tx)}
+.chip-green{background:var(--tg-bg); color:var(--tg-tx)}
+.chip-red{background:var(--bad); color:#fff; padding:3px 7px}
+
+/* dots */
+.dot{width:9px; height:9px; border-radius:50%; display:inline-block; flex:none}
+.dot-y{background:var(--primary)}
+.dot-l{background:transparent; border:1.5px solid var(--primary)}
+.dot-n{background:var(--bad)}
+.dot-ok{width:8px; height:8px; background:var(--ok)}
+.pulse{position:relative}
+.pulse::after{content:""; position:absolute; inset:0; border-radius:50%; background:var(--ok); animation:ping 2.2s ease-out infinite}
+@keyframes ping{0%{transform:scale(1); opacity:.5}80%,100%{transform:scale(2.6); opacity:0}}
+
+/* reveals — 14px travel, once */
+.js .reveal{opacity:0; transform:translateY(14px); transition:opacity .7s ease-out, transform .7s ease-out; transition-delay:var(--d,0ms)}
+.js .reveal.in{opacity:1; transform:none}
+
+/* ============ header ============ */
+.site-head{position:fixed; top:0; left:0; right:0; z-index:80; height:56px; display:flex; justify-content:center; align-items:flex-start; padding:0 12px}
+@media (min-width:640px){ .site-head{height:64px} }
+.head-bar{position:relative; display:flex; align-items:center; gap:8px; width:100%; max-width:56rem;
+  height:48px; margin-top:4px; padding:0 6px 0 14px; border-radius:9999px; border:1px solid transparent; background:transparent;
+  transition:max-width .7s var(--morph), height .7s var(--morph), margin-top .7s var(--morph),
+             padding .7s var(--morph), background-color .7s var(--morph), border-color .7s var(--morph), box-shadow .7s var(--morph)}
+@media (min-width:640px){ .head-bar{height:56px} }
+.site-head[data-scrolled="true"] .head-bar{
+  margin-top:12px; height:44px; max-width:42rem; padding:0 5px 0 12px;
+  background:rgba(217,217,217,.5); border-color:rgba(143,143,143,.3);
+  -webkit-backdrop-filter:blur(24px) saturate(1.25); backdrop-filter:blur(24px) saturate(1.25);
+  box-shadow:var(--float), inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(41,41,41,.12)}
+@media (min-width:640px){ .site-head[data-scrolled="true"] .head-bar{height:48px} }
+.head-bar .noise{position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; mix-blend-mode:overlay;
+  transition:opacity .7s var(--morph);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
+.site-head[data-scrolled="true"] .noise{opacity:.4}
+.brand{display:flex; align-items:center; gap:8px; font-size:.875rem; font-weight:500; letter-spacing:-.01em; z-index:2}
+.spacer{flex:1}
+.icon-btn{display:grid; place-items:center; width:34px; height:34px; border-radius:9999px; color:var(--mute); transition:background-color .15s ease, color .15s ease}
+.icon-btn:hover{background:var(--wash); color:var(--ink)}
+.icon-btn svg{width:17px; height:17px}
+.burger{display:grid; place-items:center; width:36px; height:36px; border-radius:9999px; z-index:2}
+.burger span{display:block; width:15px; height:1.6px; background:var(--ink); border-radius:2px; transition:transform .18s var(--panel)}
+.burger span + span{margin-top:4px}
+.burger[aria-expanded="true"] span:first-child{transform:translateY(2.8px) rotate(45deg)}
+.burger[aria-expanded="true"] span:last-child{transform:translateY(-2.8px) rotate(-45deg)}
+@media (min-width:640px){ .burger{display:none} }
+.head-cta{padding:9px 16px}
+@media (max-width:639px){ .hide-m{display:none} }
+.menu{position:absolute; top:calc(100% + 8px); left:0; right:0; background:var(--dark); border-radius:var(--r-2xl); padding:8px;
+  visibility:hidden; opacity:0; transform:translateY(-6px) scale(.985); transform-origin:top center;
+  transition:opacity .1s ease, transform .1s ease, visibility 0s .1s; z-index:5}
+.menu.open{visibility:visible; opacity:1; transform:none;
+  transition:opacity .18s var(--panel), transform .18s var(--panel)}
+@media (min-width:640px){ .menu{display:none} }
+.menu a{display:flex; align-items:center; height:32px; padding:0 12px; border-radius:var(--r-lg); font-size:.875rem; font-weight:500; color:var(--dark-text)}
+.menu a:hover{background:var(--dark-ctrl)}
+.menu a .cap{color:var(--dark-mute); margin-left:auto; font-weight:400}
+
+/* ============ hero ============ */
+.hero{text-align:center; padding-top:40px}
+@media (min-width:640px){ .hero{padding-top:56px} }
+.hero .h1{max-width:22ch; margin-inline:auto}
+.hero .lede{max-width:46ch; margin:20px auto 0}
+.cta-row{display:flex; gap:12px; justify-content:center; margin-top:28px}
+.hero .cap{margin-top:14px}
+@media (max-width:639px){
+  .cta-row{flex-direction:column; align-items:stretch; max-width:24rem; margin-inline:auto}
+}
+.shot-wrap{position:relative; max-width:60rem; margin:56px auto 0; padding-bottom:30px}
+.bokeh{position:absolute; inset:-46px -12px 30%; z-index:0; pointer-events:none; filter:blur(46px); opacity:.55;
+  background:
+    radial-gradient(240px 170px at 16% 30%, #F7CDA0 0%, transparent 70%),
+    radial-gradient(280px 190px at 80% 20%, #F3B9C6 0%, transparent 70%),
+    radial-gradient(220px 170px at 58% 78%, #FBE3C2 0%, transparent 70%)}
+.browser{position:relative; z-index:1; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-2xl); box-shadow:var(--float); overflow:hidden; text-align:left}
+.browser-top{display:flex; align-items:center; gap:6px; height:42px; padding:0 14px; border-bottom:1px solid var(--border)}
+.tl{width:10px; height:10px; border-radius:var(--r-sm); background:var(--bg); border:1px solid var(--border)}
+.addr{margin-left:10px; flex:1; max-width:26rem; height:24px; display:flex; align-items:center; padding:0 12px;
+  background:var(--bg); border-radius:9999px; font-family:var(--fm); font-size:.6875rem; color:var(--mute); overflow:hidden; white-space:nowrap}
+.shot-body{position:relative; height:340px}
+@media (min-width:640px){ .shot-body{height:368px} }
+.panel{position:absolute; inset:0; padding:18px 20px; font-family:var(--fm); font-size:.8125rem; line-height:1.75}
+.panel[hidden]{display:none}
+.term .tl-p{color:var(--mute)}
+.term b{font-weight:500}
+.tok-ok{color:var(--ok)}
+.trace-line{display:flex; align-items:center; gap:8px; color:var(--mute); white-space:nowrap; overflow:hidden}
+.trace-line.hot{color:var(--ink); background:var(--wash); border-radius:var(--r-md); padding:0 8px; margin:1px -8px}
+.trace-line.hot .dot{background:var(--bad); width:7px; height:7px}
+.terr{margin-top:8px; color:var(--bad); white-space:normal}
+.filetab{display:flex; align-items:center; gap:8px; font-family:var(--f); font-size:.75rem; color:var(--mute); border-bottom:1px solid var(--border); padding-bottom:8px; margin-bottom:10px}
+.filetab .fname{color:var(--ink); font-weight:500}
+.codeline{display:flex; gap:12px; white-space:pre; overflow:hidden}
+.codeline .ln{color:var(--input); width:2ch; text-align:right; flex:none; user-select:none}
+.codeline.mark{background:var(--wash); border-radius:var(--r-md); padding-inline:6px; margin-inline:-6px}
+.codeline.mark .code{color:var(--bad)}
+.cause{display:flex; gap:10px; margin-top:14px; background:var(--bg); border-radius:var(--r-lg); padding:12px 14px; font-family:var(--f)}
+.cause .dot{margin-top:7px; background:var(--bad)}
+.cause strong{font-weight:500; font-size:.875rem; display:block}
+.cause p{font-size:.8125rem; color:var(--mute); line-height:1.5}
+.dfile{font-family:var(--f); font-size:.75rem; color:var(--mute); margin:8px 0 4px; display:flex; gap:8px; align-items:center}
+.dfile:first-child{margin-top:0}
+.dfile .add{color:var(--ok)} .dfile .del{color:var(--bad)}
+.dl{white-space:pre; overflow:hidden; border-radius:var(--r-sm); padding-inline:6px; margin-inline:-6px}
+.dl.add{color:var(--ok); background:rgba(4,120,87,.06)}
+.dl.del{color:var(--bad); background:rgba(185,28,28,.05)}
+.patchok{display:flex; align-items:center; gap:8px; margin-top:14px; font-family:var(--f); font-size:.875rem; color:var(--ok)}
+.patchok svg{width:15px; height:15px}
+.panel .btn{margin-top:12px; font-family:var(--f)}
+
+/* floating tab bar — dark plate, label mask */
+.tabbar{position:absolute; left:50%; bottom:6px; transform:translateX(-50%); z-index:3;
+  display:flex; gap:2px; padding:4px; background:var(--dark); border-radius:9999px; box-shadow:var(--float)}
+.tab-pill{position:absolute; top:4px; bottom:4px; left:0; background:var(--dark-ctrl); border-radius:9999px;
+  transition:transform .3s var(--layout), width .3s var(--layout)}
+.tab{position:relative; z-index:1; padding:7px 16px; border-radius:9999px; font-size:.875rem; font-weight:500; color:var(--dark-mute)}
+.tab.is-active{color:var(--dark-text)}
+.tab .slot{display:inline-block; overflow:hidden; vertical-align:bottom}
+.tab .word{display:inline-block; will-change:transform}
+
+.cue{position:relative; display:flex; justify-content:center; margin:34px auto 0}
+.cue button{display:grid; place-items:center; width:38px; height:38px; border-radius:9999px; background:var(--surface);
+  border:1px solid var(--border); box-shadow:var(--float); color:var(--mute); animation:bob 1.4s ease-in-out infinite}
+.cue svg{width:15px; height:15px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(2.5px)}}
+
+/* ============ notice strip ============ */
+.notice{display:flex; align-items:center; gap:14px; background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r-2xl); box-shadow:var(--rest); padding:16px 20px}
+.notice .claim{font-size:.875rem; font-weight:500; display:flex; align-items:center; gap:8px}
+.notice .sub{font-size:.875rem; color:var(--mute); margin-top:2px}
+.notice .btn{margin-left:auto; flex:none}
+@media (max-width:639px){
+  .notice{flex-direction:column; align-items:flex-start; gap:10px}
+  .notice .btn{margin-left:0; width:100%}
+}
+
+/* ============ steps ============ */
+.grid{display:grid; gap:12px}
+.steps{grid-template-columns:1fr}
+@media (min-width:900px){ .steps{grid-template-columns:repeat(3,1fr)} }
+.step{position:relative; overflow:hidden; display:flex; flex-direction:column; padding:24px}
+@media (min-width:640px){ .step{padding:28px} }
+.halftone{position:absolute; top:0; left:0; width:62%; height:62%; pointer-events:none;
+  background-image:radial-gradient(var(--tint) 1.6px, transparent 1.7px); background-size:11px 11px;
+  -webkit-mask-image:radial-gradient(circle at top left, #000 0%, transparent 68%);
+  mask-image:radial-gradient(circle at top left, #000 0%, transparent 68%)}
+.step-num{font-size:1rem; font-weight:500; color:var(--mute); position:relative}
+.step .h3{margin-top:10px; position:relative}
+.step > .body-sm{color:var(--mute); margin-top:8px; position:relative}
+.step .vig{margin-top:20px; flex:1; display:flex; flex-direction:column; justify-content:flex-end; min-height:158px; position:relative}
+.termwin{background:var(--surface); border:1px solid var(--border); border-radius:var(--r-2xl); box-shadow:var(--rest); padding:12px 16px 14px; font-family:var(--fm); font-size:.8125rem; line-height:1.8}
+.termwin-head{display:flex; align-items:center; gap:5px; padding-bottom:8px}
+.termwin-head .cp{margin-left:auto; display:grid; place-items:center; width:26px; height:26px; border-radius:9999px; color:var(--mute); transition:background-color .15s ease,color .15s ease}
+.termwin-head .cp:hover{background:var(--wash); color:var(--ink)}
+.termwin-head .cp svg{width:13px; height:13px}
+.okcard{display:flex; gap:12px; align-items:flex-start; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-xl); box-shadow:var(--rest); padding:16px}
+.okcard .ck{width:30px; height:30px; flex:none; border-radius:50%; display:grid; place-items:center; background:var(--tg-bg); color:var(--tg-tx)}
+.okcard .ck svg{width:15px; height:15px}
+.okcard strong{font-weight:500; font-size:.875rem; display:block}
+.okcard p{font-size:.8125rem; color:var(--mute); margin-top:2px}
+.okcard .mono{font-size:.75rem; background:var(--bg); border-radius:var(--r-md); padding:2px 8px; display:inline-block; margin-top:8px; color:var(--ink)}
+.rows{display:flex; flex-direction:column; gap:4px}
+.row{display:flex; align-items:center; gap:10px; height:32px; padding:0 10px; margin-inline:-10px; border-radius:var(--r-lg); font-size:.875rem; transition:background-color .15s ease}
+.row:hover{background:var(--wash)}
+.row .file{font-family:var(--fm); font-size:.75rem; color:var(--ink)}
+.row .n{margin-left:auto; font-family:var(--fm); font-size:.75rem}
+.row .n .a{color:var(--ok)} .row .n .d{color:var(--bad)}
+.rows .ok-line{display:flex; align-items:center; gap:8px; height:32px; padding:0 10px; color:var(--ok); font-size:.8125rem}
+.rows .ok-line svg{width:14px; height:14px}
+
+/* ============ features ============ */
+.features{grid-template-columns:1fr}
+@media (min-width:640px){ .features{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:1000px){ .features{grid-template-columns:repeat(3,1fr)} }
+.fcard{padding:24px; display:flex; flex-direction:column; gap:12px; min-height:172px}
+.icon-chip{width:38px; height:38px; border-radius:9999px; background:var(--surface); border:1px solid var(--border); box-shadow:var(--rest); display:grid; place-items:center; color:var(--tint-tx)}
+.icon-chip svg{width:17px; height:17px}
+.fcard .h3{color:var(--tint-tx)}
+.fcard p{font-size:.875rem; color:var(--mute)}
+
+/* ============ ask / chat ============ */
+.ask{grid-template-columns:1fr; align-items:center}
+@media (min-width:960px){ .ask{grid-template-columns:5fr 6fr} }
+.ask-copy{max-width:30rem; margin-bottom:24px}
+@media (min-width:960px){ .ask-copy{margin-bottom:0; padding-right:24px} }
+.ask-copy .h2{text-align:left}
+.ask-copy .body{margin-top:16px; color:var(--mute)}
+.chat{padding:20px; display:flex; flex-direction:column; gap:10px}
+@media (min-width:640px){ .chat{padding:24px} }
+.bub{max-width:82%; padding:12px 14px; border-radius:var(--r-2xl); font-size:.875rem; line-height:1.55}
+.bub-q{background:var(--primary); color:#fff; align-self:flex-end; border-bottom-right-radius:var(--r-md)}
+.bub-a{background:var(--surface); border:1px solid var(--border); align-self:flex-start; border-bottom-left-radius:var(--r-md)}
+.bub-a .mono{display:block; background:var(--bg); border-radius:var(--r-md); padding:8px 10px; font-size:.75rem; line-height:1.7; margin:8px 0; overflow-x:auto; white-space:pre}
+.bub-a .meta{display:block; font-size:.75rem; color:var(--mute); margin-top:6px}
+.ask-input{display:flex; gap:8px; margin-top:6px; padding-top:14px; border-top:1px solid var(--border)}
+.ask-input .field{flex:1; background:var(--surface); border:1px solid var(--input); border-radius:var(--r-lg); padding:0 12px; height:38px; font-size:.875rem; color:var(--ink); min-width:0}
+.ask-input .field::placeholder{color:var(--mute)}
+.ask-input .field:focus{outline:3px solid var(--ring); outline-offset:2px}
+
+/* ============ metrics ============ */
+.metrics{grid-template-columns:1fr}
+@media (min-width:960px){ .metrics{grid-template-columns:7fr 5fr} }
+.chart-plate,.stat-plate{padding:12px; display:flex; flex-direction:column}
+.chart-well{flex:1; padding:16px 16px 12px; display:flex; flex-direction:column; justify-content:flex-end}
+.chart-well svg{width:100%; height:150px}
+.legend{display:flex; gap:16px; padding:10px 4px 2px}
+.legend .sw{display:inline-block; width:12px; height:2.5px; border-radius:2px; vertical-align:middle; margin-right:6px}
+.xlab{display:flex; justify-content:space-between; padding:6px 2px 0}
+.stat-well{flex:1; padding:16px; display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+.stat{background:var(--surface); border-radius:var(--r-lg); padding:14px; display:flex; flex-direction:column; justify-content:center; gap:2px}
+.stat .v{font-size:clamp(1.5rem,2.6vw,2rem); font-weight:500; letter-spacing:-.02em; line-height:1.15}
+.stat .v small{font-size:.875rem; font-weight:400; color:var(--mute); letter-spacing:0}
+.stat .k{font-size:.75rem; color:var(--mute)}
+.stat .tr{font-size:.75rem; color:var(--ok); display:flex; align-items:center; gap:5px; margin-top:2px}
+
+/* ============ compare table ============ */
+.tbl-plate{padding:12px}
+.table-scroll{overflow-x:auto; border-radius:var(--r-inset); background:var(--bg)}
+table{border-collapse:collapse; width:100%; min-width:640px}
+th,td{padding:13px 18px; text-align:center; font-size:.875rem; border-top:1px solid var(--border)}
+th:first-child,td:first-child{text-align:left; color:var(--ink); font-weight:400}
+thead th{font-weight:500; font-size:.875rem; border-top:0; padding-top:18px}
+thead th .dot{margin-right:7px}
+td .dot{margin-inline:auto}
+.legend-line{padding:12px 16px 6px}
+
+/* ============ integrations ============ */
+.integ{grid-template-columns:1fr}
+@media (min-width:800px){ .integ{grid-template-columns:repeat(2,1fr)} }
+.irow{display:flex; align-items:center; gap:12px; border:1px solid var(--border); border-radius:var(--r-xl); box-shadow:var(--rest); background:var(--surface); padding:14px 16px}
+.irow .g{width:34px; height:34px; flex:none; border-radius:var(--r-lg); background:var(--secondary); display:grid; place-items:center; font-size:.8125rem; font-weight:500; color:var(--mute)}
+.irow .nm{font-size:.875rem; font-weight:500}
+.irow .ds{font-size:.75rem; color:var(--mute)}
+.irow .end{margin-left:auto; flex:none}
+.irow.pending .g,.irow.pending .txt{opacity:.5}
+
+/* ============ pricing ============ */
+.toggle-wrap{display:flex; justify-content:center; margin-bottom:24px}
+.toggle{position:relative; display:inline-flex; background:var(--secondary); border-radius:9999px; padding:4px}
+.toggle .thumb{position:absolute; top:4px; bottom:4px; left:0; background:var(--surface); border-radius:9999px; box-shadow:var(--rest);
+  transition:transform .3s var(--layout), width .3s var(--layout)}
+.toggle button{position:relative; z-index:1; display:flex; align-items:center; gap:7px; padding:8px 18px; border-radius:9999px; font-size:.875rem; font-weight:500; color:var(--mute)}
+.toggle button[aria-pressed="true"]{color:var(--ink)}
+.tiers{grid-template-columns:1fr}
+@media (min-width:640px){ .tiers{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:1080px){ .tiers{grid-template-columns:repeat(4,1fr)} }
+.tier{padding:24px; display:flex; flex-direction:column; gap:6px}
+@media (min-width:640px){ .tier{padding:28px} }
+.tier.rec{box-shadow:var(--rest), inset 0 0 0 1px var(--primary)}
+.tier .cap{margin-bottom:2px}
+.price-row{display:flex; align-items:baseline; gap:4px; margin-top:6px}
+.price{font-size:3rem; font-weight:500; line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+.per{font-size:.875rem; color:var(--mute)}
+.bill-note{font-size:.75rem; color:var(--mute); min-height:1.2em; margin-top:6px}
+.tier ul{list-style:none; margin:16px 0 20px; padding:0; display:flex; flex-direction:column; gap:9px; flex:1}
+.tier li{display:flex; gap:9px; align-items:baseline; font-size:.875rem; color:var(--ink)}
+.tier li svg{width:13px; height:13px; color:var(--mute); flex:none; transform:translateY(2px)}
+.tier.dark{background:var(--dark); border-color:var(--dark)}
+.tier.dark .h3{color:var(--dark-text)}
+.tier.dark .cap,.tier.dark li{color:var(--dark-mute)}
+.tier.dark .kv{font-size:1.125rem; font-weight:500; color:var(--peri); line-height:1.3}
+.tier.dark li svg{color:var(--dark-mute)}
+.swap{animation:swap .18s ease}
+@keyframes swap{from{opacity:0; transform:translateY(4px)}to{opacity:1; transform:none}}
+
+/* ============ faq ============ */
+.faq-plate{max-width:48rem; margin-inline:auto; padding:8px 16px}
+.faq-row + .faq-row{border-top:1px solid var(--border)}
+.faq-q{display:flex; align-items:center; gap:12px; width:100%; text-align:left; padding:16px 4px; font-size:.875rem; font-weight:500; color:var(--ink); border-radius:var(--r-lg)}
+.faq-q svg{width:15px; height:15px; margin-left:auto; color:var(--mute); flex:none; transition:transform .16s cubic-bezier(.3,.8,.4,1)}
+.faq-row.open .faq-q svg{transform:rotate(180deg)}
+.faq-a{height:0; overflow:hidden; transition:height .28s var(--layout)}
+.faq-a > div{padding:0 4px 18px; font-size:.875rem; color:var(--mute); max-width:60ch}
+
+/* ============ closing ============ */
+.dark-cta{background:var(--dark); border-color:var(--dark); padding:40px 24px; text-align:center}
+@media (min-width:640px){ .dark-cta{padding:64px 48px} }
+.dark-cta .h2{color:var(--dark-text)}
+.dark-cta .lede{color:var(--dark-mute); max-width:42ch; margin:16px auto 0}
+.dark-cta .cta-row{margin-top:26px}
+.dark-cta .cap{color:var(--dark-mute); margin-top:14px}
+.proofs{display:grid; gap:12px; grid-template-columns:1fr; max-width:44rem; margin:36px auto 0}
+@media (min-width:640px){ .proofs{grid-template-columns:repeat(3,1fr)} }
+.proof{display:flex; align-items:center; gap:10px; background:var(--surface); border-radius:var(--r-xl); box-shadow:var(--float); padding:12px 14px; text-align:left}
+.proof svg{width:18px; height:18px; color:var(--ink); flex:none}
+.proof .cap{display:block}
+.proof .lbl{display:block; font-size:.8125rem; font-weight:500; color:var(--ink); line-height:1.3}
+
+/* ============ footer ============ */
+footer{padding:8px 0 48px}
+.foot{display:flex; flex-wrap:wrap; align-items:center; gap:16px}
+.foot nav{margin-left:auto; display:flex; gap:20px; flex-wrap:wrap}
+.foot nav a{font-size:.875rem; color:var(--mute); transition:color .15s ease}
+.foot nav a:hover{color:var(--ink)}
+.foot-bottom{margin-top:14px}
+
+/* ============ toasts ============ */
+.toasts{position:fixed; bottom:22px; left:0; right:0; display:flex; flex-direction:column; align-items:center; gap:8px; z-index:100; pointer-events:none}
+.toast{display:flex; align-items:center; gap:9px; background:var(--surface); border:1px solid var(--border); border-radius:9999px;
+  box-shadow:var(--float); padding:10px 18px; font-size:.875rem; opacity:0; transform:translateY(8px);
+  transition:opacity .16s ease, transform .16s ease}
+.toast.show{opacity:1; transform:none}
+.toast .dot-ok{width:8px; height:8px; border-radius:50%; background:var(--ok)}
+.toast.a.show{animation:pulseA .32s cubic-bezier(.5,1,.89,1)}
+.toast.b.show{animation:pulseB .32s cubic-bezier(.5,1,.89,1)}
+@keyframes pulseA{0%{transform:scale(1)}35%{transform:scale(1.025)}75%{transform:scale(.99)}100%{transform:scale(1)}}
+@keyframes pulseB{0%{transform:scale(1)}35%{transform:scale(1.025)}75%{transform:scale(.99)}100%{transform:scale(1)}}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+  .js .reveal{opacity:1; transform:none}
+  .shimmer::after,.cue button,.pulse::after{animation:none}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ================= header ================= -->
+<header class="site-head" id="siteHead" data-scrolled="false">
+  <div class="head-bar" id="headBar">
+    <span class="noise" aria-hidden="true"></span>
+    <a class="brand" href="#top" aria-label="Open Trace home">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="7" fill="#305DDE"/><path d="M4 12h3l2-5 3 9 2-6h4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Open Trace
+    </a>
+    <span class="spacer"></span>
+    <a class="icon-btn hide-m" href="#" aria-label="GitHub repository">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+    <a class="btn btn-primary btn-sm head-cta" href="#pricing">Start free</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu"><span></span><span></span></button>
+    <nav class="menu" id="mobileMenu" aria-label="Site">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#ask">Ask the trace</a>
+      <a href="#integrations">Integrations</a>
+      <a href="#pricing">Pricing <span class="cap">from $0</span></a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= 1 · hero ================= -->
+  <section class="hero frame" aria-label="Intro">
+    <h1 class="h1 reveal">The debugger that <span class="hl">reads the whole stack.</span></h1>
+    <p class="lede reveal" style="--d:80ms">Open Trace turns stack traces into root causes, repro steps, and a patch you can review — right where you already work.
+      <span class="chip chip-blue">New · MCP server for any agent</span></p>
+    <div class="cta-row reveal" style="--d:160ms">
+      <a class="btn btn-primary shimmer" href="#pricing">Start debugging free
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="btn btn-secondary" href="#how">Watch a 90-second trace</a>
+    </div>
+    <p class="cap reveal" style="--d:160ms">No card required · Free for 1,000 traces a month</p>
+
+    <div class="shot-wrap reveal" style="--d:320ms">
+      <div class="bokeh" aria-hidden="true"></div>
+      <div class="browser">
+        <div class="browser-top" aria-hidden="true">
+          <span class="tl"></span><span class="tl"></span><span class="tl"></span>
+          <span class="addr">open-trace · crash #4821 · payments.ts</span>
+        </div>
+        <div class="shot-body">
+          <!-- panel 0 · trace -->
+          <div class="panel" data-panel="0">
+            <div class="term">
+              <div><span class="tl-p">$</span> <b>open-trace ./crash.log</b></div>
+              <div class="mute"><span class="tok-ok">✓</span> 41 frames · 3 threads · answered in 210 ms</div>
+              <div class="mute">8 frames leave user code at stripe.node.js</div>
+              <div style="height:6px"></div>
+              <div class="trace-line hot"><span class="dot"></span>payments.ts:142 · onWebhook</div>
+              <div class="trace-line">checkout.ts:88 · startSession</div>
+              <div class="trace-line">node:events:513 · emit</div>
+              <div style="height:6px"></div>
+              <div class="terr">TypeError: cannot read properties of undefined (reading 'id')</div>
+            </div>
+          </div>
+          <!-- panel 1 · cause -->
+          <div class="panel" data-panel="1" hidden>
+            <div class="filetab"><span class="fname">payments.ts</span><span class="chip chip-cyan">line 142</span></div>
+            <div class="codeline"><span class="ln">140</span><span>async function onWebhook(event) {</span></div>
+            <div class="codeline"><span class="ln">141</span><span>  const s = await getSession(event)</span></div>
+            <div class="codeline mark"><span class="ln">142</span><span class="code">  const id = s.customer.id</span></div>
+            <div class="codeline"><span class="ln">143</span><span>  return finalize(id, event)</span></div>
+            <div class="cause">
+              <span class="dot"></span>
+              <div><strong>Root cause</strong><p>getSession returns undefined on retry — Safari closes the payment sheet before the webhook lands.</p></div>
+            </div>
+          </div>
+          <!-- panel 2 · patch -->
+          <div class="panel" data-panel="2" hidden>
+            <div class="dfile">payments.ts <span class="add">+2</span> <span class="del">−1</span></div>
+            <div class="dl del">- const id = session.customer.id</div>
+            <div class="dl add">+ if (!session) return retry(event, { backoff: 'exp' })</div>
+            <div class="dl add">+ const id = session.customer.id</div>
+            <div class="dfile">checkout.test.ts <span class="add">+14</span></div>
+            <div class="dl add">+ it('survives a retry after close', async () => …)</div>
+            <div class="patchok">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Patch applies cleanly · 3 checks pass
+            </div>
+            <button class="btn btn-secondary btn-sm" type="button">Review in editor</button>
+          </div>
+        </div>
+      </div>
+      <!-- floating tab bar -->
+      <div class="tabbar" role="tablist" aria-label="Product views">
+        <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
+        <button class="tab is-active" role="tab" aria-selected="true" id="tab-0"><span class="slot"><span class="word">Trace</span></span></button>
+        <button class="tab" role="tab" aria-selected="false" id="tab-1" tabindex="-1"><span class="slot"><span class="word">Cause</span></span></button>
+        <button class="tab" role="tab" aria-selected="false" id="tab-2" tabindex="-1"><span class="slot"><span class="word">Patch</span></span></button>
+      </div>
+    </div>
+    <div class="cue"><button id="cueBtn" aria-label="Scroll to how it works"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button></div>
+  </section>
+
+  <!-- ================= 2 · notice ================= -->
+  <section class="frame" aria-label="Announcement">
+    <div class="notice reveal">
+      <div>
+        <p class="claim"><span class="dot dot-ok pulse"></span>Open Trace 2.1 ships the MCP server.</p>
+        <p class="sub">Connect any agent — Cursor, Claude Code, or your own — straight to your error feed.</p>
+      </div>
+      <a class="btn btn-secondary btn-sm" href="#">Read the changelog</a>
+    </div>
+  </section>
+
+  <!-- ================= 3 · how it works ================= -->
+  <section class="frame" id="how" aria-label="How it works">
+    <div class="sec-head reveal">
+      <h2 class="h2">Three moves between the crash <span class="m">and the fix.</span></h2>
+    </div>
+    <div class="grid steps">
+      <article class="plate step reveal" style="--tint:var(--tc-bg)">
+        <div class="halftone" aria-hidden="true"></div>
+        <p class="step-num tnum">01</p>
+        <h3 class="h3">Paste the trace</h3>
+        <p class="body-sm mute">Drop in a stack trace, an error JSON, or a Sentry link. It reads every frame, not just the top one.</p>
+        <div class="vig">
+          <div class="termwin">
+            <div class="termwin-head" aria-hidden="true"><span class="tl"></span><span class="tl"></span><span class="tl"></span>
+              <button class="cp" id="copyCmd" aria-label="Copy install command">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+            <div><span class="mute">$</span> npx open-trace init</div>
+            <div><span class="tok-ok">✓</span> connected · listening for errors</div>
+          </div>
+        </div>
+      </article>
+      <article class="plate step reveal" style="--d:80ms; --tint:var(--tg-bg)">
+        <div class="halftone" aria-hidden="true"></div>
+        <p class="step-num tnum">02</p>
+        <h3 class="h3">See the cause</h3>
+        <p class="body-sm mute">It names the exact line, explains why it broke, and shows the state that got it there.</p>
+        <div class="vig">
+          <div class="okcard">
+            <span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <div>
+              <strong>Root cause found</strong>
+              <p>session is undefined when the webhook retries after the sheet closes.</p>
+              <span class="mono">payments.ts:142</span>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="plate step reveal" style="--d:160ms; --tint:var(--tpk-bg)">
+        <div class="halftone" aria-hidden="true"></div>
+        <p class="step-num tnum">03</p>
+        <h3 class="h3">Ship the patch</h3>
+        <p class="body-sm mute">A reviewable diff opens where you work — editor, CLI, or a draft pull request.</p>
+        <div class="vig">
+          <div class="rows">
+            <div class="row"><span class="file">payments.ts</span><span class="n tnum"><span class="a">+2</span> <span class="d">−1</span></span></div>
+            <div class="row"><span class="file">checkout.test.ts</span><span class="n tnum"><span class="a">+14</span></span></div>
+            <div class="ok-line">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              All checks pass · draft PR #482
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 4 · features ================= -->
+  <section class="frame" id="features" aria-label="Features">
+    <div class="sec-head reveal">
+      <h2 class="h2">One quiet tool, <span class="m">every part of the loop.</span></h2>
+    </div>
+    <div class="grid features">
+      <article class="plate fcard reveal" style="--tint-tx:var(--tp-tx)">
+        <span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="1" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="1" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="23" y2="12"/></svg></span>
+        <h3 class="h3">Root cause analysis</h3>
+        <p>Reads every frame, your repo, and the last 90 deploys to name the line that actually broke.</p>
+      </article>
+      <article class="plate fcard reveal" style="--d:80ms; --tint-tx:var(--tc-tx)">
+        <span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+        <h3 class="h3">Runnable repros</h3>
+        <p>Every report carries a minimal reproduction you can run, not a screenshot you can't.</p>
+      </article>
+      <article class="plate fcard reveal" style="--d:160ms; --tint-tx:var(--tg-tx)">
+        <span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span>
+        <h3 class="h3">Suggested patches</h3>
+        <p>A diff against your default branch, sized for review, with the tests it updates.</p>
+      </article>
+      <article class="plate fcard reveal" style="--tint-tx:var(--tpk-tx)">
+        <span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <h3 class="h3">Regression guard</h3>
+        <p>Watches the fixed path for 30 days and reopens the trace the moment it drifts.</p>
+      </article>
+      <article class="plate fcard reveal" style="--d:80ms; --tint-tx:var(--ta-tx)">
+        <span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+        <h3 class="h3">CI triage</h3>
+        <p>New failures are grouped, ranked by user impact, and posted before standup.</p>
+      </article>
+      <article class="plate fcard reveal" style="--d:160ms; --tint-tx:var(--tt-tx)">
+        <span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <h3 class="h3">Private by design</h3>
+        <p>Runs in your VPC. Traces are processed in memory, and nothing is retained.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 5 · ask the trace ================= -->
+  <section class="frame" id="ask" aria-label="Conversational debugging">
+    <div class="grid ask">
+      <div class="ask-copy reveal">
+        <h2 class="h2">Ask the trace <span class="m">anything.</span></h2>
+        <p class="body mute">A chat reads the text you paste. Open Trace reads the trace, your repo, your deploys, and your tests — then proves its answer with a runnable repro. Follow-ups keep the whole context, so "why" and "show me" land in the same thread.</p>
+      </div>
+      <div class="plate chat reveal" style="--d:80ms" aria-label="Example conversation">
+        <div class="bub bub-q">Why does checkout fail only on Safari?</div>
+        <div class="bub bub-a">The payment sheet closes before your webhook lands. Safari fires <span class="mono" style="display:inline; padding:1px 5px; font-size:.75rem">pagehide</span> about <span class="tnum">340 ms</span> earlier than Chrome, so the session is already gone by payments.ts:142.</div>
+        <div class="bub bub-q">Show me the fix.</div>
+        <div class="bub bub-a">
+          Guard the retry and requeue the event:
+          <span class="mono">+ if (!session) return retry(event,
++   { backoff: 'exp' })</span>
+          <span class="meta">Draft PR #482 opened · tests pass in <span class="tnum">4.1 s</span></span>
+        </div>
+        <div class="ask-input">
+          <input class="field" type="text" placeholder="Ask about any trace…" aria-label="Ask about any trace">
+          <button class="btn btn-secondary btn-sm" type="button">Ask</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6 · metrics ================= -->
+  <section class="frame" id="metrics" aria-label="Metrics">
+    <div class="sec-head reveal">
+      <h2 class="h2">Less time reading traces, <span class="m">more time shipping.</span></h2>
+    </div>
+    <div class="grid metrics">
+      <div class="plate chart-plate reveal">
+        <div class="strip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span class="t">Errors, last 30 days</span>
+          <span class="end chip chip-green"><span class="dot dot-ok pulse" style="width:6px;height:6px"></span>live</span>
+        </div>
+        <div class="well chart-well">
+          <svg viewBox="0 0 560 150" preserveAspectRatio="none" role="img" aria-label="Resolved errors trending up, new errors flat">
+            <line x1="0" y1="34" x2="560" y2="34" stroke="rgba(41,41,41,.06)"/>
+            <line x1="0" y1="74" x2="560" y2="74" stroke="rgba(41,41,41,.06)"/>
+            <line x1="0" y1="114" x2="560" y2="114" stroke="rgba(41,41,41,.06)"/>
+            <path d="M0,118 L40,112 L80,116 L120,98 L160,102 L200,86 L240,90 L280,72 L320,78 L360,60 L400,66 L440,48 L480,54 L520,36 L560,40 L560,150 L0,150 Z" fill="#296FF0" opacity=".07"/>
+            <path d="M0,118 L40,112 L80,116 L120,98 L160,102 L200,86 L240,90 L280,72 L320,78 L360,60 L400,66 L440,48 L480,54 L520,36 L560,40" fill="none" stroke="#296FF0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M0,84 L80,90 L160,80 L240,94 L320,88 L400,98 L480,92 L560,100" fill="none" stroke="rgba(41,41,41,.4)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+          <div class="xlab cap"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span></div>
+        </div>
+        <div class="legend cap">
+          <span><span class="sw" style="background:var(--chart)"></span>resolved</span>
+          <span><span class="sw" style="background:rgba(41,41,41,.4)"></span>new</span>
+        </div>
+      </div>
+      <div class="plate stat-plate reveal" style="--d:80ms">
+        <div class="strip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span class="t">What quiet buys</span>
+        </div>
+        <div class="well stat-well">
+          <div class="stat"><span class="v tnum">38<small> s</small></span><span class="k">median time to cause</span><span class="tr tnum">−12 s vs. prior</span></div>
+          <div class="stat"><span class="v tnum">96.4<small> %</small></span><span class="k">patches accepted</span></div>
+          <div class="stat"><span class="v tnum">4.2<small> M</small></span><span class="k">traces read this month</span></div>
+          <div class="stat"><span class="v tnum">12</span><span class="k">languages covered</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7 · compare ================= -->
+  <section class="frame" id="compare" aria-label="Comparison">
+    <div class="sec-head reveal">
+      <h2 class="h2">Three ways to find a bug, <span class="m">one of them finishes.</span></h2>
+    </div>
+    <div class="plate tbl-plate reveal">
+      <div class="well table-scroll">
+        <table>
+          <thead><tr>
+            <th scope="col"><span class="sr-only">capability</span></th>
+            <th scope="col">print() debugging</th>
+            <th scope="col">Legacy APM</th>
+            <th scope="col"><span class="dot dot-y" aria-hidden="true"></span>Open Trace</th>
+          </tr></thead>
+          <tbody>
+            <tr><td>Reads the full stack</td><td><span class="dot dot-n" role="img" aria-label="not available"></span></td><td><span class="dot dot-l" role="img" aria-label="limited"></span></td><td><span class="dot dot-y" role="img" aria-label="included"></span></td></tr>
+            <tr><td>Explains the cause</td><td><span class="dot dot-n" role="img" aria-label="not available"></span></td><td><span class="dot dot-l" role="img" aria-label="limited"></span></td><td><span class="dot dot-y" role="img" aria-label="included"></span></td></tr>
+            <tr><td>Runnable reproduction</td><td><span class="dot dot-n" role="img" aria-label="not available"></span></td><td><span class="dot dot-n" role="img" aria-label="not available"></span></td><td><span class="dot dot-y" role="img" aria-label="included"></span></td></tr>
+            <tr><td>Suggested patch</td><td><span class="dot dot-n" role="img" aria-label="not available"></span></td><td><span class="dot dot-n" role="img" aria-label="not available"></span></td><td><span class="dot dot-y" role="img" aria-label="included"></span></td></tr>
+            <tr><td>Lives in CI</td><td><span class="dot dot-n" role="img" aria-label="not available"></span></td><td><span class="dot dot-y" role="img" aria-label="included"></span></td><td><span class="dot dot-y" role="img" aria-label="included"></span></td></tr>
+            <tr><td>Median time to cause</td><td class="mute">an afternoon</td><td class="mute">~20 min</td><td class="tnum" style="font-weight:500">38 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap legend-line">Filled dot = included · hollow circle = limited · red dot = not available</p>
+    </div>
+  </section>
+
+  <!-- ================= 8 · integrations ================= -->
+  <section class="frame" id="integrations" aria-label="Integrations">
+    <div class="sec-head reveal">
+      <h2 class="h2">Meets your errors <span class="m">where they live.</span></h2>
+      <p class="lede">Connected sources report live. Imported sources backfill history.</p>
+    </div>
+    <div class="grid integ reveal">
+      <div class="irow"><span class="g">G</span><span class="txt"><span class="nm">GitHub</span><br><span class="ds">Issues opened from traces</span></span><span class="end chip chip-blue">Connected</span></div>
+      <div class="irow"><span class="g">S</span><span class="txt"><span class="nm">Sentry</span><br><span class="ds">History imported</span></span><span class="end chip chip-cyan">Imported</span></div>
+      <div class="irow"><span class="g">V</span><span class="txt"><span class="nm">VS Code</span><br><span class="ds">Debug inline in the editor</span></span><span class="end chip chip-blue">Connected</span></div>
+      <div class="irow pending"><span class="g">Sl</span><span class="txt"><span class="nm">Slack</span><br><span class="ds">Daily digest and alerts</span></span><span class="end"><button class="btn btn-secondary btn-sm" type="button">Connect</button></span></div>
+      <div class="irow pending"><span class="g">L</span><span class="txt"><span class="nm">Linear</span><br><span class="ds">Tickets filed automatically</span></span><span class="end"><button class="btn btn-secondary btn-sm" type="button">Connect</button></span></div>
+      <div class="irow"><span class="g">J</span><span class="txt"><span class="nm">JetBrains</span><br><span class="ds">Fleet, IntelliJ, PyCharm</span></span><span class="end chip chip-blue">Connected</span></div>
+    </div>
+  </section>
+
+  <!-- ================= 9 · pricing ================= -->
+  <section class="frame" id="pricing" aria-label="Pricing">
+    <div class="sec-head reveal">
+      <h2 class="h2">Priced like a tool, <span class="m">not a platform.</span></h2>
+    </div>
+    <div class="toggle-wrap reveal">
+      <div class="toggle" role="group" aria-label="Billing period">
+        <span class="thumb" id="billThumb" aria-hidden="true"></span>
+        <button type="button" id="billM" aria-pressed="true">Monthly</button>
+        <button type="button" id="billY" aria-pressed="false">Yearly <span class="chip chip-red">−20%</span></button>
+      </div>
+    </div>
+    <div class="grid tiers">
+      <article class="plate tier reveal">
+        <p class="cap">For side projects</p>
+        <h3 class="h3">Hobby</h3>
+        <div class="price-row"><span class="price tnum" data-m="$0" data-y="$0">$0</span><span class="per">/mo</span></div>
+        <p class="bill-note" data-m="free forever" data-y="free forever">free forever</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>1,000 traces a month</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>1 seat</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Editor and CLI</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Community support</li>
+        </ul>
+        <a class="btn btn-secondary btn-block" href="#">Start free</a>
+      </article>
+      <article class="plate tier reveal" style="--d:80ms">
+        <p class="cap">For one developer</p>
+        <h3 class="h3">Solo</h3>
+        <div class="price-row"><span class="price tnum" data-m="$9" data-y="$7.20">$9</span><span class="per">/mo</span></div>
+        <p class="bill-note" data-m="billed monthly" data-y="billed yearly · $86 a year">billed monthly</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>10,000 traces a month</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Patch suggestions</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>30-day regression guard</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Email support</li>
+        </ul>
+        <a class="btn btn-secondary btn-block" href="#">Start 14-day trial</a>
+      </article>
+      <article class="plate tier rec reveal" style="--d:160ms">
+        <p class="cap">For product teams</p>
+        <h3 class="h3">Team</h3>
+        <div class="price-row"><span class="price tnum" data-m="$19" data-y="$15.20">$19</span><span class="per">/mo</span></div>
+        <p class="bill-note" data-m="per developer · billed monthly" data-y="per developer · billed yearly">per developer · billed monthly</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>100,000 traces a month</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>5 seats included</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>CI triage and Slack digest</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Priority support</li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="#">Start 14-day trial
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </article>
+      <article class="plate tier dark reveal" style="--d:240ms">
+        <p class="cap">For platforms</p>
+        <h3 class="h3">Enterprise</h3>
+        <p class="kv" style="margin-top:12px">Limitless</p>
+        <p class="kv">On your terms</p>
+        <p class="bill-note">VPC or on-prem · annual agreement</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Custom retention</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Shared review queues</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>SSO and audit log</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Named engineer on call</li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="#">Talk to us</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 10 · faq ================= -->
+  <section class="frame" id="faq" aria-label="FAQ">
+    <div class="sec-head reveal">
+      <h2 class="h2">Questions, <span class="m">answered plainly.</span></h2>
+    </div>
+    <div class="plate faq-plate reveal">
+      <div class="faq-row">
+        <button class="faq-q" aria-expanded="false">Does Open Trace train on my code?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div>No. Traces are processed in memory inside your VPC and deleted when the run ends. There is no retention toggle, because there is nothing to retain.</div></div>
+      </div>
+      <div class="faq-row">
+        <button class="faq-q" aria-expanded="false">Which languages does it read?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div>TypeScript, JavaScript, Python, Go, Rust, Ruby, Java, Kotlin, Swift, C#, PHP, and Elixir today. Frame normalization means anything that emits a stack trace can be ingested.</div></div>
+      </div>
+      <div class="faq-row">
+        <button class="faq-q" aria-expanded="false">What happens on a trace it can't solve?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div>You get the furthest honest answer: the frames it ruled out, the hypotheses left, and the exact question to ask next. It never invents a fix.</div></div>
+      </div>
+      <div class="faq-row">
+        <button class="faq-q" aria-expanded="false">Can it write to my repo?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div>Only when you approve a patch. Suggestions open as draft pull requests, nothing is merged, and every write is scoped to one branch.</div></div>
+      </div>
+      <div class="faq-row">
+        <button class="faq-q" aria-expanded="false">How is this different from pasting into a chat?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div>A chat reads the text you paste. Open Trace reads the trace, your repo, your deploys, and your tests, then proves its answer with a runnable repro.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 11 · closing ================= -->
+  <section class="frame" aria-label="Get started">
+    <div class="plate dark-cta reveal">
+      <h2 class="h2">Stop reading stack traces line by line.</h2>
+      <p class="lede">Connect your first error feed in about four minutes. The first thousand traces are on us.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary shimmer" href="#">Start debugging free
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </div>
+      <p class="cap">No card required · Cancel anytime</p>
+      <div class="proofs">
+        <div class="proof">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>
+          <span><span class="cap">Product Hunt · March</span><span class="lbl">#2 Product of the Day</span></span>
+        </div>
+        <div class="proof">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          <span><span class="cap">Audited 2025</span><span class="lbl">SOC 2 Type II</span></span>
+        </div>
+        <div class="proof">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V3M15 7V3"/><path d="M6 7h12v4a6 6 0 0 1-12 0V7z"/><path d="M12 17v4"/></svg>
+          <span><span class="cap">Works with</span><span class="lbl">Cursor, Claude Code, any MCP agent</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="frame">
+  <div class="foot">
+    <a class="brand" href="#top" aria-label="Open Trace home">
+      <svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="7" fill="#305DDE"/><path d="M4 12h3l2-5 3 9 2-6h4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Open Trace
+    </a>
+    <nav aria-label="Footer"><a href="#">Docs</a><a href="#">Changelog</a><a href="#">Privacy</a><a href="#">Terms</a></nav>
+  </div>
+  <p class="cap foot-bottom">© 2025 Open Trace, Inc. · Built calm, shipped quiet.</p>
+</footer>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  const $  = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- header morph ---------- */
+  const head = $('#siteHead');
+  let ticking = false;
+  function onScroll(){
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      head.dataset.scrolled = scrollY > 24 ? 'true' : 'false';
+      ticking = false;
+    });
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* ---------- mobile menu ---------- */
+  const burger = $('#burger'), menu = $('#mobileMenu');
+  function setMenu(open){
+    burger.setAttribute('aria-expanded', String(open));
+    menu.classList.toggle('open', open);
+  }
+  burger.addEventListener('click', e => { e.stopPropagation(); setMenu(burger.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('pointerdown', e => { if (menu.classList.contains('open') && !menu.contains(e.target) && !burger.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+
+  /* ---------- scroll reveals — once, then disconnect ---------- */
+  const revs = $$('.reveal');
+  if (!reduced && 'IntersectionObserver' in window){
+    let left = revs.length;
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); if (--left === 0) io.disconnect(); }
+      });
+    }, {rootMargin:'0px 0px -10% 0px'});
+    revs.forEach(el => io.observe(el));
+  } else revs.forEach(el => el.classList.add('in'));
+
+  /* ---------- hero tab bar: sliding pill + label mask ---------- */
+  const tabs = $$('.tab'), pill = $('#tabPill'), panels = $$('.panel');
+  let cur = 0;
+  function placePill(tab){
+    pill.style.width = tab.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
+  }
+  function showPanel(i, dir){
+    panels.forEach((p,j) => {
+      if (j === i){
+        p.hidden = false;
+        if (!reduced) p.animate(
+          [{opacity:0, transform:'translateX(' + (dir*12) + 'px)'},{opacity:1, transform:'translateX(0)'}],
+          {duration:160, easing:'ease-out'});
+      } else if (!p.hidden){
+        if (reduced){ p.hidden = true; return; }
+        const a = p.animate(
+          [{opacity:1, transform:'translateX(0)'},{opacity:0, transform:'translateX(' + (-dir*12) + 'px)'}],
+          {duration:160, easing:'ease-in'});
+        a.onfinish = () => { p.hidden = true; };
+      }
+    });
+  }
+  function selectTab(i){
+    if (i === cur) return;
+    const dir = i > cur ? 1 : -1;
+    const oldW = tabs[cur].querySelector('.word'), newW = tabs[i].querySelector('.word');
+    tabs[cur].classList.remove('is-active'); tabs[cur].setAttribute('aria-selected','false'); tabs[cur].tabIndex = -1;
+    tabs[i].classList.add('is-active');      tabs[i].setAttribute('aria-selected','true');  tabs[i].tabIndex = 0;
+    placePill(tabs[i]);
+    if (!reduced){
+      const out = oldW.animate([{transform:'translateX(0)'},{transform:'translateX(' + (-dir*130) + 'px)'}],{duration:220, easing:'cubic-bezier(.4,0,.6,1)', fill:'forwards'});
+      out.onfinish = () => { oldW.style.transform=''; out.cancel(); };
+      newW.animate([{transform:'translateX(' + (dir*110) + '%)'},{transform:'translateX(0)'}],{duration:280, easing:'cubic-bezier(.3,.85,.3,1)'});
+    }
+    showPanel(i, dir);
+    cur = i;
+  }
+  tabs.forEach((t,i) => t.addEventListener('click', () => selectTab(i)));
+  $('.tabbar').addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+      const n = (cur + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+      selectTab(n); tabs[n].focus(); e.preventDefault();
+    }
+  });
+  const initPill = () => placePill(tabs[cur]);
+  initPill();
+  addEventListener('load', initPill);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(initPill);
+  addEventListener('resize', () => { placePill(tabs[cur]); moveThumb(); });
+
+  /* ---------- scroll cue ---------- */
+  $('#cueBtn').addEventListener('click', () => $('#how').scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}));
+
+  /* ---------- toasts ---------- */
+  let toastN = 0;
+  function toast(msg){
+    const t = document.createElement('div');
+    t.className = 'toast ' + (toastN++ % 2 ? 'b' : 'a');
+    t.innerHTML = '<span class="dot-ok" aria-hidden="true"></span>' + msg;
+    $('#toasts').appendChild(t);
+    requestAnimationFrame(() => t.classList.add('show'));
+    setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 200); }, 6000);
+  }
+  $('#copyCmd').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('npx open-trace init'); } catch(e){}
+    toast('Command copied — run it anywhere');
+  });
+
+  /* ---------- pricing toggle ---------- */
+  const bM = $('#billM'), bY = $('#billY'), thumb = $('#billThumb');
+  let yearly = false;
+  function moveThumb(){
+    const b = yearly ? bY : bM;
+    thumb.style.width = b.offsetWidth + 'px';
+    thumb.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+  }
+  function setBilling(y){
+    if (y === yearly) return;
+    yearly = y;
+    bM.setAttribute('aria-pressed', String(!y));
+    bY.setAttribute('aria-pressed', String(y));
+    moveThumb();
+    $$('[data-m]').forEach(el => {
+      el.textContent = y ? el.dataset.y : el.dataset.m;
+      el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+    });
+  }
+  bM.addEventListener('click', () => setBilling(false));
+  bY.addEventListener('click', () => setBilling(true));
+  moveThumb();
+
+  /* ---------- faq: measured-height choreography ---------- */
+  $$('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const row = btn.closest('.faq-row'), ans = row.querySelector('.faq-a');
+      const open = row.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      if (open){
+        ans.style.height = ans.scrollHeight + 'px';
+        ans.addEventListener('transitionend', function te(){
+          if (row.classList.contains('open')) ans.style.height = 'auto';
+          ans.removeEventListener('transitionend', te);
+        });
+      } else {
+        ans.style.height = ans.scrollHeight + 'px';
+        requestAnimationFrame(() => { ans.style.height = '0px'; });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

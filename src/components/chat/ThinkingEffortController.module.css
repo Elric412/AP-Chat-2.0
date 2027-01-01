@@ -1,0 +1,450 @@
+/* ═══════════════════════════════════════════════════════════════
+   ThinkingEffortController — Smart Reasoning & Thinking Budget Pill
+   Top-tier micro-UX for controlling LLM chain-of-thought depth.
+   ═══════════════════════════════════════════════════════════════ */
+
+.container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ── The Trigger Button in the Action Bar ── */
+.triggerBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-1);
+  background: var(--overlay-1);
+  color: var(--color-text-2);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--dur-release) var(--ease-out),
+              border-color var(--dur-release) var(--ease-out),
+              color var(--dur-release) var(--ease-out),
+              transform var(--dur-release) var(--ease-out);
+  position: relative;
+  outline: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .triggerBtn:hover:not(:disabled) {
+    background: var(--overlay-3);
+    color: var(--color-text-1);
+    border-color: var(--overlay-6);
+  }
+}
+
+.triggerBtn:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+/* Active Thinking State */
+.triggerBtn[data-active="true"] {
+  background: color-mix(in srgb, var(--color-violet) 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-violet) 30%, transparent);
+  color: var(--color-violet-text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .triggerBtn[data-active="true"]:hover {
+    background: color-mix(in srgb, var(--color-violet) 18%, transparent);
+    border-color: color-mix(in srgb, var(--color-violet) 45%, transparent);
+    color: var(--color-violet-text);
+  }
+}
+
+:global([data-theme="light"]) .triggerBtn {
+  background: var(--color-surface-0);
+  border-color: var(--color-border-2);
+  color: var(--color-text-3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :global([data-theme="light"]) .triggerBtn:hover:not(:disabled) {
+    background: var(--color-surface-0);
+    color: var(--color-text-1);
+    border-color: var(--color-border-2);
+  }
+}
+
+:global([data-theme="light"]) .triggerBtn[data-active="true"] {
+  background: var(--color-violet-ghost);
+  border-color: var(--color-violet);
+  color: var(--color-violet-text);
+}
+
+/* Disabled State */
+.triggerBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  border-color: var(--overlay-2);
+}
+
+/* Icon & Indicator */
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+}
+
+.sparkleIcon {
+  color: var(--color-violet-text);
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+.brainIcon {
+  color: var(--color-text-3);
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-violet) 60%, transparent));
+  }
+}
+
+.label {
+  font-size: var(--text-caption);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@media (max-width: 580px) {
+  .label {
+    display: none;
+  }
+  .triggerBtn {
+    padding: 0 8px;
+    gap: 4px;
+  }
+}
+
+/* Mini 4-Bar Meter in Trigger */
+.miniMeter {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 10px;
+  margin-left: 2px;
+}
+
+.meterBar {
+  width: 2px;
+  border-radius: 0;
+  background: currentColor;
+  opacity: 0.25;
+  transition: opacity var(--dur-enter) var(--ease-out),
+              transform var(--dur-enter) var(--ease-out);
+}
+
+.meterBar[data-active="true"] {
+  opacity: 1;
+  background: linear-gradient(180deg, var(--color-violet), var(--color-info));
+  animation: meterWave 1.8s ease-in-out infinite;
+}
+
+/* Stagger by position without enumerating every child. Engines without
+   sibling-index() fall back to the explicit delays below. */
+@supports (animation-delay: calc(sibling-index() * 1s)) {
+  .meterBar[data-active="true"] { animation-delay: calc((sibling-index() - 1) * 0.2s); }
+}
+
+@supports not (animation-delay: calc(sibling-index() * 1s)) {
+  .meterBar:nth-child(1)[data-active="true"] { animation-delay: 0s; }
+  .meterBar:nth-child(2)[data-active="true"] { animation-delay: 0.2s; }
+  .meterBar:nth-child(3)[data-active="true"] { animation-delay: 0.4s; }
+  .meterBar:nth-child(4)[data-active="true"] { animation-delay: 0.6s; }
+}
+
+@keyframes meterWave {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkleIcon,
+  .meterBar[data-active="true"] {
+    animation: none;
+  }
+}
+
+/* ── Portal Container & Backdrop ── */
+.portalRoot {
+  position: relative;
+  z-index: var(--z-modal);
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: transparent;
+}
+
+/* ── Floating Popover / Modal Card ── */
+.popover {
+  z-index: var(--z-modal);
+  padding: 12px;
+  border-radius: var(--radius-xl);
+  background: var(--shade-7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--overlay-5);
+  box-shadow: 
+    0 16px 40px -4px var(--shade-7),
+    0 6px 16px var(--shade-5),
+    inset 0 1px 0 var(--overlay-6);
+  user-select: none;
+  box-sizing: border-box;
+}
+
+/* Popover Header */
+.popoverHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--overlay-3);
+}
+
+.popoverTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.headerBrainIcon {
+  color: var(--color-violet-text);
+}
+
+.popoverTitle {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-text-1);
+  letter-spacing: -0.01em;
+}
+
+.popoverSub {
+  font-size: var(--text-micro);
+  color: var(--color-text-3);
+  font-family: var(--font-mono);
+  margin-top: 1px;
+}
+
+/* Header Switch (R8 stretching spring thumb) */
+.switch {
+  --grow: 3px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 32px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background: var(--overlay-6);
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--dur-enter) var(--ease-out);
+  padding: 2px;
+  outline: none;
+}
+
+.switch[data-checked="true"] {
+  background: var(--color-violet);
+}
+
+.switchThumb {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-0);
+  box-shadow: 0 1px 3px var(--shade-4);
+  transition: transform var(--spring-snappy-ms) var(--spring-snappy),
+              width var(--dur-release) var(--ease-out);
+  transform: translateX(0);
+}
+
+.switch:active .switchThumb {
+  width: calc(14px + var(--grow));
+  transition-duration: var(--spring-snappy-ms), var(--dur-press);
+}
+
+.switch[data-checked="true"] .switchThumb {
+  transform: translateX(14px);
+}
+
+.switch[data-checked="true"]:active .switchThumb {
+  transform: translateX(calc(14px - var(--grow)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switchThumb {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* Level Grid / Segment List */
+.levelGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.levelOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--color-text-2);
+  cursor: pointer;
+  transition: background-color var(--dur-release) var(--ease-out),
+              border-color var(--dur-release) var(--ease-out),
+              color var(--dur-release) var(--ease-out);
+  text-align: left;
+  outline: none;
+  width: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .levelOption:hover:not(:disabled) {
+    background: var(--overlay-2);
+    color: var(--color-text-1);
+    border-color: var(--overlay-3);
+  }
+}
+
+.levelOption[data-selected="true"] {
+  background: color-mix(in srgb, var(--color-violet) 14%, transparent);
+  border-color: color-mix(in srgb, var(--color-violet) 35%, transparent);
+  color: var(--color-text-1);
+}
+
+.levelOptionInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.levelOptionTitle {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-1);
+}
+
+.levelBarsMeter {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 12px;
+}
+
+.levelBar {
+  width: 2px;
+  border-radius: 0;
+  background: var(--overlay-7);
+}
+
+.levelBar[data-active="true"] {
+  background: var(--color-violet);
+}
+
+.levelOptionTokens {
+  font-size: var(--text-micro);
+  font-family: var(--font-mono);
+  color: var(--color-text-3);
+}
+
+.levelOption[data-selected="true"] .levelOptionTokens {
+  color: var(--color-violet-text);
+}
+
+.levelOptionMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.checkIcon {
+  color: var(--color-violet-text);
+}
+
+/* Unsupported Model Info Banner */
+.unsupportedCard {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--overlay-1);
+  border: 1px dashed var(--overlay-5);
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+  line-height: 1.45;
+}
+
+.switchModelBtn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-violet) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-violet) 35%, transparent);
+  color: var(--color-info-text);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color var(--dur-release) var(--ease-out),
+              border-color var(--dur-release) var(--ease-out),
+              color var(--dur-release) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .switchModelBtn:hover {
+    background: color-mix(in srgb, var(--color-violet) 30%, transparent);
+    color: var(--color-text-1);
+    border-color: color-mix(in srgb, var(--color-violet) 60%, transparent);
+  }
+}
+
+@media (max-width: 640px) {
+  .triggerBtn {
+    height: 28px;
+    padding: 0 7px;
+    gap: 4px;
+  }
+
+  .label {
+    font-size: var(--text-micro);
+  }
+
+  .miniMeter {
+    display: none;
+  }
+}

@@ -1,0 +1,44 @@
+.tooltipTrigger {
+  position: relative;
+  display: inline-flex;
+}
+
+.tooltipContent {
+  position: absolute;
+  bottom: calc(100% + var(--space-1-5));
+  left: 50%;
+  transform: translateX(-50%) translateY(calc(4px * var(--m))) scale(calc(1 - 0.02 * var(--m)));
+  transform-origin: 50% 100%;
+  padding: var(--space-1) var(--space-2);
+  background: var(--glass-dropdown-bg);
+  backdrop-filter: blur(var(--glass-dropdown-blur));
+  -webkit-backdrop-filter: blur(var(--glass-dropdown-blur));
+  color: var(--color-text-1);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-micro);
+  line-height: var(--leading-caption);
+  border-radius: var(--radius-md);
+  border: var(--glass-surface-border);
+  box-shadow: var(--shadow-lg);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 80ms var(--ease-out),
+              transform 80ms var(--ease-out);
+  z-index: var(--z-dropdown);
+}
+
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+  .tooltipTrigger:not([data-suppressed="true"]):hover .tooltipContent {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+    transition: opacity var(--dur-exit) var(--ease-out) 250ms,
+                transform var(--dur-exit) var(--ease-out) 250ms;
+  }
+
+  :global(html[data-tooltip-warm="true"]) .tooltipTrigger:not([data-suppressed="true"]):hover .tooltipContent {
+    transition-duration: 0s;
+    transition-delay: 0s;
+  }
+}

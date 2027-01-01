@@ -1,0 +1,6 @@
+{
+  "name": "BYOK Chat",
+  "description": "Multi-model AI chat with Gemini 3.1 Flash Lite available out-of-the-box on AI Studio's free tier, plus support for custom API keys across OpenAI, Anthropic, Google, Mistral, Groq, Cohere, Together AI, and Ollama.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

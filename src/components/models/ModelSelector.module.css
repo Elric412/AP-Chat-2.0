@@ -1,0 +1,869 @@
+/* ═══════════════════════════════════════════════════════════════
+   ModelSelector — Dropdown panel & Mobile Bottom Sheet
+   ═══════════════════════════════════════════════════════════════ */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dropdown);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: calc(var(--layout-header-height) + var(--space-2));
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--shade-6);
+}
+
+.panel {
+  position: relative;
+  width: 480px;
+  max-width: calc(100vw - 24px);
+  max-height: 68vh;
+  background: var(--glass-dropdown-bg);
+  backdrop-filter: blur(var(--glass-dropdown-blur)) saturate(var(--glass-surface-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-dropdown-blur)) saturate(var(--glass-surface-saturate));
+  border: var(--glass-surface-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-surface-shadow), var(--shadow-xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mobile top header / drag handle */
+.mobileHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 16px 4px;
+  border-bottom: 1px solid var(--color-border-1);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.mobileHeader:active {
+  cursor: grabbing;
+}
+
+.mobileDragHandle {
+  width: 36px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-border-2);
+  margin-bottom: 6px;
+}
+
+.mobileTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.mobileTitle {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--color-text-1);
+}
+
+.mobileCloseBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--color-text-3);
+  cursor: pointer;
+  transition: color var(--dur-release) var(--ease-out),
+              background-color var(--dur-release) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mobileCloseBtn:hover {
+    color: var(--color-text-1);
+    background: var(--color-surface-hover);
+  }
+}
+
+/* Search Bar — Apple Spotlight style */
+.searchWrapper {
+  display: flex;
+  align-items: center;
+  padding: 12px 14px 8px;
+}
+
+.searchInner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  height: 36px;
+  padding: 0 10px 0 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+}
+
+.searchInner:focus-within {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.searchIcon {
+  color: var(--color-text-3);
+  flex-shrink: 0;
+  transition: color var(--dur-release) var(--ease-out);
+}
+
+.searchInner:focus-within .searchIcon {
+  color: var(--color-brand-text);
+}
+
+.searchInput {
+  flex: 1;
+  background: transparent;
+  border: none !important;
+  border-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: var(--color-text-1);
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: 1.4;
+  outline: none;
+  min-width: 0;
+}
+
+.searchInput:focus,
+.searchInput:focus-visible,
+.searchInput:hover {
+  border: none !important;
+  border-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.searchInput::placeholder {
+  color: var(--color-text-3);
+  opacity: 0.8;
+}
+
+.searchKbdHint {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  color: var(--color-text-3);
+  background: var(--overlay-2);
+  border: 1px solid var(--overlay-3);
+  border-radius: var(--radius-sm);
+  padding: 1px 5px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.searchClearBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: var(--overlay-5);
+  color: var(--color-text-2);
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background-color var(--dur-release) var(--ease-out),
+              color var(--dur-release) var(--ease-out),
+              transform var(--dur-release) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .searchClearBtn:hover {
+    background: var(--overlay-7);
+    color: var(--color-text-1);
+  }
+}
+
+/* Provider Chips Bar — Apple Segmented Capsule Filter */
+.chipsContainer {
+  position: relative;
+  padding: 4px 14px 10px;
+  border-bottom: 1px solid var(--color-border-1);
+}
+
+.providerChipsBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 2px;
+  mask-image: linear-gradient(to right, transparent 0, black 8px, black calc(100% - 8px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, black 8px, black calc(100% - 8px), transparent 100%);
+}
+
+.providerChipsBar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.providerChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  font-size: var(--text-caption);
+  font-weight: 500;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-1);
+  background: var(--overlay-1);
+  color: var(--color-text-3);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--dur-release) var(--ease-out),
+              border-color var(--dur-release) var(--ease-out),
+              color var(--dur-release) var(--ease-out),
+              transform var(--dur-release) var(--ease-out);
+  line-height: 1;
+  user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .providerChip:hover {
+    color: var(--color-text-1);
+    background: var(--overlay-3);
+    border-color: var(--overlay-6);
+  }
+}
+
+.providerChip:active {
+  transform: scale(calc(1 - 0.04 * var(--m)));
+  transition-duration: var(--dur-press);
+}
+
+.activeProviderChip {
+  color: var(--color-brand-text) !important;
+  background: color-mix(in srgb, var(--color-brand) 12%, transparent) !important;
+  border-color: color-mix(in srgb, var(--color-brand) 35%, transparent) !important;
+  font-weight: 600;
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--color-brand) 10%, transparent);
+}
+
+.chipIconWrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chipCount {
+  font-size: var(--text-micro);
+  font-weight: 600;
+  font-family: var(--font-mono);
+  color: var(--color-text-3);
+  background: var(--overlay-2);
+  padding: 1px 5px;
+  border-radius: var(--radius-full);
+  margin-left: 2px;
+  line-height: 1.2;
+}
+
+.activeProviderChip .chipCount {
+  color: var(--color-brand-text);
+  background: color-mix(in srgb, var(--color-brand) 20%, transparent);
+}
+
+/* Scrollable Model List */
+.list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 10px;
+  scrollbar-width: thin;
+}
+
+.providerGroup {
+  margin-bottom: 12px;
+}
+
+/* Apple HIG Section Header */
+.providerHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px 6px;
+  margin-bottom: 2px;
+}
+
+.providerHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.providerBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--overlay-3);
+  flex-shrink: 0;
+}
+
+.providerTitle {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-text-1);
+  letter-spacing: -0.01em;
+}
+
+.modelCountBadge {
+  font-size: var(--text-micro);
+  color: var(--color-text-3);
+  font-weight: 400;
+}
+
+.providerHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Actionable Apple HIG Capsule Button for Missing Key */
+.statusPillMissing {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-size: var(--text-micro);
+  font-weight: 500;
+  color: var(--color-warning-text);
+  background: color-mix(in srgb, var(--color-warning) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-warning) 28%, transparent);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background-color var(--dur-release) var(--ease-out),
+              border-color var(--dur-release) var(--ease-out),
+              color var(--dur-release) var(--ease-out),
+              transform var(--dur-release) var(--ease-out);
+  line-height: 1.2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .statusPillMissing:hover {
+    background: color-mix(in srgb, var(--color-warning) 20%, transparent);
+    border-color: color-mix(in srgb, var(--color-warning) 45%, transparent);
+    color: var(--color-warning-text);
+    transform: translateY(-0.5px);
+  }
+}
+
+.statusPillFree {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  font-size: var(--text-micro);
+  font-weight: 500;
+  color: var(--color-success-text);
+  background: color-mix(in srgb, var(--color-success) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-success) 20%, transparent);
+  border-radius: var(--radius-full);
+  line-height: 1.2;
+}
+
+.statusPillActive {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  font-size: var(--text-micro);
+  font-weight: 500;
+  color: var(--color-brand-text);
+  background: color-mix(in srgb, var(--color-brand) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-brand) 20%, transparent);
+  border-radius: var(--radius-full);
+  line-height: 1.2;
+}
+
+/* Individual Model Item */
+.modelItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-1);
+  font-family: var(--font-sans);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--dur-release) var(--ease-out),
+              border-color var(--dur-release) var(--ease-out),
+              transform var(--dur-release) var(--ease-out);
+  min-height: 48px;
+  box-sizing: border-box;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .modelItem:hover {
+    background: var(--color-surface-hover);
+    border-color: var(--overlay-2);
+  }
+}
+
+.modelItem:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-brand) 50%, transparent);
+  outline-offset: -1px;
+}
+
+.modelItem:active {
+  transform: scale(calc(1 - 0.012 * var(--m)));
+  transition-duration: var(--dur-press);
+}
+
+.modelItem[data-highlighted="true"] {
+  background: var(--overlay-3);
+  border-color: color-mix(in srgb, var(--color-brand) 35%, transparent);
+}
+
+.modelItem[data-selected="true"] {
+  background: color-mix(in srgb, var(--color-brand) 8%, transparent);
+  border-color: color-mix(in srgb, var(--color-brand) 32%, transparent);
+}
+
+.modelInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.modelNameRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.modelDisplayName {
+  font-size: var(--text-label);
+  font-weight: 500;
+  color: var(--color-text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.activeTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  color: var(--color-brand-text);
+  background: color-mix(in srgb, var(--color-brand) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-brand) 30%, transparent);
+  margin-left: 4px;
+  flex-shrink: 0;
+}
+
+.modelMetaRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ctxBadge {
+  color: var(--color-text-3);
+  font-size: var(--text-micro);
+  font-family: var(--font-mono);
+  background: var(--overlay-1);
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--overlay-2);
+}
+
+.freeBadge {
+  font-size: var(--text-micro);
+  color: var(--color-success-text);
+  background: color-mix(in srgb, var(--color-success) 10%, transparent);
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+
+.pricingBadge {
+  font-size: var(--text-micro);
+  color: var(--color-text-3);
+  font-family: var(--font-mono);
+}
+
+.capPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--text-micro);
+  color: var(--color-text-3);
+  background: var(--overlay-1);
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--overlay-2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .capPill:hover {
+    color: var(--color-text-1);
+    border-color: var(--overlay-5);
+  }
+}
+
+.favBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--color-text-3);
+  cursor: pointer;
+  transition: color var(--dur-release) var(--ease-out),
+              background-color var(--dur-release) var(--ease-out),
+              transform var(--dur-release) var(--ease-out);
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .favBtn:hover {
+    color: var(--color-warning-text);
+    background: color-mix(in srgb, var(--color-warning) 10%, transparent);
+    transform: scale(calc(1 + 0.06 * var(--m)));
+  }
+}
+
+.favBtn:active {
+  transform: scale(calc(1 - 0.06 * var(--m)));
+  transition-duration: var(--dur-press);
+}
+
+.favBtnActive {
+  color: var(--color-warning-text) !important;
+}
+
+/* Empty State — Apple HIG Content Unavailable */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 20px;
+  text-align: center;
+}
+
+.emptyIconCircle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--overlay-1);
+  border: 1px solid var(--overlay-3);
+  color: var(--color-text-3);
+  margin-bottom: 12px;
+}
+
+.emptyTitle {
+  font-size: var(--text-label);
+  font-weight: 600;
+  color: var(--color-text-1);
+  margin-bottom: 4px;
+}
+
+.emptySubtitle {
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+  max-width: 280px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.emptySuggestions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.suggestionChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-size: var(--text-micro);
+  font-weight: 500;
+  color: var(--color-brand-text);
+  background: color-mix(in srgb, var(--color-brand) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-brand) 22%, transparent);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background-color var(--dur-release) var(--ease-out),
+              border-color var(--dur-release) var(--ease-out),
+              transform var(--dur-release) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .suggestionChip:hover {
+    background: color-mix(in srgb, var(--color-brand) 16%, transparent);
+    border-color: color-mix(in srgb, var(--color-brand) 40%, transparent);
+    transform: translateY(-0.5px);
+  }
+}
+
+/* Legacy Models Section */
+.legacySection {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--color-border-1);
+}
+
+.legacyToggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  color: var(--color-text-3);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: background-color var(--dur-release) var(--ease-out),
+              color var(--dur-release) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .legacyToggle:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text-2);
+  }
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--color-text-3);
+  transition: transform var(--dur-enter) var(--ease-out);
+}
+
+.chevron[data-open="true"] {
+  transform: rotate(180deg);
+}
+
+.legacyCount {
+  margin-left: auto;
+  opacity: 0.6;
+}
+
+/* Panel Footer — Apple Inspector Style */
+.panelFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-top: 1px solid var(--color-border-1);
+  background: var(--shade-4);
+  gap: 8px;
+}
+
+.footerActiveModel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-caption);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.footerBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-sm);
+  background: var(--overlay-2);
+  flex-shrink: 0;
+}
+
+.footerLabel {
+  color: var(--color-text-3);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.footerModelName {
+  color: var(--color-text-1);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The context size is the third number in the same row; on a phone it is the
+   one that pushes the name into an ellipsis. */
+.footerCtx {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.footerKbdGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-micro);
+  color: var(--color-text-3);
+  flex-shrink: 0;
+}
+
+.footerKbd {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  background: var(--overlay-2);
+  border: 1px solid var(--overlay-3);
+  border-radius: var(--radius-xs);
+  padding: 0 4px;
+  color: var(--color-text-2);
+}
+
+.manageKeysBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-1);
+  background: var(--color-surface-2);
+  color: var(--color-text-2);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--dur-release) var(--ease-out),
+              background-color var(--dur-release) var(--ease-out),
+              border-color var(--dur-release) var(--ease-out);
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .manageKeysBtn:hover {
+    color: var(--color-text-1);
+    background: var(--overlay-3);
+    border-color: var(--overlay-6);
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .overlay {
+    padding-top: 0;
+    align-items: flex-end;
+    padding-bottom: 0;
+  }
+
+  .panel {
+    width: 100%;
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+    overflow: visible;
+  }
+
+  .panel::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 100vh;
+    background: var(--glass-dropdown-bg);
+    pointer-events: none;
+  }
+
+  .panelFooter {
+    padding: 10px var(--space-4);
+    /* Opaque on the sheet: a translucent bar let the scrolling list ghost
+       through the footer text. */
+    background: var(--color-surface-1);
+  }
+
+  /* No Escape key on a phone either. */
+  .searchKbdHint {
+    display: none;
+  }
+
+  /* A phone has no arrow keys, no Enter and no Escape row worth teaching:
+     drop the shortcuts, the redundant "Active:" label and the context badge
+     so the footer is one line: which model is live, and how to add keys. */
+  .footerKbdGroup,
+  .footerLabel,
+  .footerCtx {
+    display: none;
+  }
+
+  .footerActiveModel {
+    gap: var(--space-2);
+    flex: 1;
+  }
+
+  .footerModelName {
+    max-width: none;
+    font-size: var(--text-label);
+  }
+
+  .manageKeysBtn {
+    padding: 6px 10px;
+  }
+}
+
+/* Touch-first devices keep the same compact footer even above 768px — the
+   keyboard hints have no meaning without a keyboard. */
+@media (pointer: coarse) and (min-width: 769px) {
+  .footerKbdGroup,
+  .searchKbdHint {
+    display: none;
+  }
+}

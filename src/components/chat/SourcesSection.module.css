@@ -1,0 +1,510 @@
+/* InlineCitationChip & SourcesSection — unobtrusive citations with real metadata inspection */
+
+/* Inline citations read as part of the sentence first, and reveal a quiet
+   affordance on hover/focus. Numeric markers are compact superscript badges. */
+.inlineChip {
+  display: inline;
+  vertical-align: baseline;
+  margin: 0 1px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text-2);
+  font-family: inherit;
+  font-size: 0.92em;
+  font-weight: var(--weight-medium);
+  line-height: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--color-text-3) 60%, transparent);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 200px;
+  transition-property: background-color, color, text-decoration-color;
+  transition-duration: var(--dur-release);
+  transition-timing-function: var(--ease-out);
+}
+
+.inlineChip[data-numeric='true'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: super;
+  padding: 0 4px;
+  margin: 0 1px;
+  min-width: 17px;
+  height: 17px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-surface-3) 74%, transparent);
+  color: var(--color-text-2);
+  font-family: var(--font-mono);
+  font-size: 0.68em;
+  font-weight: 500;
+  text-decoration: none;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .inlineChip:hover {
+    color: var(--color-text-1);
+    text-decoration-color: currentColor;
+    background: color-mix(in srgb, var(--color-surface-hover) 60%, transparent);
+  }
+
+  .inlineChip[data-numeric='true']:hover {
+    background: var(--color-surface-4);
+    color: var(--color-text-1);
+  }
+}
+
+.inlineChip:focus-visible {
+  outline: none;
+  box-shadow: var(--state-focus-ring);
+}
+
+.inlineChipIcon {
+  flex: none;
+  margin-right: 3px;
+  color: var(--color-text-3);
+  vertical-align: -0.08em;
+}
+
+.inlineChipLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Detail popover */
+.popover {
+  width: min(360px, calc(100vw - 20px));
+  padding: 14px;
+  border: 1px solid var(--color-border-2);
+  border-radius: 14px;
+  background: var(--color-surface-1);
+  color: var(--color-text-1);
+  box-shadow:
+    0 1px 2px var(--shade-3),
+    0 16px 40px -12px var(--shade-6);
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+}
+
+.popover[data-state='open'] {
+  animation: citationPopIn var(--dur-enter) var(--ease-out) both;
+}
+
+.popover[data-state='closed'] {
+  animation: citationPopOut var(--dur-exit) var(--ease-exit) both;
+}
+
+@keyframes citationPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--d-1) * var(--m))) scale(calc(1 - var(--pop) * var(--m)));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes citationPopOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--d-1) * 0.6 * var(--m))) scale(calc(1 - var(--pop) * 0.6 * var(--m)));
+  }
+}
+
+.popoverMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: var(--text-mini);
+  line-height: 1.4;
+  color: var(--color-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.popoverFavicon {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  object-fit: cover;
+  flex: none;
+}
+
+.popoverPublisher {
+  font-weight: var(--weight-medium);
+  color: var(--color-text-2);
+}
+
+.popoverDot {
+  opacity: 0.6;
+}
+
+.popoverTitle {
+  margin: 0;
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
+  letter-spacing: -0.008em;
+  color: var(--color-text-1);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.popoverExcerpt {
+  margin: 0;
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--color-border-2);
+  font-size: var(--text-caption);
+  line-height: 1.55;
+  color: var(--color-text-2);
+  overflow-wrap: anywhere;
+}
+
+.popoverClaim {
+  margin: 0;
+  padding: var(--space-2) var(--space-2-5);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-text-1) 4%, transparent);
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  color: var(--color-text-2);
+}
+
+.popoverClaimLabel {
+  margin-right: 4px;
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+
+.popoverFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border-1);
+}
+
+.popoverUrl {
+  font-family: var(--font-mono);
+  font-size: var(--text-mini);
+  color: var(--color-text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.popoverOpenLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--dur-release) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .popoverOpenLink:hover {
+    background: var(--color-surface-hover);
+  }
+}
+
+.popoverOpenLink:focus-visible {
+  outline: none;
+  box-shadow: var(--state-focus-ring);
+}
+
+/* Expandable Sources section under cited assistant replies */
+.sourcesRoot {
+  margin-top: 1.5em;
+  padding-top: var(--space-3);
+  border-top: 1px solid color-mix(in srgb, var(--color-border-1) 82%, transparent);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sourcesToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  min-height: 32px;
+  padding: 2px 8px 2px 2px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition-property: background-color, color;
+  transition-duration: var(--dur-release);
+  transition-timing-function: var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sourcesToggle:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text-1);
+  }
+}
+
+.sourcesToggle:focus-visible {
+  outline: none;
+  box-shadow: var(--state-focus-ring);
+}
+
+.sourcesCount {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--color-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.sourcesTypes {
+  font-size: var(--text-micro);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-2);
+  opacity: 0.86;
+}
+
+.sourcesChevron {
+  flex: none;
+  color: var(--color-text-3);
+  transition: transform var(--dur-enter) var(--ease-out);
+}
+
+.sourcesChevron[data-open='true'] {
+  transform: rotate(180deg);
+}
+
+.sourcesDisclosure {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-normal) var(--ease-out);
+}
+
+.sourcesDisclosure[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.sourcesDisclosureInner {
+  overflow: hidden;
+}
+
+.sourceList {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.sourceItem {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 8px;
+  margin: 0 -8px;
+  border-radius: var(--radius-md);
+  transition: background-color var(--dur-release) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sourceItem:hover {
+    background: color-mix(in srgb, var(--color-text-1) 3%, transparent);
+  }
+}
+
+.sourceHead {
+  min-width: 0;
+}
+
+.sourceLink {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  width: 100%;
+  max-width: 100%;
+  color: var(--color-text-1);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  line-height: 1.42;
+  text-decoration: none;
+}
+
+a.sourceLink:hover .sourceTitle {
+  text-decoration: underline;
+  text-underline-offset: 2.5px;
+  text-decoration-color: var(--color-border-3);
+}
+
+.sourceLink:focus-visible {
+  outline: none;
+  box-shadow: var(--state-focus-ring);
+  border-radius: var(--radius-xs);
+}
+
+.sourceIndex {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-mini);
+  line-height: 1.75;
+  color: var(--color-text-2);
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+  min-width: 14px;
+}
+
+.sourceTitle {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.sourceExternal {
+  flex: none;
+  margin-top: 3px;
+  color: var(--color-text-3);
+  opacity: 0.7;
+}
+
+.sourceMetaRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-left: 21px;
+  font-size: var(--text-micro);
+  line-height: 1.4;
+  color: var(--color-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.sourceFavicon {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  object-fit: cover;
+  flex: none;
+}
+
+.sourceSnippetBtn {
+  align-self: flex-start;
+  margin-left: 21px;
+  min-height: 24px;
+  padding: 1px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+
+.sourceSnippetBtn:hover {
+  color: var(--color-text-1);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sourceSnippetBtn:focus-visible {
+  outline: none;
+  box-shadow: var(--state-focus-ring);
+  border-radius: var(--radius-xs);
+}
+
+.sourceDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 2px 0 0 21px;
+}
+
+.sourceSnippet {
+  margin: 0;
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--color-border-2);
+  font-size: var(--text-caption);
+  line-height: 1.55;
+  color: var(--color-text-2);
+  overflow-wrap: anywhere;
+}
+
+.sourceClaim {
+  margin: 0;
+  padding: var(--space-1-5) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-text-1) 3.5%, transparent);
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  color: var(--color-text-2);
+  overflow-wrap: anywhere;
+}
+
+.sourceClaimLabel {
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+
+@media (max-width: 768px) {
+  .sourcesToggle {
+    min-height: 40px;
+    padding: 4px 8px 4px 2px;
+  }
+
+  .sourceLink {
+    font-size: var(--text-body);
+  }
+
+  .sourceSnippetBtn {
+    min-height: 32px;
+  }
+
+  .inlineChip {
+    max-width: min(200px, 62vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inlineChip,
+  .popoverOpenLink,
+  .sourcesToggle,
+  .sourcesChevron,
+  .sourcesDisclosure,
+  .sourceItem {
+    transition-duration: 0.01ms;
+  }
+
+  .popover[data-state='open'],
+  .popover[data-state='closed'] {
+    animation: none;
+  }
+}

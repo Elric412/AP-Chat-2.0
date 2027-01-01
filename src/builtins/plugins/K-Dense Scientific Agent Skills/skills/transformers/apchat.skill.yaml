@@ -1,0 +1,208 @@
+formatVersion: apchat.skill/1
+skill:
+  id: skill-k-dense-scientific-agent-skills-transformers
+  name: transformers
+  version: "1.5"
+  description: Hugging Face Transformers workflows with explicit lightweight local validation, Hub inference, gated access, GPU training, and optional audio profiles.
+plugin:
+  id: k-dense-scientific-agent-skills
+resources:
+  scripts:
+    - scripts/apchat_smoke.py
+  references:
+    - references/models.md
+    - references/pipelines.md
+    - references/generation.md
+    - references/training.md
+    - references/tokenizers.md
+    - references/review.md
+workflows:
+  - id: inspect
+    title: Inspect Transformers skill
+    intent: inspect
+    description: Read skill resources and report host capabilities without installing packages or contacting the Hub.
+    optional: false
+    network:
+      required: false
+      reason: metadata inspection is local-only
+    hardware:
+      gpu: none
+    environmentProfile:
+      id: transformers-metadata-readonly
+      packages: []
+  - id: local-validation
+    title: Local synthetic validation
+    intent: validate
+    description: Offline CPU smoke workflow using tiny random GPT-2 configs, local save/reload, and output checks. No Hub downloads and no credentials.
+    optional: false
+    runtime:
+      python: ">=3.10"
+    requirements:
+      - name: torch
+        spec: ">=2.5"
+        ecosystem: python
+      - name: transformers
+        spec: "==5.18.0"
+        ecosystem: python
+    scripts:
+      - scripts/apchat_smoke.py
+    entrypoints:
+      - script: scripts/apchat_smoke.py
+        command: python3 scripts/apchat_smoke.py
+        purpose: verify
+        verify: exit code 0 and valid JSON report
+    verificationCommands:
+      - python3 scripts/apchat_smoke.py
+    network:
+      required: false
+      reason: synthetic random configs and local save/reload need no network
+    credentials: []
+    hardware:
+      gpu: optional
+    limits:
+      timeoutMs: 120000
+    environmentProfile:
+      id: transformers-local-validation
+      python: ">=3.10"
+      packages:
+        - name: torch
+          spec: ">=2.5"
+          ecosystem: python
+        - name: transformers
+          spec: "==5.18.0"
+          ecosystem: python
+    outputs: []
+  - id: hub-inference
+    title: Hub model inference
+    intent: inference
+    description: Load public pretrained checkpoints from the Hugging Face Hub. Requires network egress; downloads model weights outside the local smoke path.
+    optional: true
+    runtime:
+      python: ">=3.10"
+    requirements:
+      - name: torch
+        spec: ">=2.5"
+        ecosystem: python
+      - name: transformers
+        spec: "==5.18.0"
+        ecosystem: python
+    network:
+      required: true
+      reason: downloads public model weights from huggingface.co
+    credentials:
+      - name: HF_TOKEN
+        required: false
+        reason: only needed for gated or private checkpoints
+    hardware:
+      gpu: optional
+    environmentProfile:
+      id: transformers-hub-inference
+      python: ">=3.10"
+      packages:
+        - name: torch
+          spec: ">=2.5"
+          ecosystem: python
+        - name: transformers
+          spec: "==5.18.0"
+          ecosystem: python
+  - id: gated-hub-model
+    title: Gated or private Hub model
+    intent: inference
+    description: Load gated or private checkpoints. Requires an authorized HF_TOKEN credential and network egress; never part of the local validation workflow.
+    optional: true
+    runtime:
+      python: ">=3.10"
+    requirements:
+      - name: torch
+        spec: ">=2.5"
+        ecosystem: python
+      - name: transformers
+        spec: "==5.18.0"
+        ecosystem: python
+    network:
+      required: true
+      reason: gated Hub model download
+    credentials:
+      - name: HF_TOKEN
+        required: true
+        reason: read-scoped token for gated or private Hub models
+    hardware:
+      gpu: optional
+  - id: gpu-training
+    title: GPU fine-tuning
+    intent: train
+    description: Trainer-based fine-tuning with the pinned training stack. Requires a GPU and network access for checkpoints/datasets; source-documented but not part of the CPU smoke path.
+    optional: true
+    runtime:
+      python: ">=3.10"
+    requirements:
+      - name: torch
+        spec: ">=2.5"
+        ecosystem: python
+      - name: transformers
+        spec: "==5.18.0"
+        ecosystem: python
+      - name: huggingface-hub
+        spec: "==1.33.0"
+        ecosystem: python
+      - name: datasets
+        spec: "==5.0.1"
+        ecosystem: python
+      - name: accelerate
+        spec: "==1.15.0"
+        ecosystem: python
+      - name: peft
+        spec: "==0.21.2"
+        ecosystem: python
+    network:
+      required: true
+      reason: pretrained checkpoints and datasets may be downloaded from the Hub
+    credentials:
+      - name: HF_TOKEN
+        required: false
+        reason: gated checkpoints only
+    hardware:
+      gpu: required
+    environmentProfile:
+      id: transformers-gpu-training
+      python: ">=3.10"
+      packages:
+        - name: torch
+          spec: ">=2.5"
+          ecosystem: python
+        - name: transformers
+          spec: "==5.18.0"
+          ecosystem: python
+        - name: huggingface-hub
+          spec: "==1.33.0"
+          ecosystem: python
+        - name: datasets
+          spec: "==5.0.1"
+          ecosystem: python
+        - name: accelerate
+          spec: "==1.15.0"
+          ecosystem: python
+        - name: peft
+          spec: "==0.21.2"
+          ecosystem: python
+  - id: optional-audio
+    title: Optional audio preprocessing
+    intent: process
+    description: Audio preprocessing profile. Requires Python 3.12+, librosa 1.0.0, and soundfile 0.14.0; encoded files may also need FFmpeg, which is not declared as an installable package here.
+    optional: true
+    runtime:
+      python: ">=3.12"
+    requirements:
+      - name: transformers
+        spec: "==5.18.0"
+        ecosystem: python
+      - name: librosa
+        spec: "==1.0.0"
+        ecosystem: python
+      - name: soundfile
+        spec: "==0.14.0"
+        ecosystem: python
+    network:
+      required: false
+    hardware:
+      gpu: optional

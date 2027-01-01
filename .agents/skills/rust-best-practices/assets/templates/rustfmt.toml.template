@@ -1,0 +1,13 @@
+# rustfmt.toml — keep this minimal; the defaults are good.
+# Most projects only need `edition`.
+
+edition = "2021"
+
+# Optional tweaks (uncomment if you have a strong opinion):
+# max_width = 100
+# tab_spaces = 4
+# imports_granularity = "Crate"
+# group_imports = "StdExternalCrate"
+# reorder_imports = true
+# wrap_comments = true
+# format_code_in_doc_comments = true

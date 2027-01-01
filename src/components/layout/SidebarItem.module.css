@@ -1,0 +1,281 @@
+/* ═══════════════════════════════════════════════════════════════
+   SidebarItem — Clean, Vercel-style list item
+   ═══════════════════════════════════════════════════════════════ */
+
+.sidebarItem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: var(--density-sidebar-item-pad-y) var(--space-3);
+  border: none;
+  background: transparent;
+  color: var(--color-text-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-body);
+  line-height: var(--leading-caption);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition-property: background-color, color, transform;
+  transition-duration: var(--dur-release);
+  transition-timing-function: var(--ease-out);
+  margin-bottom: 1px;
+  position: relative;
+  gap: var(--space-2);
+  -webkit-tap-highlight-color: transparent;
+  min-height: var(--density-sidebar-item-min-h);
+}
+
+.chatIcon {
+  flex-shrink: 0;
+  color: var(--color-text-3);
+  opacity: 0.2;
+  transition-property: color, transform, opacity;
+  transition-duration: var(--dur-release);
+  transition-timing-function: var(--ease-out);
+}
+
+.sidebarItem[data-active="true"] .chatIcon {
+  opacity: 1;
+  color: var(--color-text-1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sidebarItem:hover .chatIcon {
+    opacity: 0.5;
+    transform: translateX(calc(2px * var(--m)));
+  }
+
+  .sidebarItem:hover .title {
+    transform: translateX(calc(2px * var(--m)));
+  }
+
+  .sidebarItem:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text-1);
+  }
+}
+
+.sidebarItem[data-pressed="true"],
+.sidebarItem:active {
+  background: var(--color-surface-active);
+  transform: scale(calc(1 - 0.02 * var(--m)));
+  transition-duration: var(--dur-press);
+}
+
+.sidebarItem[data-compact="true"][data-pressed="true"],
+.sidebarItem[data-compact="true"]:active {
+  transform: scale(calc(1 - 0.04 * var(--m)));
+}
+
+.sidebarItem[data-active="true"] {
+  background: var(--color-surface-selected);
+  color: var(--color-text-1);
+  font-weight: var(--weight-medium);
+}
+
+.activeIndicator {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
+  background: var(--color-text-1);
+  pointer-events: none;
+}
+
+.title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  /* Room for the three row actions (3 × 26px + 2 × 2px gaps) so the label
+     never reflows when they brighten. */
+  padding-inline-end: 86px;
+  transition: transform var(--dur-release) var(--ease-out);
+}
+
+/* The row clips its own overflow, which would cut the global outer focus
+   ring in half — draw the indicator inside the row instead. */
+.sidebarItem:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--focus-ring-color);
+  outline: none;
+}
+
+/* ── Inline rename ── */
+.editWrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: 1;
+  min-width: 0;
+}
+
+.editInput {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-0-5) var(--space-2);
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-0);
+  color: var(--color-text-1);
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  outline: none;
+}
+
+.confirmBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: none;
+  background: var(--color-surface-2);
+  color: var(--color-text-2);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition-property: background-color, color, transform;
+  transition-duration: var(--dur-release);
+  transition-timing-function: var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .confirmBtn:hover {
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+  }
+}
+
+.confirmBtn:active {
+  transform: scale(calc(1 - 0.06 * var(--m)));
+  transition-duration: var(--dur-press);
+}
+
+.actionsWrap {
+  position: absolute;
+  right: var(--space-2);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-0-5);
+  flex-shrink: 0;
+  /* Visible-but-quiet at rest: the label already reserves their width, so
+     hiding them entirely truncated titles for no visible reason. */
+  opacity: 0.38;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.sidebarItem:focus-within .actionsWrap,
+.sidebarItem[data-active="true"] .actionsWrap {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sidebarItem:hover .actionsWrap {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .actionsWrap {
+    opacity: 0.8;
+  }
+}
+
+.actionBtn,
+.deleteButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-3);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition:
+    color var(--dur-release) var(--ease-out),
+    background-color var(--dur-release) var(--ease-out),
+    transform var(--dur-release) var(--ease-out);
+}
+
+@media (pointer: coarse) {
+  .actionBtn::after,
+  .deleteButton::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+}
+
+.pinnedActive {
+  color: var(--color-secondary) !important;
+  opacity: 1 !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .actionBtn:hover {
+    color: var(--color-text-1);
+    background: var(--color-surface-hover);
+  }
+
+  .deleteButton:hover {
+    color: var(--color-error-text);
+    background: var(--color-error-ghost);
+  }
+}
+
+.deleteButton:active,
+.actionBtn:active {
+  transform: scale(calc(1 - 0.06 * var(--m)));
+  transition-duration: var(--dur-press);
+}
+
+/* ── Collapsed rail ── */
+.sidebarItem[data-compact="true"] {
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+  min-height: 34px;
+  margin-bottom: 2px;
+}
+
+.sidebarItem[data-compact="true"] .chatIcon {
+  opacity: 0.4;
+}
+
+.sidebarItem[data-compact="true"][data-active="true"] .chatIcon {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sidebarItem[data-compact="true"]:hover .chatIcon {
+    opacity: 1;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .sidebarItem {
+    padding: var(--space-2-5) var(--space-3);
+    min-height: 36px;
+  }
+
+  .actionsWrap {
+    display: flex;
+    opacity: 0.7;
+  }
+}

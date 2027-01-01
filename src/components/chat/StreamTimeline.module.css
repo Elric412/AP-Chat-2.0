@@ -1,0 +1,628 @@
+/* ═══════════════════════════════════════════════════════════════
+   StreamTimeline — Linear Chronological Execution Timeline
+   Matching exact screenshot aesthetic
+   ═══════════════════════════════════════════════════════════════ */
+
+.timelineContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--color-text-1);
+  font-family: var(--font-sans);
+}
+
+/* ─── 1. Think Item ─── */
+.thinkItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.thinkHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-label);
+  line-height: 1.45;
+  color: var(--color-text-2);
+  cursor: pointer;
+  user-select: none;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 3px var(--space-1-5) 3px 2px;
+  text-align: left;
+  transition:
+    color var(--duration-fast) var(--ease-out-quart),
+    background-color var(--duration-fast) var(--ease-out-quart);
+  width: 100%;
+  min-width: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .thinkHeader:hover {
+    color: var(--color-text-1);
+    background: color-mix(in srgb, var(--color-text-1) 4%, transparent);
+  }
+}
+
+.thinkHeader:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: -1px;
+}
+
+.thinkIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: var(--color-text-2);
+  flex-shrink: 0;
+}
+
+.thinkPulse {
+  animation: thinkAtomSpin 6s linear infinite;
+}
+
+@keyframes thinkAtomSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.thinkLabel {
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+  flex-shrink: 0;
+}
+
+.dot {
+  flex-shrink: 0;
+  color: var(--color-text-3);
+  opacity: 0.7;
+  user-select: none;
+}
+
+.thinkSummary {
+  color: var(--color-text-2);
+  font-weight: var(--weight-regular);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.thinkChevron {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--color-text-3);
+  opacity: 0;
+  transform: rotate(180deg);
+  transition:
+    opacity var(--duration-fast) var(--ease-out-quart),
+    transform var(--duration-normal) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .thinkHeader:hover .thinkChevron,
+  .thinkHeader[aria-expanded="true"] .thinkChevron {
+    opacity: 0.72;
+  }
+}
+
+.thinkHeader[aria-expanded="true"] .thinkChevron {
+  transform: rotate(0deg);
+}
+
+.thinkExpandedWrap {
+  overflow: hidden;
+}
+
+.thinkExpandedContent {
+  margin-left: 26px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--color-surface-1) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-border-1) 80%, transparent);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: 1.6;
+  color: var(--color-text-2);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 320px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* ─── 2. Tool Call Line (Inline) ─── */
+.toolCallLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-label);
+  line-height: 1.45;
+  color: var(--color-text-2);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 3px var(--space-1-5) 3px 2px;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  min-width: 0;
+}
+
+.toolCallIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: var(--color-text-2);
+  flex-shrink: 0;
+}
+
+.toolCallPrefix {
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+  flex-shrink: 0;
+}
+
+.toolCallName {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  color: var(--color-text-2);
+  flex-shrink: 0;
+}
+
+.toolCallArgs {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  color: var(--color-text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ─── 3. Tool Action Card ─── */
+.actionCard {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  margin: 2px 0;
+}
+
+.actionCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--text-label);
+  line-height: 1.5;
+}
+
+.actionCardTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.actionHash {
+  color: var(--color-info);
+  font-weight: 600;
+}
+
+.actionTitle {
+  font-weight: 500;
+  color: var(--color-text-1);
+}
+
+.actionSub {
+  color: var(--color-text-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-caption);
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.statusRunning {
+  color: var(--color-success-text);
+}
+
+.statusApproval {
+  color: var(--color-warning-text);
+  background: var(--color-warning-ghost);
+  border: 1px solid color-mix(in srgb, var(--color-warning) 32%, transparent);
+}
+
+.statusPending {
+  color: var(--color-text-3);
+}
+
+.statusCompleted {
+  color: var(--color-success-text);
+}
+
+.statusFailed {
+  color: var(--color-error-text);
+}
+
+/* Inner box for output / execution payload */
+.actionCardBody {
+  background: color-mix(in srgb, var(--color-surface-1) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-border-1) 82%, transparent);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: 1.55;
+  color: var(--color-text-1);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.spillNotice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-2-5);
+  border-radius: var(--radius-md);
+  background: var(--color-info-ghost);
+  border: 1px solid color-mix(in srgb, var(--color-info) 28%, transparent);
+}
+
+.spillText {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-caption);
+  color: var(--color-info-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.spillBtn {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-caption);
+}
+
+.approvalButtonGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.approveBtn {
+  background: var(--color-secondary);
+  color: var(--color-text-on-primary);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--dur-release) var(--ease-out);
+}
+
+.denyBtn {
+  background: var(--color-surface-2);
+  color: var(--color-text-2);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-1);
+  cursor: pointer;
+  transition: background-color var(--dur-release) var(--ease-out),
+              color var(--dur-release) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .approveBtn:hover {
+    background: var(--color-secondary-hover);
+  }
+
+  .denyBtn:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text-1);
+  }
+}
+
+/* ─── 4. Context Item ─── */
+.contextItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-label);
+  line-height: 1.5;
+  color: var(--color-text-3);
+  padding: 2px 0;
+}
+
+.contextIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: var(--color-text-3);
+  flex-shrink: 0;
+}
+
+.contextLabel {
+  font-weight: 500;
+  color: var(--color-text-2);
+}
+
+.contextSource {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+}
+
+/* ─── 5. Text Prose Block ─── */
+.textBlock {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--color-text-1);
+}
+
+/* ─── 6. Footer Action Toolbar ─── */
+.footerActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 4px;
+}
+
+.actionIconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: none;
+  color: var(--color-text-3);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-quart),
+    color var(--duration-fast) var(--ease-out-quart);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .actionIconBtn:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text-1);
+  }
+}
+
+.actionIconBtn[data-active="true"] {
+  color: var(--color-secondary);
+}
+
+/* ─── 7. Sandbox File Card ─── */
+.sandboxFileCard {
+  display: flex;
+  flex-direction: column;
+  background: color-mix(in srgb, var(--color-surface-1) 80%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-border-1) 85%, transparent);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 8px 0;
+  width: 100%;
+  transition: border-color var(--dur-release) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sandboxFileCard:hover {
+    border-color: var(--color-border-2);
+  }
+}
+
+.sandboxFileHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--color-surface-2) 55%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border-1) 82%, transparent);
+  flex-wrap: wrap;
+}
+
+.sandboxFileInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.sandboxFileIcon {
+  color: var(--color-info);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: var(--color-info-ghost);
+  border: 1px solid color-mix(in srgb, var(--color-info) 28%, transparent);
+  flex-shrink: 0;
+}
+
+.sandboxFileMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sandboxFileTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sandboxFileName {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 600;
+  color: var(--color-text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sandboxFileDir {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--color-text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sandboxFileBadge {
+  font-size: var(--text-micro);
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  background: var(--color-info-ghost);
+  color: var(--color-info-text);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.sandboxFileActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.fileBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-1);
+  color: var(--color-text-2);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-quart),
+    color var(--duration-fast) var(--ease-out-quart),
+    border-color var(--duration-fast) var(--ease-out-quart);
+  white-space: nowrap;
+}
+
+.fileBtnPrimary {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-text-on-primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fileBtn:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text-1);
+    border-color: var(--color-border-2);
+  }
+
+  .fileBtnPrimary:hover {
+    background: var(--color-secondary-hover);
+    border-color: var(--color-secondary-hover);
+    color: var(--color-text-on-primary);
+  }
+}
+
+.sandboxCodeArea {
+  padding: 12px 16px;
+  background: var(--color-surface-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: 1.6;
+  color: var(--color-text-1);
+  max-height: 320px;
+  overflow-x: auto;
+  overflow-y: auto;
+  white-space: pre;
+  border-top: 1px solid var(--color-border-1);
+}
+
+.sandboxCodeArea code {
+  font-family: inherit;
+}
+
+@media (max-width: 768px) {
+  .actionCardHeader {
+    gap: 8px;
+  }
+
+  .actionSub {
+    display: none;
+  }
+
+  .thinkHeader,
+  .toolCallLine {
+    min-height: 34px;
+    padding-block: 5px;
+  }
+
+  .thinkExpandedContent {
+    margin-left: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thinkPulse {
+    animation: none;
+  }
+
+  .thinkChevron {
+    transition-duration: 0.01ms;
+  }
+}

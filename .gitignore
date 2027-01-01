@@ -1,0 +1,53 @@
+# Local environment / secrets. Keep the documented template only.
+.env
+.env.*
+!.env.example
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+api/_app.mjs
+api/_app.mjs.map
+coverage
+*.local
+
+# Server runtime state and secrets: the durable store, the per-install signing
+# secret and generated sandboxes are local state, never source.
+data/
+
+# Super-agent runtime state
+# The ledger snapshot and file workspace are local state, not source.
+data/superagent.json
+data/superagent.json.tmp
+data/superagent-workspace/
+data/agent-experience.json
+data/agent-experience.json.tmp.*
+data/agent-recipes.json
+data/agent-recipes.json.tmp.*
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# AI Studio & local workspace artifacts (keep GitHub repo clean)
+.aistudio/
+.agent-work/
+.tmp-audit/
+bun.lock
+bun.lockb

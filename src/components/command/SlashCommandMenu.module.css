@@ -1,0 +1,90 @@
+.menu {
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  left: 0;
+  right: auto;
+  width: min(440px, calc(100vw - var(--space-6)));
+  max-width: 100%;
+  box-sizing: border-box;
+  /* Solid opaque background so it never appears see-through, even with glassmorphism enabled */
+  background-color: var(--color-surface-1);
+  background-image: linear-gradient(180deg, var(--color-surface-1), var(--color-surface-1));
+  border: 1px solid var(--overlay-3);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 24px 48px -16px var(--shade-6),
+    0 8px 24px -8px var(--shade-5),
+    inset 0 1px 0 var(--overlay-2);
+  max-height: 320px;
+  overflow: hidden;
+  z-index: var(--z-dropdown);
+  contain: paint;
+  isolation: isolate;
+}
+
+:global([data-theme="light"]) .menu {
+  background-color: var(--color-surface-0);
+  background-image: linear-gradient(180deg, var(--color-surface-0), var(--color-surface-0));
+  border-color: var(--shade-2);
+  box-shadow:
+    0 24px 48px -16px var(--shade-3),
+    0 8px 24px -8px var(--shade-2);
+}
+
+.menuList {
+  overflow-y: auto;
+  max-height: 280px;
+  padding: var(--space-1);
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  background: transparent;
+  color: var(--color-text-1);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  text-align: left;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-silk);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menuItem:hover {
+    background: var(--color-surface-hover);
+  }
+}
+
+.menuItem[data-selected="true"] {
+  background: var(--color-surface-2);
+}
+
+.trigger {
+  font-family: var(--font-mono);
+  font-size: var(--text-code-sm);
+  color: var(--color-text-2);
+  font-weight: var(--weight-medium);
+  flex-shrink: 0;
+  min-width: 80px;
+}
+
+.label {
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+  flex-shrink: 0;
+}
+
+.desc {
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

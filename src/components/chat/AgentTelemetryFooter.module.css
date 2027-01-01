@@ -1,0 +1,43 @@
+.telemetryFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 2px 8px;
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  line-height: 1.4;
+  color: var(--color-text-3);
+  user-select: none;
+  text-align: center;
+}
+
+:global([data-theme="light"]) .telemetryFooter {
+  color: var(--color-text-2);
+}
+
+.metricSegment {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.metricVal {
+  color: var(--color-text-2);
+  font-weight: 500;
+  font-family: var(--font-mono);
+}
+
+:global([data-theme="light"]) .metricVal {
+  color: var(--color-text-3);
+}
+
+.metricDivider {
+  color: var(--color-text-3);
+  opacity: 0.4;
+  margin: 0 1px;
+}

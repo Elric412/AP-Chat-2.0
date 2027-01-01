@@ -1,0 +1,3 @@
+- [x] Removed current build blockers (duplicate ui-slice interface members, DynamicIsland undefined variable); typecheck, tests, and preview verified.
+- [ ] Trace any remaining AI/chat failures from fresh runtime signals and verify where credentials permit.
+- [x] Fixed the maximum-update-depth crash (unstable branch selector) with a memoized selector, added regression tests, verified in the live app.

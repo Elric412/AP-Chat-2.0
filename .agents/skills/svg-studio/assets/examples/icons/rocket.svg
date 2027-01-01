@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img">
+  <title>rocket</title>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2c3 2.2 4.5 5.5 4.5 9.5V17h-9v-5.5C7.5 7.5 9 4.2 12 2z"/>
+    <circle cx="12" cy="9.5" r="2"/>
+    <path d="M7.5 12.5L5 15.5V20l2.5-3M16.5 12.5l2.5 3V20l-2.5-3"/>
+    <path d="M12 20v2"/>
+  </g>
+</svg>

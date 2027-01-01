@@ -1,0 +1,33 @@
+.cursor {
+  display: inline-block;
+  width: 2.5px;
+  height: 1.08em;
+  background: var(--color-primary);
+  border-radius: var(--radius-xs);
+  margin-left: 3px;
+  vertical-align: -0.16em;
+  transform-origin: center bottom;
+  will-change: opacity, transform;
+  animation: cursorBreath 1s ease-in-out infinite;
+  box-shadow:
+    0 0 6px color-mix(in srgb, var(--color-brand) 40%, transparent),
+    0 0 12px color-mix(in srgb, var(--color-brand) 20%, transparent);
+}
+
+@keyframes cursorBreath {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scaleY(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+    opacity: 0.85;
+  }
+}

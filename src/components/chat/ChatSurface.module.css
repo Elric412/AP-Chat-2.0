@@ -1,0 +1,162 @@
+/* ═══════════════════════════════════════════════════════════════
+   ChatSurface — one layout for empty, conversation and comparison
+   ═══════════════════════════════════════════════════════════════ */
+
+.surface {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  background: var(--color-surface-0);
+}
+
+.headerWrap {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.scroller {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* Explicit smooth scrolling only (scroll-to-bottom, search jumps); streaming
+     pins use instant positioning so content never chases the viewport. */
+  scroll-behavior: auto;
+  scroll-padding-bottom: var(--space-10);
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: var(--density-chat-pad-y) 0 calc(var(--density-chat-pad-bottom) + var(--space-6));
+}
+
+.scrollerInner {
+  width: 100%;
+  min-width: 0;
+  max-width: var(--layout-chat-max-width);
+  margin: 0 auto;
+  padding: 0 var(--layout-chat-padding-x);
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+/* Off-screen transcript items are skipped during layout/paint. */
+.virtualized > * {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+
+.flush {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.composerSlot {
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: var(--space-3) var(--layout-chat-padding-x) max(var(--space-4), calc(env(safe-area-inset-bottom) + var(--space-2)));
+  /* A soft scrim lets the transcript fade beneath the composer without a hard rule. */
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--color-surface-0) 86%, transparent) 22%,
+    var(--color-surface-0) 55%
+  );
+}
+
+.composerInner {
+  width: 100%;
+  max-width: var(--layout-input-max-width);
+}
+
+.composerHint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  font-size: var(--text-micro);
+  color: var(--color-text-3);
+  opacity: 0.85;
+}
+
+.kbd {
+  font-family: var(--font-mono);
+  font-size: var(--text-mini);
+  padding: 1px 5px;
+  border: 1px solid var(--color-border-1);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--color-surface-2) 70%, transparent);
+  color: var(--color-text-2);
+}
+
+.hintKeys {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hintDot {
+  color: var(--color-border-3);
+}
+
+/* Touch keyboards and mobile screens do not need keyboard shortcut hints */
+@media (pointer: coarse), (max-width: 768px) {
+  .composerHint {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .headerWrap {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-border-1) 70%, transparent);
+  }
+
+  .scroller {
+    padding: var(--density-chat-pad-y) 0 calc(var(--density-chat-pad-bottom) + var(--space-8));
+    scrollbar-gutter: stable;
+  }
+
+  .composerSlot {
+    padding: var(--space-4) var(--layout-chat-padding-x) max(var(--space-5), calc(env(safe-area-inset-bottom) + var(--space-3)));
+  }
+
+  .composerHint {
+    margin-top: var(--space-2);
+  }
+}
+
+@media (max-width: 768px) {
+  .scroller {
+    padding: var(--space-2) 0 calc(28px + var(--space-5));
+    scroll-padding-bottom: calc(28px + var(--space-6));
+  }
+
+  .scrollerInner {
+    padding: 0 var(--space-4);
+  }
+
+  .composerSlot {
+    padding: var(--space-2) var(--space-3) max(12px, calc(env(safe-area-inset-bottom) + 8px));
+  }
+}
+
+@media (max-width: 380px) {
+  .scrollerInner {
+    padding: 0 var(--space-3);
+  }
+
+  .composerSlot {
+    padding-inline: var(--space-2);
+  }
+}

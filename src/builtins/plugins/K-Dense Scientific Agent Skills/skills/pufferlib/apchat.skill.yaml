@@ -1,0 +1,154 @@
+formatVersion: apchat.skill/1
+skill:
+  id: skill-k-dense-scientific-agent-skills-pufferlib
+  name: pufferlib
+  version: "1.4"
+  description: PufferLib guidance with a local standard-library check workflow, checkpoint metadata inspection, and a separate native build profile.
+plugin:
+  id: k-dense-scientific-agent-skills
+resources:
+  scripts:
+    - scripts/env_template.py
+    - scripts/env_contract_validator.py
+    - scripts/benchmark_vectorization.py
+    - scripts/train_template.py
+    - scripts/validate_plan.py
+    - scripts/repro_plan.py
+    - scripts/inspect_checkpoint.py
+    - scripts/_common.py
+  references:
+    - references/native-5.md
+    - references/environments.md
+    - references/vectorization.md
+    - references/policies.md
+    - references/training.md
+    - references/integration.md
+workflows:
+  - id: bundled-checks
+    title: Bundled standard-library checks
+    intent: validate
+    description: Synthetic, deterministic, local, CPU-only, no-network checks from SKILL.md. Passing them does not prove native PufferLib installation or training.
+    optional: false
+    runtime:
+      python: ">=3.10"
+    requirements: []
+    scripts:
+      - scripts/env_template.py
+      - scripts/env_contract_validator.py
+      - scripts/benchmark_vectorization.py
+      - scripts/train_template.py
+      - scripts/validate_plan.py
+      - scripts/repro_plan.py
+    entrypoints:
+      - script: scripts/env_template.py
+        command: python3 scripts/env_template.py --help
+        purpose: inspect
+        verify: prints argparse help and exits 0
+      - script: scripts/env_contract_validator.py
+        command: python3 scripts/env_contract_validator.py
+        purpose: validate
+        verify: emits strict JSON report and exits 0
+      - script: scripts/benchmark_vectorization.py
+        command: python3 scripts/benchmark_vectorization.py --backend serial
+        purpose: benchmark
+        verify: emits strict JSON benchmark report and exits 0
+      - script: scripts/train_template.py
+        command: python3 scripts/train_template.py
+        purpose: validate
+        verify: emits a non-executing training report envelope and exits 0
+      - script: scripts/validate_plan.py
+        command: python3 scripts/validate_plan.py
+        purpose: validate
+        verify: emits strict JSON validation report and exits 0
+      - script: scripts/repro_plan.py
+        command: python3 scripts/repro_plan.py
+        purpose: verify
+        verify: emits strict JSON reproducibility plan and exits 0
+    verificationCommands:
+      - python3 scripts/env_template.py --help
+      - python3 scripts/env_contract_validator.py
+      - python3 scripts/benchmark_vectorization.py --backend serial
+      - python3 scripts/train_template.py
+      - python3 scripts/validate_plan.py
+      - python3 scripts/repro_plan.py
+    network:
+      required: false
+      reason: bundled checks are local, synthetic, CPU-only, and dependency-free
+    credentials: []
+    hardware:
+      gpu: none
+    limits:
+      timeoutMs: 120000
+    environmentProfile:
+      id: pufferlib-bundled-stdlib
+      python: ">=3.10"
+      packages: []
+  - id: checkpoint-inspect
+    title: Checkpoint metadata inspection
+    intent: inspect
+    description: Hash and classify a checkpoint file without importing Torch or deserializing it. Requires a user-supplied trusted checkpoint path.
+    optional: true
+    runtime:
+      python: ">=3.10"
+    requirements: []
+    scripts:
+      - scripts/inspect_checkpoint.py
+    entrypoints:
+      - script: scripts/inspect_checkpoint.py
+        command: python3 scripts/inspect_checkpoint.py --help
+        purpose: inspect
+        verify: prints argparse help and exits 0
+    verificationCommands:
+      - python3 scripts/inspect_checkpoint.py --help
+    network:
+      required: false
+    hardware:
+      gpu: none
+  - id: native-build
+    title: Native PufferLib 3.0.0 profile
+    intent: install
+    description: Source build of pufferlib==3.0.0 with NumPy <2 and Gymnasium/PettingZoo caps. Requires native toolchains and network access. Explicitly not verified by the bundled checks and never auto-installed.
+    optional: true
+    runtime:
+      python: ">=3.9"
+    requirements:
+      - name: pufferlib
+        spec: "==3.0.0"
+        ecosystem: python
+        reason: latest PyPI release, sdist only
+      - name: numpy
+        spec: "<2"
+        ecosystem: python
+      - name: gymnasium
+        spec: "<=0.29.1"
+        ecosystem: python
+      - name: pettingzoo
+        spec: "<=1.24.1"
+        ecosystem: python
+    native:
+      toolchains:
+        - gcc
+        - g++
+        - make
+    network:
+      required: true
+      reason: resolves and downloads the source distribution and build dependencies
+    credentials: []
+    hardware:
+      gpu: optional
+    environmentProfile:
+      id: pufferlib-native-build
+      python: ">=3.9"
+      packages:
+        - name: pufferlib
+          spec: "==3.0.0"
+          ecosystem: python
+        - name: numpy
+          spec: "<2"
+          ecosystem: python
+        - name: gymnasium
+          spec: "<=0.29.1"
+          ecosystem: python
+        - name: pettingzoo
+          spec: "<=1.24.1"
+          ecosystem: python

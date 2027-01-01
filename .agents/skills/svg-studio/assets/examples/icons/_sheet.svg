@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 610" width="960" height="610" role="img">
+  <title>Icon family review sheet</title>
+  <defs>
+    <symbol id="icons-observatory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 13a8 8 0 0 1 16 0"/>
+      <path d="M4 13h16v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>
+      <path d="M10 5.25V13M14 5.25V13"/>
+      <path d="M10 21v-3a2 2 0 0 1 4 0v3"/>
+    </symbol>
+    <symbol id="icons-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M15.89 8.11L13.56 13.56L8.11 15.89L10.44 10.44Z"/>
+    </symbol>
+    <symbol id="icons-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8.5 3h7"/>
+      <path d="M10 3L10 9L4.5 18.6Q3.125 21 5.6 21L18.4 21Q20.875 21 19.5 18.6L14 9V3"/>
+      <path d="M6.56 15H17.44"/>
+    </symbol>
+    <symbol id="icons-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9"/>
+      <path d="M10 20.5a2.3 2.3 0 0 0 4 0"/>
+      <path d="M12 3V2"/>
+    </symbol>
+    <symbol id="icons-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 18C5 10 10 4 20 4c0 10-6 15-14 14z"/>
+      <path d="M3 21l11-11"/>
+    </symbol>
+    <symbol id="icons-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/>
+      <circle cx="12" cy="13.25" r="3.5"/>
+    </symbol>
+    <symbol id="icons-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l9 5-9 5-9-5z"/>
+      <path d="M3 12.5l9 5 9-5"/>
+      <path d="M3 17l9 5 9-5"/>
+    </symbol>
+    <symbol id="icons-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2c3 2.2 4.5 5.5 4.5 9.5V17h-9v-5.5C7.5 7.5 9 4.2 12 2z"/>
+      <circle cx="12" cy="9.5" r="2"/>
+      <path d="M7.5 12.5L5 15.5V20l2.5-3M16.5 12.5l2.5 3V20l-2.5-3"/>
+      <path d="M12 20v2"/>
+    </symbol>
+  </defs>
+  <rect width="960" height="610" fill="#f7f6f2"/>
+  <g transform="translate(24 24)">
+    <rect width="192" height="192" fill="#ffffff" stroke="#e4e1da"/>
+    <path d="M8 0V192M0 8H192M16 0V192M0 16H192M24 0V192M0 24H192M32 0V192M0 32H192M40 0V192M0 40H192M48 0V192M0 48H192M56 0V192M0 56H192M64 0V192M0 64H192M72 0V192M0 72H192M80 0V192M0 80H192M88 0V192M0 88H192M96 0V192M0 96H192M104 0V192M0 104H192M112 0V192M0 112H192M120 0V192M0 120H192M128 0V192M0 128H192M136 0V192M0 136H192M144 0V192M0 144H192M152 0V192M0 152H192M160 0V192M0 160H192M168 0V192M0 168H192M176 0V192M0 176H192M184 0V192M0 184H192" stroke="#f0eee8" stroke-width="1" fill="none"/>
+    <g fill="none" stroke="#8fb4ff" stroke-width="1" stroke-opacity="0.55">
+      <circle cx="96" cy="96" r="80"/>
+      <rect x="24" y="24" width="144" height="144" rx="8"/>
+      <rect x="32" y="16" width="128" height="160" rx="8"/>
+      <rect x="16" y="32" width="160" height="128" rx="8"/>
+    </g>
+    <use href="#icons-observatory" width="192" height="192" color="#1b1d29"/>
+  </g>
+  <use href="#icons-observatory" width="16" height="16" color="#1b1d29" x="30" y="532"/>
+  <use href="#icons-observatory" width="24" height="24" color="#1b1d29" x="54" y="528"/>
+  <use href="#icons-observatory" width="32" height="32" color="#1b1d29" x="86" y="524"/>
+  <g transform="translate(264 24)">
+    <rect width="192" height="192" fill="#ffffff" stroke="#e4e1da"/>
+    <path d="M8 0V192M0 8H192M16 0V192M0 16H192M24 0V192M0 24H192M32 0V192M0 32H192M40 0V192M0 40H192M48 0V192M0 48H192M56 0V192M0 56H192M64 0V192M0 64H192M72 0V192M0 72H192M80 0V192M0 80H192M88 0V192M0 88H192M96 0V192M0 96H192M104 0V192M0 104H192M112 0V192M0 112H192M120 0V192M0 120H192M128 0V192M0 128H192M136 0V192M0 136H192M144 0V192M0 144H192M152 0V192M0 152H192M160 0V192M0 160H192M168 0V192M0 168H192M176 0V192M0 176H192M184 0V192M0 184H192" stroke="#f0eee8" stroke-width="1" fill="none"/>
+    <g fill="none" stroke="#8fb4ff" stroke-width="1" stroke-opacity="0.55">
+      <circle cx="96" cy="96" r="80"/>
+      <rect x="24" y="24" width="144" height="144" rx="8"/>
+      <rect x="32" y="16" width="128" height="160" rx="8"/>
+      <rect x="16" y="32" width="160" height="128" rx="8"/>
+    </g>
+    <use href="#icons-compass" width="192" height="192" color="#1b1d29"/>
+  </g>
+  <use href="#icons-compass" width="16" height="16" color="#1b1d29" x="146" y="532"/>
+  <use href="#icons-compass" width="24" height="24" color="#1b1d29" x="170" y="528"/>
+  <use href="#icons-compass" width="32" height="32" color="#1b1d29" x="202" y="524"/>
+  <g transform="translate(504 24)">
+    <rect width="192" height="192" fill="#ffffff" stroke="#e4e1da"/>
+    <path d="M8 0V192M0 8H192M16 0V192M0 16H192M24 0V192M0 24H192M32 0V192M0 32H192M40 0V192M0 40H192M48 0V192M0 48H192M56 0V192M0 56H192M64 0V192M0 64H192M72 0V192M0 72H192M80 0V192M0 80H192M88 0V192M0 88H192M96 0V192M0 96H192M104 0V192M0 104H192M112 0V192M0 112H192M120 0V192M0 120H192M128 0V192M0 128H192M136 0V192M0 136H192M144 0V192M0 144H192M152 0V192M0 152H192M160 0V192M0 160H192M168 0V192M0 168H192M176 0V192M0 176H192M184 0V192M0 184H192" stroke="#f0eee8" stroke-width="1" fill="none"/>
+    <g fill="none" stroke="#8fb4ff" stroke-width="1" stroke-opacity="0.55">
+      <circle cx="96" cy="96" r="80"/>
+      <rect x="24" y="24" width="144" height="144" rx="8"/>
+      <rect x="32" y="16" width="128" height="160" rx="8"/>
+      <rect x="16" y="32" width="160" height="128" rx="8"/>
+    </g>
+    <use href="#icons-flask" width="192" height="192" color="#1b1d29"/>
+  </g>
+  <use href="#icons-flask" width="16" height="16" color="#1b1d29" x="262" y="532"/>
+  <use href="#icons-flask" width="24" height="24" color="#1b1d29" x="286" y="528"/>
+  <use href="#icons-flask" width="32" height="32" color="#1b1d29" x="318" y="524"/>
+  <g transform="translate(744 24)">
+    <rect width="192" height="192" fill="#ffffff" stroke="#e4e1da"/>
+    <path d="M8 0V192M0 8H192M16 0V192M0 16H192M24 0V192M0 24H192M32 0V192M0 32H192M40 0V192M0 40H192M48 0V192M0 48H192M56 0V192M0 56H192M64 0V192M0 64H192M72 0V192M0 72H192M80 0V192M0 80H192M88 0V192M0 88H192M96 0V192M0 96H192M104 0V192M0 104H192M112 0V192M0 112H192M120 0V192M0 120H192M128 0V192M0 128H192M136 0V192M0 136H192M144 0V192M0 144H192M152 0V192M0 152H192M160 0V192M0 160H192M168 0V192M0 168H192M176 0V192M0 176H192M184 0V192M0 184H192" stroke="#f0eee8" stroke-width="1" fill="none"/>
+    <g fill="none" stroke="#8fb4ff" stroke-width="1" stroke-opacity="0.55">
+      <circle cx="96" cy="96" r="80"/>
+      <rect x="24" y="24" width="144" height="144" rx="8"/>
+      <rect x="32" y="16" width="128" height="160" rx="8"/>
+      <rect x="16" y="32" width="160" height="128" rx="8"/>
+    </g>
+    <use href="#icons-bell" width="192" height="192" color="#1b1d29"/>
+  </g>
+  <use href="#icons-bell" width="16" height="16" color="#1b1d29" x="378" y="532"/>
+  <use href="#icons-bell" width="24" height="24" color="#1b1d29" x="402" y="528"/>
+  <use href="#icons-bell" width="32" height="32" color="#1b1d29" x="434" y="524"/>
+  <g transform="translate(24 264)">
+    <rect width="192" height="192" fill="#ffffff" stroke="#e4e1da"/>
+    <path d="M8 0V192M0 8H192M16 0V192M0 16H192M24 0V192M0 24H192M32 0V192M0 32H192M40 0V192M0 40H192M48 0V192M0 48H192M56 0V192M0 56H192M64 0V192M0 64H192M72 0V192M0 72H192M80 0V192M0 80H192M88 0V192M0 88H192M96 0V192M0 96H192M104 0V192M0 104H192M112 0V192M0 112H192M120 0V192M0 120H192M128 0V192M0 128H192M136 0V192M0 136H192M144 0V192M0 144H192M152 0V192M0 152H192M160 0V192M0 160H192M168 0V192M0 168H192M176 0V192M0 176H192M184 0V192M0 184H192" stroke="#f0eee8" stroke-width="1" fill="none"/>
+    <g fill="none" stroke="#8fb4ff" stroke-width="1" stroke-opacity="0.55">
+      <circle cx="96" cy="96" r="80"/>
+      <rect x="24" y="24" width="144" height="144" rx="8"/>
+      <rect x="32" y="16" width="128" height="160" rx="8"/>
+      <rect x="16" y="32" width="160" height="128" rx="8"/>
+    </g>
+    <use href="#icons-leaf" width="192" height="192" color="#1b1d29"/>
+  </g>
+  <use href="#icons-leaf" width="16" height="16" color="#1b1d29" x="494" y="532"/>
+  <use href="#icons-leaf" width="24" height="24" color="#1b1d29" x="518" y="528"/>
+  <use href="#icons-leaf" width="32" height="32" color="#1b1d29" x="550" y="524"/>
+  <g transform="translate(264 264)">
+    <rect width="192" height="192" fill="#ffffff" stroke="#e4e1da"/>
+    <path d="M8 0V192M0 8H192M16 0V192M0 16H192M24 0V192M0 24H192M32 0V192M0 32H192M40 0V192M0 40H192M48 0V192M0 48H192M56 0V192M0 56H192M64 0V192M0 64H192M72 0V192M0 72H192M80 0V192M0 80H192M88 0V192M0 88H192M96 0V192M0 96H192M104 0V192M0 104H192M112 0V192M0 112H192M120 0V192M0 120H192M128 0V192M0 128H192M136 0V192M0 136H192M144 0V192M0 144H192M152 0V192M0 152H192M160 0V192M0 160H192M168 0V192M0 168H192M176 0V192M0 176H192M184 0V192M0 184H192" stroke="#f0eee8" stroke-width="1" fill="none"/>
+    <g fill="none" stroke="#8fb4ff" stroke-width="1" stroke-opacity="0.55">
+      <circle cx="96" cy="96" r="80"/>
+      <rect x="24" y="24" width="144" height="144" rx="8"/>
+      <rect x="32" y="16" width="128" height="160" rx="8"/>
+      <rect x="16" y="32" width="160" height="128" rx="8"/>
+    </g>
+    <use href="#icons-camera" width="192" height="192" color="#1b1d29"/>
+  </g>
+  <use href="#icons-camera" width="16" height="16" color="#1b1d29" x="610" y="532"/>
+  <use href="#icons-camera" width="24" height="24" color="#1b1d29" x="634" y="528"/>
+  <use href="#icons-camera" width="32" height="32" color="#1b1d29" x="666" y="524"/>
+  <g transform="translate(504 264)">
+    <rect width="192" height="192" fill="#ffffff" stroke="#e4e1da"/>
+    <path d="M8 0V192M0 8H192M16 0V192M0 16H192M24 0V192M0 24H192M32 0V192M0 32H192M40 0V192M0 40H192M48 0V192M0 48H192M56 0V192M0 56H192M64 0V192M0 64H192M72 0V192M0 72H192M80 0V192M0 80H192M88 0V192M0 88H192M96 0V192M0 96H192M104 0V192M0 104H192M112 0V192M0 112H192M120 0V192M0 120H192M128 0V192M0 128H192M136 0V192M0 136H192M144 0V192M0 144H192M152 0V192M0 152H192M160 0V192M0 160H192M168 0V192M0 168H192M176 0V192M0 176H192M184 0V192M0 184H192" stroke="#f0eee8" stroke-width="1" fill="none"/>
+    <g fill="none" stroke="#8fb4ff" stroke-width="1" stroke-opacity="0.55">
+      <circle cx="96" cy="96" r="80"/>
+      <rect x="24" y="24" width="144" height="144" rx="8"/>
+      <rect x="32" y="16" width="128" height="160" rx="8"/>
+      <rect x="16" y="32" width="160" height="128" rx="8"/>
+    </g>
+    <use href="#icons-layers" width="192" height="192" color="#1b1d29"/>
+  </g>
+  <use href="#icons-layers" width="16" height="16" color="#1b1d29" x="726" y="532"/>
+  <use href="#icons-layers" width="24" height="24" color="#1b1d29" x="750" y="528"/>
+  <use href="#icons-layers" width="32" height="32" color="#1b1d29" x="782" y="524"/>
+  <g transform="translate(744 264)">
+    <rect width="192" height="192" fill="#ffffff" stroke="#e4e1da"/>
+    <path d="M8 0V192M0 8H192M16 0V192M0 16H192M24 0V192M0 24H192M32 0V192M0 32H192M40 0V192M0 40H192M48 0V192M0 48H192M56 0V192M0 56H192M64 0V192M0 64H192M72 0V192M0 72H192M80 0V192M0 80H192M88 0V192M0 88H192M96 0V192M0 96H192M104 0V192M0 104H192M112 0V192M0 112H192M120 0V192M0 120H192M128 0V192M0 128H192M136 0V192M0 136H192M144 0V192M0 144H192M152 0V192M0 152H192M160 0V192M0 160H192M168 0V192M0 168H192M176 0V192M0 176H192M184 0V192M0 184H192" stroke="#f0eee8" stroke-width="1" fill="none"/>
+    <g fill="none" stroke="#8fb4ff" stroke-width="1" stroke-opacity="0.55">
+      <circle cx="96" cy="96" r="80"/>
+      <rect x="24" y="24" width="144" height="144" rx="8"/>
+      <rect x="32" y="16" width="128" height="160" rx="8"/>
+      <rect x="16" y="32" width="160" height="128" rx="8"/>
+    </g>
+    <use href="#icons-rocket" width="192" height="192" color="#1b1d29"/>
+  </g>
+  <use href="#icons-rocket" width="16" height="16" color="#1b1d29" x="842" y="532"/>
+  <use href="#icons-rocket" width="24" height="24" color="#1b1d29" x="866" y="528"/>
+  <use href="#icons-rocket" width="32" height="32" color="#1b1d29" x="898" y="524"/>
+</svg>

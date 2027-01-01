@@ -1,0 +1,117 @@
+# Example: Style-Pack Ingestion
+# Demonstrates: a diamond dependency graph (validate and probe both
+# depend on the candidate read; profile-card depends on both), three
+# verifier types (`content-heuristic`, `shell-command`, `human-review`),
+# and a parameterized candidate path so the same workflow handles every
+# new pack the maintainer wants to ingest.
+#
+# Use as a starting point for any ingestion / scaffolding workflow where
+# a new artifact must clear validation before it joins a registry —
+# brand mirrors, agents, schemas, skill packs, eval suites.
+
+version: 1
+name: style-pack-ingestion
+description: >-
+  Validate a new style-pack candidate, generate its profile card, run a
+  deterministic structural probe, then gate human review before
+  registering it in the skill router. Override `pack_dir` at run time
+  with the path to the candidate pack (e.g. `style-library/my-new-pack`).
+
+params:
+  pack_dir: "style-library/CANDIDATE"
+
+steps:
+  - id: read-candidate
+    name: Read the candidate pack
+    prompt: >-
+      Inspect every file under {{ pack_dir }}. Summarize the pack's
+      intent, its declared `skill.md` profile, and the assets it ships
+      (color tokens, typography, layout primitives, motion choices,
+      assets, scripts). Write the summary to candidate-summary.md.
+    requires: []
+    produces:
+      - candidate-summary.md
+    verify:
+      policy: content-heuristic
+      minSize: 300
+      pattern: "## Intent"
+
+  - id: validate-shape
+    name: Validate pack shape
+    prompt: >-
+      Verify the candidate pack at {{ pack_dir }} conforms to the
+      style-pack contract: required files exist (`skill.md`, profile
+      card, asset manifest), required headings appear in the right
+      order, asset references resolve, and no forbidden fields are
+      declared. Append violations to shape-violations.md, one per line
+      in the form `<file>:<line> <violation>`. If there are no
+      violations, write a single line: `OK`.
+    requires:
+      - read-candidate
+    context_from:
+      - read-candidate
+    produces:
+      - shape-violations.md
+    verify:
+      policy: shell-command
+      command: "test -s shape-violations.md && head -1 shape-violations.md | grep -qE '^(OK|.+:[0-9]+ )'"
+
+  - id: probe-structure
+    name: Run structural probe
+    prompt: >-
+      Run the deterministic structural probe against the candidate at
+      {{ pack_dir }}. The probe checks that color tokens parse, that
+      type ramps are monotonic, that motion easings resolve, and that
+      every declared asset exists on disk. Capture stdout and stderr to
+      probe-output.txt and write the probe's final verdict (PASS or
+      FAIL) on the last line.
+    requires:
+      - read-candidate
+    context_from:
+      - read-candidate
+    produces:
+      - probe-output.txt
+    verify:
+      policy: shell-command
+      command: "test -f probe-output.txt && tail -1 probe-output.txt | grep -qE '^(PASS|FAIL)$'"
+
+  - id: profile-card
+    name: Generate profile card
+    prompt: >-
+      Compose the pack's profile card for the skill router by
+      reconciling the candidate summary with the shape and probe
+      results. Include: name, slug, one-line tagline, fire conditions,
+      defaults table, and any known incompatibilities surfaced by the
+      probe. Write to profile-card.md.
+    requires:
+      - validate-shape
+      - probe-structure
+    context_from:
+      - read-candidate
+      - validate-shape
+      - probe-structure
+    produces:
+      - profile-card.md
+    verify:
+      policy: content-heuristic
+      minSize: 400
+      pattern: "## Fire conditions"
+
+  - id: register
+    name: Register the pack
+    prompt: >-
+      Prepare the registry diff: the lines to add to the skill router
+      and the lock file so the pack becomes addressable. Show every
+      file path being touched and the exact lines being inserted. Do
+      not write any file outside the diff — the maintainer applies it
+      after human review.
+    requires:
+      - profile-card
+    context_from:
+      - profile-card
+      - validate-shape
+      - probe-structure
+    produces:
+      - registration-diff.md
+    verify:
+      policy: human-review

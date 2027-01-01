@@ -1,0 +1,188 @@
+/* Real file diffs, colour used only to distinguish added from removed. */
+
+.root {
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-text-1) 2%, transparent);
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.root[data-status="failed"] {
+  border-color: hsl(var(--destructive) / 0.3);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 4px;
+}
+
+.toggle {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-2);
+  font-size: var(--text-micro);
+  text-align: left;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  color: var(--color-text-1);
+}
+
+.toggle:focus-visible,
+.copy:focus-visible {
+  outline: 1.5px solid var(--color-primary);
+  outline-offset: -1px;
+}
+
+.path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, monospace;
+  font-size: var(--text-mini);
+}
+
+.stats {
+  display: inline-flex;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-mini);
+  flex-shrink: 0;
+}
+
+.additions {
+  color: var(--color-success);
+}
+
+.deletions {
+  color: var(--color-error);
+}
+
+.status {
+  flex-shrink: 0;
+  font-size: var(--text-mini);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-3);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-full);
+  padding: 1px 5px;
+}
+
+.status[data-status="failed"] {
+  color: var(--color-error);
+  border-color: hsl(var(--destructive) / 0.35);
+}
+
+.copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-3);
+  cursor: pointer;
+}
+
+.copy:hover {
+  color: var(--color-text-1);
+  background: color-mix(in srgb, var(--color-text-1) 6%, transparent);
+}
+
+.bodyWrap {
+  overflow: hidden;
+  border-top: 1px solid var(--color-border-1);
+}
+
+.body {
+  max-height: 320px;
+  overflow: auto;
+  font-family: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, monospace;
+  font-size: var(--text-mini);
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 38px 38px 14px 1fr;
+  align-items: start;
+  padding: 0 6px 0 0;
+}
+
+.row[data-type="added"] {
+  background: color-mix(in srgb, var(--color-success) 10%, transparent);
+}
+
+.row[data-type="removed"] {
+  background: color-mix(in srgb, var(--color-error) 9%, transparent);
+}
+
+.oldLine,
+.newLine {
+  padding-right: 6px;
+  text-align: right;
+  color: var(--color-text-3);
+  opacity: 0.65;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.prefix {
+  color: var(--color-text-3);
+  user-select: none;
+}
+
+.row[data-type="added"] .prefix {
+  color: var(--color-success);
+}
+
+.row[data-type="removed"] .prefix {
+  color: var(--color-error);
+}
+
+.code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--color-text-2);
+  padding-right: 4px;
+}
+
+.empty {
+  padding: 8px 10px;
+  color: var(--color-text-3);
+  font-family: var(--font-sans);
+}
+
+.more {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--color-border-1);
+  background: transparent;
+  padding: 5px 8px;
+  color: var(--color-text-2);
+  font-size: var(--text-mini);
+  text-align: left;
+  cursor: pointer;
+}
+
+.more:hover {
+  background: color-mix(in srgb, var(--color-text-1) 4%, transparent);
+}

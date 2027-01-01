@@ -1,0 +1,536 @@
+{
+  "dark-messages": {
+    "bubbles": [
+      {
+        "role": "user",
+        "x": 434,
+        "y": 119,
+        "w": 152,
+        "h": 95,
+        "alignSelf": "flex-start",
+        "maxWidth": "96%",
+        "padding": "14px 18px",
+        "marginBottom": "24px"
+      },
+      {
+        "role": "assistant",
+        "x": 434,
+        "y": 238,
+        "w": 672,
+        "h": 910,
+        "alignSelf": "auto",
+        "maxWidth": "none",
+        "padding": "8px 4px 28px",
+        "marginBottom": "8px"
+      }
+    ],
+    "container": {
+      "x": 410,
+      "y": 107,
+      "w": 720,
+      "h": 1065
+    },
+    "inlineCode": {
+      "x": 792,
+      "y": 276,
+      "w": 135,
+      "h": 20,
+      "bg": "rgba(255, 255, 255, 0.06)",
+      "border": "0px none",
+      "radius": "5px"
+    },
+    "hr": {
+      "x": 438,
+      "y": 542,
+      "w": 664,
+      "h": 0,
+      "borderTop": "0px none rgb(244, 244, 245)"
+    },
+    "table": {
+      "x": 438,
+      "y": 554,
+      "w": 664,
+      "h": 115,
+      "border": "0px solid",
+      "thBg": "rgba(255, 255, 255, 0.05)"
+    },
+    "link": {
+      "color": "rgb(244, 244, 245)",
+      "textDecoration": "underline"
+    },
+    "heading": null,
+    "footerActions": {
+      "opacity": "0.7"
+    },
+    "codeBlock": {
+      "x": 438,
+      "y": 681,
+      "w": 664,
+      "h": 311,
+      "overflow": "hidden",
+      "contain": "content"
+    },
+    "codeHead": {
+      "x": 439,
+      "y": 682,
+      "w": 662,
+      "h": 37,
+      "scrollWidth": 662,
+      "clientWidth": 662,
+      "clipped": false
+    },
+    "codeButtons": [
+      {
+        "label": "Toggle line numbers",
+        "x": 803,
+        "y": 688,
+        "w": 60,
+        "h": 24
+      },
+      {
+        "label": "Toggle line wrapping",
+        "x": 867,
+        "y": 688,
+        "w": 61,
+        "h": 24
+      },
+      {
+        "label": "Download code file",
+        "x": 932,
+        "y": 688,
+        "w": 58,
+        "h": 24
+      },
+      {
+        "label": "Copy code",
+        "x": 995,
+        "y": 688,
+        "w": 60,
+        "h": 24
+      },
+      {
+        "label": "Expand full screen",
+        "x": 1059,
+        "y": 688,
+        "w": 30,
+        "h": 24
+      }
+    ],
+    "codeButtonsOverflow": [],
+    "codeScroll": {
+      "scrollWidth": 662,
+      "clientWidth": 662,
+      "maxHeight": "520px"
+    },
+    "log": {
+      "x": 260,
+      "y": 83,
+      "w": 1020,
+      "h": 735,
+      "scrollHeight": 1105,
+      "clientHeight": 735
+    }
+  },
+  "dark-lines": {
+    "gutterCount": 11,
+    "codeLineCount": 10,
+    "numFont": "15px",
+    "codeFont": "12.5px",
+    "numLineHeight": "24.75px",
+    "codeLineHeight": "20.625px",
+    "num1Y": 719,
+    "num5Y": 788,
+    "codeTopY": 733,
+    "codeLine5Y": 832,
+    "gutterSpacing": 17.23
+  },
+  "dark-fullscreen": {
+    "found": true,
+    "rect": {
+      "x": 498,
+      "y": 295,
+      "w": 544,
+      "h": 474
+    },
+    "position": "fixed",
+    "zIndex": "9999",
+    "viewport": {
+      "w": 1280,
+      "h": 900
+    },
+    "expected": {
+      "x": 64,
+      "y": 45,
+      "w": 1152,
+      "h": 810
+    },
+    "clippingAncestors": [
+      {
+        "tag": "DIV",
+        "cls": "_bubble_sqsy0_5",
+        "overflow": "visible",
+        "contain": "none",
+        "cv": "auto",
+        "box": {
+          "x": 434,
+          "y": 238,
+          "w": 672,
+          "h": 588
+        }
+      },
+      {
+        "tag": "DIV",
+        "cls": "_messageList_189td_13",
+        "overflow": "hidden auto",
+        "contain": "none",
+        "cv": "visible",
+        "box": {
+          "x": 260,
+          "y": 83,
+          "w": 1020,
+          "h": 735
+        }
+      },
+      {
+        "tag": "DIV",
+        "cls": "_chatView_189td_5",
+        "overflow": "hidden",
+        "contain": "none",
+        "cv": "visible",
+        "box": {
+          "x": 260,
+          "y": 48,
+          "w": 1020,
+          "h": 852
+        }
+      },
+      {
+        "tag": "DIV",
+        "cls": "",
+        "overflow": "hidden",
+        "contain": "none",
+        "cv": "visible",
+        "box": {
+          "x": 260,
+          "y": 48,
+          "w": 1020,
+          "h": 852
+        }
+      },
+      {
+        "tag": "DIV",
+        "cls": "_contentArea_1vut0_100",
+        "overflow": "hidden",
+        "contain": "none",
+        "cv": "visible",
+        "box": {
+          "x": 260,
+          "y": 48,
+          "w": 1020,
+          "h": 852
+        }
+      },
+      {
+        "tag": "DIV",
+        "cls": "_mainRegion_1vut0_91",
+        "overflow": "hidden",
+        "contain": "none",
+        "cv": "visible",
+        "box": {
+          "x": 260,
+          "y": 0,
+          "w": 1020,
+          "h": 900
+        }
+      }
+    ]
+  },
+  "dark-fullscreen-esc": {
+    "stillFullscreen": true
+  },
+  "dark-sidebarHover": {
+    "before": {
+      "w": 198,
+      "text": "New Conversation",
+      "scrollW": 198
+    },
+    "after": {
+      "w": 126,
+      "text": "New Conversation",
+      "scrollW": 126,
+      "actionsDisplay": "flex",
+      "actionBtn": {
+        "w": 20,
+        "h": 20
+      }
+    },
+    "widthDelta": -72
+  },
+  "light-messages": {
+    "bubbles": [
+      {
+        "role": "user",
+        "x": 434,
+        "y": 119,
+        "w": 152,
+        "h": 95,
+        "alignSelf": "flex-start",
+        "maxWidth": "96%",
+        "padding": "14px 18px",
+        "marginBottom": "24px"
+      },
+      {
+        "role": "assistant",
+        "x": 434,
+        "y": 238,
+        "w": 672,
+        "h": 910,
+        "alignSelf": "auto",
+        "maxWidth": "none",
+        "padding": "8px 4px 28px",
+        "marginBottom": "8px"
+      }
+    ],
+    "container": {
+      "x": 410,
+      "y": 107,
+      "w": 720,
+      "h": 1065
+    },
+    "inlineCode": {
+      "x": 792,
+      "y": 276,
+      "w": 135,
+      "h": 20,
+      "bg": "rgba(255, 255, 255, 0.06)",
+      "border": "0px none",
+      "radius": "5px"
+    },
+    "hr": {
+      "x": 438,
+      "y": 542,
+      "w": 664,
+      "h": 0,
+      "borderTop": "0px none rgb(244, 244, 245)"
+    },
+    "table": {
+      "x": 438,
+      "y": 554,
+      "w": 664,
+      "h": 115,
+      "border": "0px solid",
+      "thBg": "rgba(255, 255, 255, 0.05)"
+    },
+    "link": {
+      "color": "rgb(244, 244, 245)",
+      "textDecoration": "underline"
+    },
+    "heading": null,
+    "footerActions": {
+      "opacity": "0.7"
+    },
+    "codeBlock": {
+      "x": 438,
+      "y": 681,
+      "w": 664,
+      "h": 311,
+      "overflow": "hidden",
+      "contain": "content"
+    },
+    "codeHead": {
+      "x": 439,
+      "y": 682,
+      "w": 662,
+      "h": 37,
+      "scrollWidth": 662,
+      "clientWidth": 662,
+      "clipped": false
+    },
+    "codeButtons": [
+      {
+        "label": "Toggle line numbers",
+        "x": 803,
+        "y": 688,
+        "w": 60,
+        "h": 24
+      },
+      {
+        "label": "Toggle line wrapping",
+        "x": 867,
+        "y": 688,
+        "w": 61,
+        "h": 24
+      },
+      {
+        "label": "Download code file",
+        "x": 932,
+        "y": 688,
+        "w": 58,
+        "h": 24
+      },
+      {
+        "label": "Copy code",
+        "x": 995,
+        "y": 688,
+        "w": 60,
+        "h": 24
+      },
+      {
+        "label": "Expand full screen",
+        "x": 1059,
+        "y": 688,
+        "w": 30,
+        "h": 24
+      }
+    ],
+    "codeButtonsOverflow": [],
+    "codeScroll": {
+      "scrollWidth": 662,
+      "clientWidth": 662,
+      "maxHeight": "520px"
+    },
+    "log": {
+      "x": 260,
+      "y": 83,
+      "w": 1020,
+      "h": 735,
+      "scrollHeight": 1105,
+      "clientHeight": 735
+    }
+  },
+  "light-lines": {
+    "gutterCount": 11,
+    "codeLineCount": 10,
+    "numFont": "15px",
+    "codeFont": "12.5px",
+    "numLineHeight": "24.75px",
+    "codeLineHeight": "20.625px",
+    "num1Y": 719,
+    "num5Y": 788,
+    "codeTopY": 733,
+    "codeLine5Y": 832,
+    "gutterSpacing": 17.23
+  },
+  "light-fullscreen": {
+    "found": true,
+    "rect": {
+      "x": 498,
+      "y": 295,
+      "w": 544,
+      "h": 474
+    },
+    "position": "fixed",
+    "zIndex": "9999",
+    "viewport": {
+      "w": 1280,
+      "h": 900
+    },
+    "expected": {
+      "x": 64,
+      "y": 45,
+      "w": 1152,
+      "h": 810
+    },
+    "clippingAncestors": [
+      {
+        "tag": "DIV",
+        "cls": "_bubble_sqsy0_5",
+        "overflow": "visible",
+        "contain": "none",
+        "cv": "auto",
+        "box": {
+          "x": 434,
+          "y": 238,
+          "w": 672,
+          "h": 588
+        }
+      },
+      {
+        "tag": "DIV",
+        "cls": "_messageList_189td_13",
+        "overflow": "hidden auto",
+        "contain": "none",
+        "cv": "visible",
+        "box": {
+          "x": 260,
+          "y": 83,
+          "w": 1020,
+          "h": 735
+        }
+      },
+      {
+        "tag": "DIV",
+        "cls": "_chatView_189td_5",
+        "overflow": "hidden",
+        "contain": "none",
+        "cv": "visible",
+        "box": {
+          "x": 260,
+          "y": 48,
+          "w": 1020,
+          "h": 852
+        }
+      },
+      {
+        "tag": "DIV",
+        "cls": "",
+        "overflow": "hidden",
+        "contain": "none",
+        "cv": "visible",
+        "box": {
+          "x": 260,
+          "y": 48,
+          "w": 1020,
+          "h": 852
+        }
+      },
+      {
+        "tag": "DIV",
+        "cls": "_contentArea_1vut0_100",
+        "overflow": "hidden",
+        "contain": "none",
+        "cv": "visible",
+        "box": {
+          "x": 260,
+          "y": 48,
+          "w": 1020,
+          "h": 852
+        }
+      },
+      {
+        "tag": "DIV",
+        "cls": "_mainRegion_1vut0_91",
+        "overflow": "hidden",
+        "contain": "none",
+        "cv": "visible",
+        "box": {
+          "x": 260,
+          "y": 0,
+          "w": 1020,
+          "h": 900
+        }
+      }
+    ]
+  },
+  "light-fullscreen-esc": {
+    "stillFullscreen": true
+  },
+  "light-sidebarHover": {
+    "before": {
+      "w": 198,
+      "text": "New Conversation",
+      "scrollW": 198
+    },
+    "after": {
+      "w": 126,
+      "text": "New Conversation",
+      "scrollW": 126,
+      "actionsDisplay": "flex",
+      "actionBtn": {
+        "w": 20,
+        "h": 20
+      }
+    },
+    "widthDelta": -72
+  }
+}

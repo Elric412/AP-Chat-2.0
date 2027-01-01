@@ -1,0 +1,138 @@
+ap-chat
+=======
+
+This product includes software developed by third parties. The sections below
+identify what was used, under which licence, and where the original licence text
+lives in this repository.
+
+Durable agent infrastructure — MIT License
+------------------------------------------
+
+The durable agent substrate under `src/infrastructure/` and
+`src/server/infrastructure/` adapts architecture and operational patterns from
+the Exo source tree bundled at `refs/exo-main/` (MIT License,
+https://github.com/exohq/exo). The TypeScript implementation is native to
+ap-chat's single SQLite execution store, content-addressed object store and RSI
+autonomy modes; no upstream source file was copied verbatim and no upstream
+runtime, crate or service was added.
+
+Patterns adapted from these areas of the reference source:
+
+  crates/exoharness/src/turn_coordinator*       -> src/server/infrastructure/turn-coordinator.ts
+                                                   (turn admission, leasing, fencing, interrupt/cancel,
+                                                    reconciliation of abandoned turns)
+  examples/self-improving-agent/scheduler-runner, crates/executor -> src/infrastructure/schedule.ts,
+                                                   src/server/infrastructure/automations.ts
+                                                   (fixed-grid schedules, missed-run policy, bounded
+                                                    catch-up, slot identity and worker leasing)
+  examples/self-improving-agent/harness.ts,
+  prompts/, tools/, docs/RSI.md, docs/SELF-CONTROL.md
+                                                -> src/infrastructure/evolution.ts,
+                                                   src/server/infrastructure/evolution-ledger.ts,
+                                                   src/infrastructure/maintenance.ts,
+                                                   src/server/infrastructure/maintenance-ledger.ts
+                                                   (trace-backed hypotheses, isolated candidates,
+                                                    empirical evaluation preserving failures,
+                                                    independent maintenance guardian and rollback)
+  docs/egress.md, crates/managed-agents, credential/resource implementations
+                                                -> src/infrastructure/credential-policy.ts,
+                                                   src/infrastructure/egress-policy.ts,
+                                                   src/infrastructure/capabilities.ts
+                                                   (destination policy, placeholder substitution,
+                                                    explicit backend capability reporting)
+  conversation/event, artifact and usage accounting implementations
+                                                -> src/infrastructure/identity.ts,
+                                                   src/infrastructure/events.ts,
+                                                   src/server/infrastructure/event-store.ts,
+                                                   src/server/infrastructure/artifact-revisions.ts,
+                                                   src/server/infrastructure/usage-ledger.ts
+
+Original licence: MIT License — see `refs/exo-main/LICENSE`.
+Copyright (c) 2026 Ankur Goyal.
+
+research-sources (`rsrc`) — MIT License
+---------------------------------------
+
+Portions of the multi-source research layer are derived from the research-sources
+CLI by Samuel Zhang (https://github.com/SamuelZ12/research-sources), an MIT-licensed
+read-only tool for X, Reddit, Hacker News, YouTube, LinkedIn and the App Store.
+
+The Python code was reimplemented in TypeScript against ap-chat's research engine
+and request-budget model; it is not a verbatim copy. Ported concepts and the
+channel semantics (request caps, error taxonomy, thread/comment structure,
+deduplication and provenance) come from these modules:
+
+  src/rsrc/http.py                        -> src/sources/http.ts
+  src/rsrc/checks.py                      -> src/sources/checks.ts
+  src/rsrc/envelope.py                    -> src/sources/types.ts, src/sources/normalize.ts
+  src/rsrc/channels/hn.py                 -> src/sources/channels/hackernews.ts
+  src/rsrc/channels/reddit_archive.py     -> src/sources/channels/reddit.ts
+  src/rsrc/channels/x/fx.py               -> src/sources/channels/x.ts
+  src/rsrc/channels/appstore.py           -> src/sources/channels/appstore.ts
+  skills/research-sources/SKILL.md        -> skill-research-sources (src/constants/built-in-skills.ts)
+
+The companion skill text was rewritten for ap-chat's tools; its factual limits
+(what each platform returns, and what it does not) follow the original.
+
+Original licence: MIT License — https://github.com/SamuelZ12/research-sources/blob/main/LICENSE
+Copyright (c) 2026 Samuel Zhang.
+
+Mem0 — Apache License 2.0
+-------------------------
+
+Portions of the memory retrieval pipeline are derived from the Mem0 project
+(https://github.com/mem0ai/mem0), specifically its TypeScript OSS implementation:
+
+  mem0-ts/src/oss/src/utils/bm25.ts      -> src/memory/palimpsest/bm25.ts
+  mem0-ts/src/oss/src/utils/scoring.ts   -> src/memory/palimpsest/recall.ts
+                                            (sigmoid normalisation and the
+                                            additive score blend)
+  mem0-ts/src/oss/src/utils/entity_extraction.ts
+                                         -> src/memory/palimpsest/recall.ts
+                                            (entity-boost signal only)
+  mem0-ts/src/oss/src/memory/index.ts    -> src/memory/palimpsest/recall.ts
+                                            (multi-signal fusion ordering)
+
+The code was adapted to Palimpsest's ledger, trust and budget model; it is not a
+verbatim copy of those files. The Dream concepts (merge, supersede, synthesise)
+follow mem0's documented feature description and are implemented natively against
+Palimpsest.
+
+Original licence: Apache License, Version 2.0 — see refs/mem0-main/LICENSE.
+Copyright (c) Mem0 contributors.
+
+Whirl — MIT License
+-------------------
+
+The memory management experience in the settings panel and the chat memory drawer
+was designed with reference to the Whirl project (https://github.com/anterra/whirl),
+in particular:
+
+  apps/v2/components/settings/memory/     -> src/pages/settings/MemoryTab.tsx
+  apps/v2/lib/user-memory.ts              -> src/components/chat/MemoryQuickDrawer.tsx
+
+Reused ideas: the per-memory "why" disclosure with its source conversation, the
+confirm-before-destructive-action row, and the honest header that states what the
+slice actually contains. No Whirl infrastructure (Convex, Supermemory) was
+adopted, and no file was copied verbatim.
+
+Original licence: MIT — see refs/whirl-main/LICENSE. Copyright (c) 2026 Anterra.
+
+Whirl — model discovery surfaces
+-------------------------------
+
+Two modules are substantially derived from Whirl and adapted to ap-chat's
+BYOK model (no entitlements, no white-label tiers, no Convex):
+
+  apps/v2/lib/model-search.ts             -> src/lib/model-search.ts
+                                            (folded matching, scored tiers,
+                                            weighted fields, legacy penalty)
+  apps/v2/components/model-filter-menu.tsx -> src/components/whirl/model-filter-menu.tsx
+                                            (provider submenu + stacking
+                                            capability filters)
+
+The surrounding integration is original: availability is derived from stored
+vault credentials rather than a subscription, and the composer queue is
+client-owned rather than database-backed.
+
+Original licence: MIT — see refs/whirl-main/LICENSE. Copyright (c) 2026 Anterra.

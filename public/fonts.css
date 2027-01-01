@@ -1,0 +1,54 @@
+@font-face {
+  font-family: 'Outfit';
+  src: url('/fonts/outfit-core.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A3, U+00A7, U+00A9, U+00AE, U+00B0, U+00B2, U+00B7, U+00D7, U+00E4, U+00E7-00E9, U+00EF, U+00F1, U+00F6-00F7, U+00FC;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  src: url('/fonts/outfit-ext.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2190-2193, U+2212, U+2713;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/spacegrotesk-core.woff2') format('woff2');
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A3, U+00A7, U+00A9, U+00AE, U+00B0, U+00B2, U+00B7, U+00D7, U+00E4, U+00E7-00E9, U+00EF, U+00F1, U+00F6-00F7, U+00FC;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/spacegrotesk-ext.woff2') format('woff2');
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+02CB, U+03C0, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2190-2194, U+2205, U+2212, U+221A, U+2248, U+2264-2265;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrainsmono-core.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A3, U+00A7, U+00A9, U+00AE, U+00B0, U+00B2, U+00B7, U+00D7, U+00E4, U+00E7-00E9, U+00EF, U+00F1, U+00F6-00F7, U+00FC;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrainsmono-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+03B1-03B2, U+03C0, U+03C9, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2190-2194, U+21E7, U+2205, U+2212, U+221A, U+222A, U+2248, U+2264-2265, U+2286-2287, U+2318, U+2325, U+2500, U+2514, U+2518, U+251C, U+2550, U+25A0, U+25B2, U+25B6, U+26A0-26A1, U+2713, U+2715, U+2717;
+}
+

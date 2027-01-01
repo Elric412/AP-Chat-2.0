@@ -1,0 +1,99 @@
+.block {
+  margin-top: var(--space-2);
+  border: 1px solid var(--color-ai-thinking-muted);
+  border-radius: var(--radius-md);
+  background: var(--color-ai-thinking-surface);
+  overflow: hidden;
+  transition: border-color var(--dur-release) var(--ease-out);
+}
+
+.block[data-streaming="true"] {
+  border-color: var(--color-ai-thinking);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-sans);
+  transition: background-color var(--dur-release) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .summary:hover {
+    background: var(--state-hover-overlay);
+  }
+}
+
+.summary:active {
+  background: var(--color-surface-active);
+}
+
+.summary:focus-visible {
+  outline: none;
+  box-shadow: var(--state-focus-ring);
+}
+
+.icon {
+  color: var(--color-ai-thinking-text);
+  flex-shrink: 0;
+}
+
+/* Orb replaces the icon while reasoning; negative margins keep the row
+   height unchanged so the summary doesn't jump when it swaps in. */
+.orb {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin: -3px 0;
+}
+
+.label {
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  color: var(--color-ai-thinking-text);
+  flex: 1;
+  /* Elapsed seconds / token count update live — keep glyph widths fixed
+     so the label never jitters as digits change. */
+  font-variant-numeric: tabular-nums;
+}
+
+.chevronWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ai-thinking-text);
+  flex-shrink: 0;
+  transition: transform var(--dur-exit) var(--ease-out);
+}
+
+.chevronWrap[data-open="true"] {
+  transform: rotate(90deg);
+  transition-duration: var(--dur-enter);
+}
+
+.chevron {
+  color: var(--color-ai-thinking-text);
+}
+
+.content {
+  overflow: hidden;
+}
+
+.contentInner {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-caption);
+  font-family: var(--font-sans);
+  color: var(--color-text-2);
+  line-height: var(--leading-body);
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-top: 1px solid var(--color-ai-thinking-muted);
+  max-height: 400px;
+  overflow-y: auto;
+}

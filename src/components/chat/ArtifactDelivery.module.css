@@ -1,0 +1,258 @@
+/* ═══════════════════════════════════════════════════════════════
+   ArtifactDelivery — finished files, not execution noise
+   ═══════════════════════════════════════════════════════════════ */
+
+.delivery {
+  margin-top: var(--space-3);
+  max-width: 560px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Outer radius 12 with 6px padding → inner surfaces at 6 (12 − 6). */
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1-5);
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  transition:
+    background-color var(--dur-release) var(--ease-out),
+    border-color var(--dur-release) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    background: var(--color-surface-2);
+    border-color: var(--color-border-2);
+  }
+}
+
+.card[data-incomplete="true"] {
+  border-color: color-mix(in srgb, var(--color-warning) 32%, var(--color-border-1));
+}
+
+.card[data-state="unavailable"] {
+  background: var(--color-surface-1);
+  border-style: dashed;
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: calc(var(--radius-lg) - var(--space-1-5));
+  background: var(--color-surface-3);
+  color: var(--color-text-2);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.tile[data-type="html"] {
+  color: var(--color-text-1);
+}
+
+.tile[data-type="unavailable"] {
+  color: var(--color-text-3);
+  background: var(--color-surface-2);
+}
+
+.thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Pure white at low opacity keeps the edge clean on dark and light surfaces. */
+  outline: 1px solid var(--overlay-4);
+  outline-offset: -1px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.name {
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-heading);
+  color: var(--color-text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  font-size: var(--text-micro);
+  line-height: var(--leading-caption);
+  color: var(--color-text-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.size {
+  font-variant-numeric: tabular-nums;
+}
+
+.sep {
+  opacity: 0.6;
+}
+
+.incomplete {
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  border: 1px solid color-mix(in srgb, var(--color-warning) 34%, transparent);
+  background: color-mix(in srgb, var(--color-warning) 10%, transparent);
+  color: var(--color-warning-text);
+  font-size: var(--text-mini);
+  line-height: 1.5;
+  font-weight: var(--weight-medium);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.previewBtn,
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 var(--space-2);
+  gap: 5px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius-lg) - var(--space-1-5));
+  background: transparent;
+  color: var(--color-text-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-release) var(--ease-out),
+    color var(--dur-release) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+.iconBtn {
+  width: 30px;
+  padding: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .previewBtn:hover,
+  .iconBtn:hover {
+    background: var(--color-surface-3);
+    color: var(--color-text-1);
+  }
+}
+
+.previewBtn:active,
+.iconBtn:active {
+  transform: scale(0.96);
+}
+
+.previewBtn:focus-visible,
+.iconBtn:focus-visible,
+.moreBtn:focus-visible {
+  outline: none;
+  box-shadow: var(--state-focus-ring);
+}
+
+/* Touch: a 30px control is too small; extend the visible button itself. */
+@media (pointer: coarse) {
+  .previewBtn,
+  .iconBtn {
+    height: 40px;
+  }
+  .iconBtn {
+    width: 40px;
+  }
+}
+
+.previewLabel {
+  white-space: nowrap;
+}
+
+/* Below ~420px the label costs more than it explains. */
+@media (max-width: 420px) {
+  .previewLabel {
+    display: none;
+  }
+  .previewBtn {
+    width: 30px;
+    padding: 0;
+  }
+}
+
+.moreBtn {
+  margin-top: var(--space-2);
+  padding: 0 2px;
+  border: none;
+  background: none;
+  color: var(--color-text-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: color var(--dur-release) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .moreBtn:hover {
+    color: var(--color-text-1);
+  }
+}
+
+.spinner {
+  animation: artifact-spin 1s linear infinite;
+}
+
+@keyframes artifact-spin {
+  to { transform: rotate(360deg); }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .previewBtn,
+  .iconBtn,
+  .moreBtn {
+    transition: none;
+  }
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}

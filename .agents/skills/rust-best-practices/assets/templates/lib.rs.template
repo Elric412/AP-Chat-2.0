@@ -1,0 +1,22 @@
+//! # __CRATE_NAME__
+//!
+//! __ONE_PARAGRAPH_DESCRIPTION__
+//!
+//! ## Quick example
+//!
+//! ```
+//! # // Replace with a runnable example. Doctests run on `cargo test`.
+//! ```
+//!
+//! ## Features
+//!
+//! - `default`: __DESCRIBE__
+//! - `serde`: __DESCRIBE__
+
+#![doc(html_root_url = "https://docs.rs/__CRATE_NAME__/0.1.0")]
+#![cfg_attr(docsrs, feature(doc_cfg))]
+#![warn(missing_docs)]
+
+mod error;
+
+pub use crate::error::{Error, Result};

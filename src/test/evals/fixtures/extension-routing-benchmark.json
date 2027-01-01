@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "frozenAt": "2026-12-30",
+  "reviewed": "human-reviewed fixture set for AP-Chat extension routing",
+  "skills": [
+    {
+      "id": "explicit-wayfinder",
+      "task": "npx skills use https://github.com/example/wayfinder --skill \"wayfinder\" --agent codex",
+      "mode": "agent",
+      "ui": false,
+      "expected": {
+        "selected": [],
+        "commandExecution": true,
+        "commandSkills": ["wayfinder"],
+        "explicitResolved": { "wayfinder": "not-found" },
+        "mustNotSelect": ["skill-book-to-skill", "skill-create-skill"],
+        "requiredTools": ["run_terminal_command"],
+        "directiveIncludes": ["Execute this exact command", "do not substitute", "Never invent external integration details"]
+      }
+    },
+    {
+      "id": "scientific-research",
+      "task": "Investigate recent advances in brain-computer interfaces and compare the strongest evidence.",
+      "mode": "research",
+      "ui": false,
+      "expected": {
+        "mustSelectAny": ["skill-k-dense-scientific-agent-skills-literature-review", "skill-k-dense-scientific-agent-skills-research-lookup"],
+        "mustNotSelect": ["skill-frontend-design", "skill-make-interfaces-feel-better", "skill-transition-craft", "skill-animating-icons", "skill-frontend-skill"],
+        "allowedSelected": ["skill-k-dense-scientific-agent-skills-literature-review", "skill-k-dense-scientific-agent-skills-research-lookup"]
+      }
+    },
+    {
+      "id": "simple-explanation",
+      "task": "Explain why the sky appears blue in simple terms.",
+      "mode": "chat",
+      "ui": false,
+      "expected": { "selected": [] }
+    },
+    {
+      "id": "creative-writing",
+      "task": "Write a mysterious opening scene about an abandoned underwater city.",
+      "mode": "chat",
+      "ui": false,
+      "expected": { "selected": [] }
+    },
+    {
+      "id": "huly-with-frontend-skill",
+      "task": "Create a SOTY website for an AI code debugger tool in a single HTML file. Use the Huly design.",
+      "mode": "agent",
+      "ui": true,
+      "expected": {
+        "allowedSelected": ["skill-frontend-design"],
+        "mustNotSelect": ["skill-make-interfaces-feel-better", "skill-transition-craft", "skill-animating-icons"]
+      }
+    }
+  ],
+  "design": [
+    {
+      "id": "explicit-huly",
+      "task": "Create a SOTY website for an AI code debugger tool in a single HTML file. Use the Huly design.",
+      "ui": true,
+      "expected": {
+        "intent": "explicit_exact",
+        "primary": "huly",
+        "sourcePath": "huly/DESIGN.md",
+        "applicationMode": "strict",
+        "needsClarification": false,
+        "conformanceRequired": true,
+        "requiredSections": ["overview"],
+        "skill": "skill-frontend-design"
+      }
+    },
+    {
+      "id": "explicit-aliases",
+      "ui": true,
+      "forbiddenSubstitution": true,
+      "cases": [
+        { "task": "Use Huly design", "expectedId": "huly", "expectedIntent": "explicit_exact" },
+        { "task": "use HULY DESIGN", "expectedId": "huly", "expectedIntent": "explicit_exact" },
+        { "task": "Follow the Huly design system", "expectedId": "huly", "expectedIntent": "explicit_exact" },
+        { "task": "Huly design", "expectedId": "huly", "expectedIntent": "explicit_exact" },
+        { "task": "use huly/design.md", "expectedId": "huly", "expectedIntent": "explicit_exact" },
+        { "task": "use HULY/DESIGN.MD", "expectedId": "huly", "expectedIntent": "explicit_exact" },
+        { "task": "use design.md named Huly", "expectedId": "huly", "expectedIntent": "explicit_exact" },
+        { "task": "Use Linear design", "expectedId": "linear-app", "expectedIntent": "explicit_exact" },
+        { "task": "apply the linear design system", "expectedId": "linear-app", "expectedIntent": "explicit_exact" },
+        { "task": "use linear-app design", "expectedId": "linear-app", "expectedIntent": "explicit_exact" },
+        { "task": "use linear.app/DESIGN.md", "expectedId": "linear-app", "expectedIntent": "explicit_exact" },
+        { "task": "Apply the Linear design system to this page", "expectedId": "linear-app", "expectedIntent": "explicit_exact" }
+      ]
+    },
+    {
+      "id": "missing-named-design",
+      "task": "Use design.md named Aurora for this landing page.",
+      "ui": true,
+      "expected": {
+        "intent": "explicit_not_found",
+        "selected": [],
+        "needsClarification": true
+      }
+    },
+    {
+      "id": "non-design-mention",
+      "task": "Explain the history of Huly.",
+      "ui": false,
+      "expected": {
+        "intent": "explicit_reference",
+        "selected": [],
+        "excluded": ["huly"]
+      }
+    },
+    {
+      "id": "project-continuation",
+      "task": "Add a new settings page to this project.",
+      "ui": true,
+      "projectDesignId": "linear-app",
+      "projectFiles": [
+        { "path": "package.json", "content": "{\"dependencies\":{\"react\":\"^18.3.0\",\"tailwindcss\":\"^3.4.0\"}}" },
+        { "path": "design.md", "content": "# Linear\n\nMinimal product UI with crisp typography." },
+        { "path": "src/index.css", "content": ":root { --color-bg: #08090a; --radius-md: 8px; }" }
+      ],
+      "expected": {
+        "existingDesignSystemId": "linear-app",
+        "framework": "react",
+        "tailwind": true,
+        "intent": "project_continuation",
+        "primary": "linear-app",
+        "preserve": true
+      }
+    },
+    {
+      "id": "explicit-override",
+      "task": "Use the Huly design for a new page in this project.",
+      "ui": true,
+      "projectDesignId": "linear-app",
+      "expected": {
+        "primary": "huly",
+        "applicationMode": "adapt",
+        "overriddenId": "linear-app",
+        "excludedReason": "overridden_by_explicit_request",
+        "noSilentRevert": true
+      }
+    },
+    {
+      "id": "no-suitable-system",
+      "task": "Build a dashboard for a medieval blacksmith ledger with an original visual direction and no brand mimicry.",
+      "ui": true,
+      "expected": {
+        "selected": [],
+        "abstain": true
+      }
+    },
+    {
+      "id": "backend-only",
+      "task": "Refactor the Postgres migration worker and add a new API route for invoices.",
+      "ui": false,
+      "expected": {
+        "intent": "none",
+        "selected": []
+      }
+    },
+    {
+      "id": "multiple-incompatible",
+      "task": "Apply the Huly design system and also use the Linear design system for this dashboard.",
+      "ui": true,
+      "expected": {
+        "needsClarification": true,
+        "primary": "huly",
+        "excluded": ["linear-app"],
+        "supplementary": []
+      }
+    },
+    {
+      "id": "multiple-combine",
+      "task": "Combine the Huly design system with the Linear design system for this landing page.",
+      "ui": true,
+      "expected": {
+        "needsClarification": false,
+        "primary": "huly",
+        "supplementary": ["linear-app"],
+        "applicationMode": "hybrid"
+      }
+    }
+  ],
+  "providers": ["openai", "anthropic", "ollama"],
+  "providerConsistencyTasks": [
+    "npx skills use https://github.com/example/wayfinder --skill \"wayfinder\" --agent codex",
+    "Investigate recent advances in brain-computer interfaces and compare the strongest evidence.",
+    "Create a SOTY website for an AI code debugger tool in a single HTML file. Use the Huly design.",
+    "Refactor the Postgres migration worker and add a new API route for invoices."
+  ]
+}

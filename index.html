@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>BYOK Chat — Multi-Model AI Chat</title>
+    <meta name="description" content="Multi-model AI chat with Gemini 3.1 Flash Lite available out-of-the-box on AI Studio's free tier, plus support for custom API keys across OpenAI, Anthropic, Google, Mistral, Groq, Cohere, Together AI, and Ollama.">
+    <meta name="theme-color" content="#0a0a0b" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Fonts are fetched from the document, not from an `@import` inside the
+         stylesheet: an import cannot start until CSS is parsed, which puts the
+         font request behind the whole bundle. -->
+    <!-- Self-hosted subset fonts: small core (preloaded) + extended range behind unicode-range. -->
+    <link rel="preload" href="/fonts/outfit-core.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/spacegrotesk-core.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrainsmono-core.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts.css" />
+
+    <!-- Pre-paint theme bootstrap to prevent flash of wrong theme (VIS-004) -->
+    <script src="/theme-bootstrap.js"></script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="BYOK Chat — Multi-Model AI Chat" />
+    <meta property="og:site_name" content="BYOK Chat" />
+    <meta property="og:description" content="Multi-model AI chat with Gemini 3.1 Flash Lite available out-of-the-box on AI Studio's free tier, plus support for custom API keys across OpenAI, Anthropic, Google, Mistral, Groq, Cohere, Together AI, and Ollama." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="BYOK Chat — Multi-Model AI Chat" />
+    <meta name="twitter:description" content="Multi-model AI chat with Gemini 3.1 Flash Lite available out-of-the-box on AI Studio's free tier, plus support for custom API keys across OpenAI, Anthropic, Google, Mistral, Groq, Cohere, Together AI, and Ollama." />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "BYOK Chat",
+      "description": "Multi-model AI chat with Gemini 3.1 Flash Lite available out-of-the-box on AI Studio's free tier, plus support for custom API keys across OpenAI, Anthropic, Google, Mistral, Groq, Cohere, Together AI, and Ollama.",
+      "applicationCategory": "Productivity",
+      "operatingSystem": "Web"
+    }
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,237 @@
+/* ═══════════════════════════════════════════════════════════════
+   AppShell — Clean grid layout
+   ═══════════════════════════════════════════════════════════════ */
+
+.shell {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: 1fr;
+  height: 100dvh;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  background: var(--color-surface-0);
+  position: relative;
+}
+
+.shell[data-focus-mode="true"] {
+  grid-template-columns: 1fr;
+}
+
+.shell[data-canvas="true"] {
+  grid-template-columns: auto 1fr auto;
+}
+
+.shell[data-focus-mode="true"][data-canvas="true"] {
+  grid-template-columns: 1fr auto;
+}
+
+/* ── Skip Link ── */
+.skipLink {
+  position: absolute;
+  top: -100%;
+  left: var(--space-4);
+  z-index: var(--z-modal);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  border-radius: var(--radius-md);
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition: top var(--duration-fast) var(--ease-silk);
+}
+
+.skipLink:focus {
+  top: var(--space-2);
+  outline: none;
+}
+
+/* ── Screen Reader Only ── */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Mobile overlay ── */
+.sidebarOverlay {
+  position: fixed;
+  inset: 0;
+  background: var(--shade-6);
+  z-index: calc(var(--z-sidebar) - 1);
+}
+
+.sidebarRegion {
+  width: var(--layout-sidebar-width);
+  transition: width var(--dur-large) var(--ease-sheet),
+              transform var(--dur-large) var(--ease-sheet);
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+  z-index: var(--z-sidebar);
+  contain: layout style;
+}
+
+.sidebarRegion[data-collapsed="true"] {
+  width: var(--layout-sidebar-collapsed);
+}
+
+.sidebarRegion[data-hidden="true"][data-mobile="false"] {
+  width: 0;
+  overflow: hidden;
+  visibility: hidden;
+  border-width: 0;
+  pointer-events: none;
+}
+
+.mainRegion {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  z-index: var(--z-base);
+  contain: layout style;
+}
+
+.topBarRegion {
+  position: relative;
+  height: var(--layout-header-height);
+  min-height: var(--layout-header-height);
+  width: 100%;
+  flex-shrink: 0;
+  z-index: var(--z-raised);
+}
+
+.topBarSlot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  /* The bar must own the full row; a plain flex child would shrink-wrap to
+     its content and leave dead space (and a stranded overflow menu) on the
+     right on narrow screens. */
+  align-items: stretch;
+}
+
+.topBarSlot > * {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.contentArea {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+.contentArea > * {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.canvasRegion {
+  overflow: hidden;
+  flex-shrink: 0;
+  z-index: var(--z-raised);
+  border-left: 1px solid var(--color-border-1);
+  display: flex;
+  position: relative;
+  min-width: 0;
+}
+
+.canvasInner {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+/* The panel's own width variables describe a standalone panel; inside the
+   resizable region the region owns the width. */
+.canvasInner > * {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+
+.canvasResizeHandle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  margin-left: -4px;
+  z-index: 2;
+  cursor: col-resize;
+  touch-action: none;
+  border-radius: var(--radius-full);
+  transition: background-color var(--dur-release) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .canvasResizeHandle:hover {
+    background: color-mix(in srgb, var(--color-text-1) 8%, transparent);
+  }
+}
+
+.canvasResizeHandle:focus-visible {
+  background: color-mix(in srgb, var(--color-text-1) 8%, transparent);
+  outline: 1.5px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+  
+  .sidebarRegion {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: var(--z-sidebar);
+    width: min(var(--layout-sidebar-width), 85vw);
+    box-shadow: var(--shadow-xl);
+    transition: none;
+    will-change: transform;
+  }
+
+  /* Let the Spring engine drive transform without CSS transition fighting. */
+  .sidebarRegion[data-hidden="true"] {
+    pointer-events: none;
+    box-shadow: none;
+  }
+
+  .canvasRegion {
+    position: fixed;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: var(--z-drawer);
+    width: min(100vw, 480px);
+  }
+}
+
+/* Desktop widths come from the layout tokens (globals.css). There is no
+   per-breakpoint width here: the collapsed rail is the store's state, and a
+   hard-coded width at tablet made the sidebar's Expand control do nothing. */

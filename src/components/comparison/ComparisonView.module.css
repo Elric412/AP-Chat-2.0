@@ -1,0 +1,466 @@
+.comparisonView {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--color-surface-0);
+}
+
+/* ── Header: prompt + view switch ── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-shrink: 0;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border-1);
+  background: var(--color-surface-1);
+}
+
+.promptBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.promptEyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrowDivider {
+  opacity: 0.5;
+}
+
+.progressText {
+  color: var(--color-secondary-text);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: var(--weight-medium);
+}
+
+.promptPreview {
+  font-size: var(--text-label);
+  line-height: 1.4;
+  color: var(--color-text-1);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.toolbarControls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+}
+
+.viewTab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-height: 28px;
+  padding: 0 var(--space-2-5);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-3);
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition-property: background-color, color, box-shadow, transform;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-mechanical);
+}
+
+.viewTab:hover:not(:disabled) {
+  color: var(--color-text-1);
+  background: var(--color-surface-3);
+}
+
+.viewTab:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.viewTab[data-active="true"] {
+  background: var(--color-surface-0);
+  color: var(--color-text-1);
+  box-shadow: var(--shadow-xs), 0 0 0 1px var(--overlay-2);
+}
+
+.viewTab:disabled {
+  opacity: var(--state-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.closeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-3);
+  cursor: pointer;
+  transition-property: background-color, border-color, color, transform;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-mechanical);
+}
+
+.closeBtn:hover {
+  background: var(--color-error-ghost);
+  border-color: color-mix(in srgb, var(--color-error) 25%, transparent);
+  color: var(--color-error-text);
+}
+
+.closeBtn:active {
+  transform: scale(0.94);
+}
+
+/* ── Side-by-side grid ── */
+.paneGrid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  overflow: hidden;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.paneGrid[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.paneGrid[data-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.paneGrid[data-count="4"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+/* ── Shared card chrome for diff & consensus ── */
+.scrollArea {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-4);
+  scrollbar-width: thin;
+}
+
+.diffCard,
+.consensusCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-1);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  color: var(--color-text-1);
+}
+
+.cardTitleIcon {
+  color: var(--color-ai-thinking);
+}
+
+.cardSubtitle {
+  margin-top: 2px;
+  max-width: 62ch;
+  font-size: var(--text-caption);
+  line-height: 1.45;
+  color: var(--color-text-3);
+  text-wrap: pretty;
+}
+
+/* ── Diff ── */
+.diffHeader {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+}
+
+.diffLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+
+.diffLabelRole {
+  font-size: var(--text-micro);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.diffDot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.diffContent {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-1);
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding: var(--space-1) 0;
+}
+
+.diffSegment[data-type="removed"] {
+  background: var(--color-error-ghost);
+  color: var(--color-error-text);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  border-radius: var(--radius-xs);
+  padding: 0 2px;
+}
+
+.diffSegment[data-type="added"] {
+  background: var(--color-success-ghost);
+  color: var(--color-success-text);
+  border-radius: var(--radius-xs);
+  padding: 0 2px;
+}
+
+/* ── Consensus ── */
+.consensusBody {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-1);
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+}
+
+.consensusSourceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1-5) var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border-1);
+}
+
+.consensusSourceLabel {
+  font-size: var(--text-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-3);
+}
+
+.consensusSource {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  font-size: var(--text-micro);
+  color: var(--color-text-3);
+  font-weight: var(--weight-medium);
+}
+
+.consensusSource[data-done="true"] {
+  color: var(--color-text-2);
+}
+
+.sourceDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+}
+
+/* ── Empty / waiting states ── */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-10) var(--space-4);
+  text-align: center;
+}
+
+.emptyTitle {
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-1);
+}
+
+.emptyText {
+  max-width: 44ch;
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  color: var(--color-text-3);
+  text-wrap: pretty;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .paneGrid[data-count="3"],
+  .paneGrid[data-count="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    overflow-y: auto;
+    align-content: start;
+  }
+
+  .paneGrid[data-count="3"] > *,
+  .paneGrid[data-count="4"] > * {
+    min-height: 280px;
+    max-height: 60vh;
+  }
+}
+
+@media (max-width: 768px) {
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .promptPreview {
+    -webkit-line-clamp: 1;
+  }
+
+  .toolbarControls {
+    width: 100%;
+  }
+
+  .segmented {
+    flex: 1;
+    display: flex;
+  }
+
+  .viewTab {
+    flex: 1;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 var(--space-1);
+  }
+
+  .viewTab span {
+    display: none;
+  }
+
+  .viewTab svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* The view labels are the only orientation on desktop; on mobile the
+     segmented control is icon-only, so keep the active label visible. */
+  .viewTab[data-active="true"] span {
+    display: inline;
+  }
+
+  .closeBtn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .paneGrid,
+  .paneGrid[data-count="2"],
+  .paneGrid[data-count="3"],
+  .paneGrid[data-count="4"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .paneGrid > * {
+    flex: 0 0 auto;
+    min-height: 44dvh;
+    max-height: 70dvh;
+  }
+
+  .scrollArea {
+    padding: var(--space-2);
+    padding-bottom: max(var(--space-2), env(safe-area-inset-bottom));
+  }
+
+  .diffCard,
+  .consensusCard {
+    padding: var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .cardHeader {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .cardHeader > :last-child {
+    align-self: flex-start;
+  }
+
+  .consensusBody {
+    padding: var(--space-3);
+  }
+}

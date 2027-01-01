@@ -1,0 +1,106 @@
+/* ═══════════════════════════════════════════════════════════════
+   StreamingSkeleton — Premium loading skeleton for streaming
+   ═══════════════════════════════════════════════════════════════ */
+
+.skeleton {
+  position: relative;
+  padding: var(--density-assistant-pt) var(--space-1) var(--density-assistant-pb) var(--space-1);
+  margin-bottom: var(--density-turn-gap);
+}
+
+/* Clean loading container */
+.skeleton::before {
+  display: none;
+}
+
+/* ── Header row with typing indicator ── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  margin-bottom: var(--space-3);
+}
+
+.orbWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: 0;
+  will-change: transform;
+}
+
+/* ── Typing indicator ── */
+.typingIndicator {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+.modelName {
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+  letter-spacing: -0.01em;
+}
+
+.typingLabel {
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+  font-weight: var(--weight-regular);
+}
+
+/* ── Content lines ── */
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+}
+
+.line {
+  height: 15px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-3);
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.line:nth-child(1) {
+  width: 88%;
+  animation-delay: 0.05s;
+}
+
+.line:nth-child(2) {
+  width: 72%;
+  animation-delay: 0.1s;
+}
+
+.line:nth-child(3) {
+  width: 36%;
+  animation-delay: 0.15s;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes accentPulse {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.45; }
+}
+
+@media (max-width: 768px) {
+  .skeleton {
+    padding: var(--density-assistant-pt) var(--space-1) var(--density-assistant-pb) var(--space-1);
+  }
+}
+
+/* Reduced motion: hold the shimmer/accent steady; the orb already renders
+   a static representative frame via its own reduced-motion path. */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::before,
+  .line {
+    animation: none;
+  }
+}

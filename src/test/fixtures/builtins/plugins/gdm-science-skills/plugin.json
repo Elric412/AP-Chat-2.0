@@ -1,0 +1,17 @@
+{
+  "name": "Google DeepMind Science Skills",
+  "version": "1.2.0",
+  "description": "Representative science skill pack fixture for AP-Chat built-in package discovery.",
+  "author": {
+    "name": "Google DeepMind",
+    "email": "science-skills@example.org",
+    "url": "https://deepmind.google"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/google-deepmind/science-skills",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/google-deepmind/science-skills"
+  },
+  "keywords": ["science", "genomics", "bioinformatics"]
+}

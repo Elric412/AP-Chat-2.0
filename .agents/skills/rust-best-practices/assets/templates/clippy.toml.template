@@ -1,0 +1,24 @@
+# clippy.toml — clippy configuration.
+# Most lint configuration lives in Cargo.toml [lints.clippy].
+# This file is for clippy parameters that aren't lint levels.
+
+# How long a function is allowed to be (default 100):
+too-many-lines-threshold = 80
+
+# How long a single line is allowed to be (default 100):
+# max-line-length = 100
+
+# Cyclomatic complexity threshold (default 25):
+cognitive-complexity-threshold = 15
+
+# How many enum variants before we warn:
+enum-variant-name-threshold = 4
+
+# Largest acceptable acronym (e.g., for naming conventions):
+# acronyms = ["HTTP", "JSON", "URL"]
+
+# MSRV — clippy uses this to avoid suggesting features above your MSRV.
+msrv = "1.75"
+
+# Disallowed names — protect against shadowing of common values.
+# disallowed-names = ["foo", "baz", "quux"]

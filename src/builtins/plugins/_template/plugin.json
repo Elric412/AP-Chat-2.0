@@ -1,0 +1,10 @@
+{
+  "name": "Template Package",
+  "version": "0.1.0",
+  "description": "Template for a first-party AP-Chat built-in package.",
+  "author": {
+    "name": "AP-Chat"
+  },
+  "license": "MIT",
+  "keywords": ["template"]
+}

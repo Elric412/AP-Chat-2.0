@@ -1,0 +1,41 @@
+/* ═══════════════════════════════════════════════════════════════
+   SkillUsageBadge — Shows applied skills on message bubbles
+   ═══════════════════════════════════════════════════════════════ */
+
+.wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 1px var(--space-2);
+  border: none;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-info) 8%, transparent);
+  color: var(--color-secondary-text);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition-property: background-color, border-color, color, box-shadow, transform, opacity;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-silk);
+  letter-spacing: 0.01em;
+}
+
+.badge:hover {
+  background: color-mix(in srgb, var(--color-info) 15%, transparent);
+  color: var(--color-text-1);
+}
+
+.badgeIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}

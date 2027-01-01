@@ -1,0 +1,252 @@
+{
+  "generatedAt": "2026-11-29T07:34:05.580Z",
+  "tasks": {
+    "count": 20,
+    "finished": 20,
+    "planConsistent": 20,
+    "toolErrors": 3,
+    "recovered": 3,
+    "unattributed": 0,
+    "totalTurns": 186,
+    "medianTurns": 9,
+    "perTask": [
+      {
+        "id": "report-csv",
+        "turns": 9,
+        "toolCalls": 8,
+        "toolErrors": 0,
+        "recovered": 0,
+        "unattributed": 0,
+        "finished": true,
+        "planConsistent": true,
+        "unattributedMessages": []
+      },
+      {
+        "id": "cleanup-dir",
+        "turns": 9,
+        "toolCalls": 8,
+        "toolErrors": 0,
+        "recovered": 0,
+        "unattributed": 0,
+        "finished": true,
+        "planConsistent": true,
+        "unattributedMessages": []
+      },
+      {
+        "id": "rename-output",
+        "turns": 9,
+        "toolCalls": 8,
+        "toolErrors": 0,
+        "recovered": 0,
+        "unattributed": 0,
+        "finished": true,
+        "planConsistent": true,
+        "unattributedMessages": []
+      },
+      {
+        "id": "extract-table",
+        "turns": 9,
+        "toolCalls": 8,
+        "toolErrors": 0,
+        "recovered": 0,
+        "unattributed": 0,
+        "finished": true,
+        "planConsistent": true,
+        "unattributedMessages": []
+      },
+      {
+        "id": "convert-json",
+        "turns": 9,
+        "toolCalls": 8,
+        "toolErrors": 0,
+        "recovered": 0,
+        "unattributed": 0,
+        "finished": true,
+        "planConsistent": true,
+        "unattributedMessages": []
+      },
+      {
+        "id": "run-tests",
+        "turns": 9,
+        "toolCalls": 8,
+        "toolErrors": 0,
+        "recovered": 0,
+        "unattributed": 0,
+        "finished": true,
+        "planConsistent": true,
+        "unattributedMessages": []
+      },
+      {
+        "id": "compute-mean",
+        "turns": 9,
+        "toolCalls": 8,
+        "toolErrors": 0,
+        "recovered": 0,
+        "unattributed": 0,
+        "finished": true,
+        "planConsistent": true,
+        "unattributedMessages": []
+      },
+      {
+        "id": "chain-commands",
+        "turns": 9,
+        "toolCalls": 8,
+        "toolErrors": 0,
+        "recovered": 0,
+        "unattributed": 0,
+        "finished": true,
+        "planConsistent": true,
+        "unattributedMessages": []
+      },
+      {
+        "id": "patch-file",
+        "turns": 9,
+        "toolCalls": 8,
+        "toolErrors": 0,
+        "recovered": 0,
+        "unattributed": 0,
+        "finished": true,
+        "planConsistent": true,
+        "unattributedMessages": []
+      },
+      {
+        "id": "batch-write",
+        "turns": 9,
+        "toolCalls": 8,
+        "toolErrors": 0,
+        "recovered": 0,
+        "unattributed": 0,
+        "finished": true,
+        "planConsistent": true,
+        "unattributedMessages": []
+      },
+      {
+        "id": "research-brief",
+        "turns": 9,
+        "toolCalls": 8,
+        "toolErrors": 0,
+        "recovered": 0,
+        "unattributed": 0,
+        "finished": true,
+        "planConsistent": true,
+        "unattributedMessages": []
+      },
+      {
+        "id": "compare-sources",
+        "turns": 9,
+        "toolCalls": 8,
+        "toolErrors": 0,
+        "recovered": 0,
+        "unattributed": 0,
+        "finished": true,
+        "planConsistent": true,
+        "unattributedMessages": []
+      },
+      {
+        "id": "cite-claims",
+        "turns": 9,
+        "toolCalls": 8,
+        "toolErrors": 0,
+        "recovered": 0,
+        "unattributed": 0,
+        "finished": true,
+        "planConsistent": true,
+        "unattributedMessages": []
+      },
+      {
+        "id": "answer-from-page",
+        "turns": 9,
+        "toolCalls": 8,
+        "toolErrors": 0,
+        "recovered": 0,
+        "unattributed": 0,
+        "finished": true,
+        "planConsistent": true,
+        "unattributedMessages": []
+      },
+      {
+        "id": "research-then-code",
+        "turns": 9,
+        "toolCalls": 8,
+        "toolErrors": 0,
+        "recovered": 0,
+        "unattributed": 0,
+        "finished": true,
+        "planConsistent": true,
+        "unattributedMessages": []
+      },
+      {
+        "id": "recover-missing-file",
+        "turns": 10,
+        "toolCalls": 9,
+        "toolErrors": 0,
+        "recovered": 0,
+        "unattributed": 0,
+        "finished": true,
+        "planConsistent": true,
+        "unattributedMessages": []
+      },
+      {
+        "id": "recover-tier-refusal",
+        "turns": 10,
+        "toolCalls": 9,
+        "toolErrors": 1,
+        "recovered": 1,
+        "unattributed": 0,
+        "finished": true,
+        "planConsistent": true,
+        "unattributedMessages": []
+      },
+      {
+        "id": "recover-bad-edit",
+        "turns": 10,
+        "toolCalls": 9,
+        "toolErrors": 1,
+        "recovered": 1,
+        "unattributed": 0,
+        "finished": true,
+        "planConsistent": true,
+        "unattributedMessages": []
+      },
+      {
+        "id": "two-failures-one-run",
+        "turns": 11,
+        "toolCalls": 10,
+        "toolErrors": 0,
+        "recovered": 0,
+        "unattributed": 0,
+        "finished": true,
+        "planConsistent": true,
+        "unattributedMessages": []
+      },
+      {
+        "id": "recover-shell-pipe",
+        "turns": 10,
+        "toolCalls": 9,
+        "toolErrors": 1,
+        "recovered": 1,
+        "unattributed": 0,
+        "finished": true,
+        "planConsistent": true,
+        "unattributedMessages": []
+      }
+    ]
+  },
+  "matrix": {
+    "tools": 31,
+    "modes": [
+      "empty",
+      "wrong-types",
+      "oversized",
+      "unexpected-field",
+      "hostile-path"
+    ],
+    "cases": 155,
+    "executed": 110,
+    "environment": 45,
+    "successes": 15,
+    "errors": 95,
+    "unactionable": 0,
+    "failures": []
+  }
+}

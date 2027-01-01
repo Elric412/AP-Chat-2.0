@@ -1,0 +1,85 @@
+# Example: Eval Sweep
+# Demonstrates: parameterized target (`params`), fan-out across discovered
+# eval cases (`iterate`), deterministic per-case verification
+# (`shell-command`), upstream artifact injection (`context_from`), and a
+# subjective rollup verifier (`prompt-verify`) that the maintainer should
+# replace with a deterministic gate as soon as one fits.
+#
+# Use as a starting point for any "run this check against every X"
+# maintenance job — eval cases, packs, schemas, brand mirrors, agents.
+
+version: 1
+name: eval-sweep
+description: >-
+  Inventory the eval cases under a target directory, run each one through
+  the executor, grade each individually, and compile a single sweep
+  report. Override `target_dir` and (optionally) `case_pattern` at run
+  time. Default `target_dir` is `evals/cases`.
+
+params:
+  target_dir: "evals/cases"
+  case_pattern: "^- (.+)$"
+
+steps:
+  - id: inventory
+    name: Inventory eval cases
+    prompt: >-
+      List every eval case under {{ target_dir }} that is eligible for
+      this sweep. Write each case identifier on its own line as a Markdown
+      list item ("- case-name"). Skip cases marked `disabled: true` in
+      their metadata. Save the list to inventory.md. If no cases qualify,
+      write "- " on the first line followed by a one-line explanation, so
+      downstream steps fail their verifier cleanly instead of silently
+      iterating zero times.
+    requires: []
+    produces:
+      - inventory.md
+    verify:
+      policy: shell-command
+      command: "test -s inventory.md && grep -qE '^- ' inventory.md"
+
+  - id: run-case
+    name: Run eval case
+    prompt: >-
+      Execute the eval case identified by the iteration variable. Capture
+      the input, the executor's output, and a structured pass/fail verdict
+      with one-sentence reasoning. Append the result to case-results.md as
+      a fenced section keyed by the case identifier. The verdict must be
+      one of: PASS, FAIL, ERROR.
+    requires:
+      - inventory
+    context_from:
+      - inventory
+    produces:
+      - case-results.md
+    iterate:
+      source: inventory.md
+      pattern: "^- (.+)$"
+    verify:
+      policy: shell-command
+      command: "test -f case-results.md && grep -qE '^(PASS|FAIL|ERROR)' case-results.md"
+
+  - id: report
+    name: Compile sweep report
+    prompt: >-
+      Read case-results.md and produce a single consolidated sweep report
+      at sweep-report.md. Group results by verdict (PASS / FAIL / ERROR),
+      lead with summary counts, and list the failing cases first with
+      their reasoning verbatim. End with a "Suggested fixes" section
+      grouping failures by likely root cause.
+    requires:
+      - run-case
+    context_from:
+      - run-case
+    produces:
+      - sweep-report.md
+    verify:
+      # NOTE: prompt-verify is interim. Replace with a shell-command
+      # verifier (e.g. parsing the summary counts) as soon as the report
+      # format stabilizes.
+      policy: prompt-verify
+      prompt: >-
+        Does sweep-report.md (a) lead with summary counts of PASS / FAIL /
+        ERROR, (b) list every failing case with reasoning, and (c) include
+        a "Suggested fixes" section grouped by root cause? Answer PASS or
+        FAIL with one sentence of reasoning.

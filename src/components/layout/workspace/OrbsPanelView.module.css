@@ -1,0 +1,287 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-6);
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2-5);
+  border-radius: var(--radius-lg);
+  background: var(--overlay-1);
+  border: 1px solid var(--overlay-2);
+}
+
+.toolbarRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-1);
+}
+
+.segBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  padding: 2px 8px;
+  border: none;
+  border-radius: calc(var(--radius-md) - 2px);
+  background: transparent;
+  color: var(--color-text-2);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition:
+    color var(--dur-release) var(--ease-out),
+    transform var(--dur-release) var(--ease-out);
+}
+
+.segBtn:active {
+  transform: scale(calc(1 - 0.04 * var(--m)));
+  transition-duration: var(--dur-press);
+}
+
+.segBtn[data-active="true"] {
+  color: var(--color-primary-contrast);
+}
+
+.segBg {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-primary);
+  z-index: 0;
+}
+
+.segLabel {
+  position: relative;
+  z-index: 1;
+}
+
+.speedControl {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
+}
+
+.speedLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--color-text-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.speedSlider {
+  flex: 1;
+  min-width: 60px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.iconActionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  color: var(--color-text-2);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    color var(--dur-release) var(--ease-out),
+    border-color var(--dur-release) var(--ease-out),
+    transform var(--dur-release) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .iconActionBtn:hover {
+    color: var(--color-text-1);
+    border-color: var(--color-border-2);
+  }
+}
+
+.iconActionBtn:active {
+  transform: scale(calc(1 - 0.05 * var(--m)));
+  transition-duration: var(--dur-press);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (max-width: 360px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.orbTile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-2-5) var(--space-2);
+  border: 1px solid var(--overlay-2);
+  border-radius: var(--radius-lg);
+  background: var(--overlay-1);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-release) var(--ease-out),
+    background-color var(--dur-release) var(--ease-out),
+    transform var(--dur-release) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .orbTile:hover {
+    background: var(--overlay-2);
+  }
+}
+
+.orbTile:active {
+  transform: scale(calc(1 - 0.025 * var(--m)));
+  transition-duration: var(--dur-press);
+}
+
+.orbTile[data-selected="true"] {
+  border-color: transparent;
+  background: var(--overlay-2);
+}
+
+.orbSelectedRing {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1.5px solid var(--color-primary);
+  pointer-events: none;
+}
+
+.orbStage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+}
+
+.orbStage[data-theme="light"] {
+  background: var(--color-surface-2);
+}
+
+.orbStage[data-theme="dark"] {
+  background: var(--color-surface-1);
+}
+
+.orbName {
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+
+.orbVerb {
+  font-size: var(--text-mini);
+  color: var(--color-text-3);
+}
+
+.inspector {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-1);
+}
+
+.inspectorBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inspectorHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.inspectorTitle {
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-1);
+}
+
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-2);
+  font-size: var(--text-mini);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-release) var(--ease-out),
+    color var(--dur-release) var(--ease-out),
+    transform var(--dur-release) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .copyBtn:hover {
+    background: var(--overlay-1);
+    color: var(--color-text-1);
+  }
+}
+
+.copyBtn:active {
+  transform: scale(calc(1 - 0.04 * var(--m)));
+  transition-duration: var(--dur-press);
+}
+
+.inspectorDesc {
+  margin: 0;
+  font-size: var(--text-caption);
+  color: var(--color-text-2);
+}
+
+.inspectorRole {
+  margin: 0;
+  font-size: var(--text-mini);
+  color: var(--color-text-3);
+}
+
+.codeBox {
+  margin: 2px 0 0;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-0);
+  color: var(--color-text-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-mini);
+  overflow-x: auto;
+}

@@ -1,0 +1,324 @@
+/* Inspector: a quiet header trigger and a right drawer that mirrors the
+   session-log drawer's material so the two panels read as one family. */
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-1);
+  background: var(--color-surface-1);
+  color: var(--color-text-2);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.trigger:hover {
+  background: var(--color-surface-2);
+  border-color: var(--color-border-2);
+  color: var(--color-text-1);
+}
+
+.trigger:active {
+  transform: scale(0.97);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.triggerText {
+  white-space: nowrap;
+}
+
+.percent {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-mini);
+  padding: 1px 5px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-3);
+  color: var(--color-text-2);
+}
+
+.percent[data-high] {
+  background: var(--color-warning-ghost);
+  color: var(--color-warning-text);
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-backdrop);
+  background: color-mix(in srgb, var(--color-surface-0) 62%, transparent);
+  backdrop-filter: blur(3px);
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-modal);
+  width: min(420px, 94vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-1);
+  border-left: 1px solid var(--color-border-1);
+  box-shadow: var(--glass-inner-glow), var(--shadow-drawer);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--color-border-1);
+}
+
+.headerMain {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  color: var(--color-text-2);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-label);
+  font-weight: 600;
+  color: var(--color-text-1);
+  text-wrap: balance;
+}
+
+.subtitle {
+  margin: 3px 0 0;
+  font-size: var(--text-micro);
+  color: var(--color-text-3);
+  text-wrap: pretty;
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-2);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.close:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text-1);
+}
+
+.close:active {
+  transform: scale(0.95);
+}
+
+.body {
+  flex: 1;
+  overflow: auto;
+  padding: 14px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  font-size: var(--text-mini);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-3);
+}
+
+.method {
+  font-size: var(--text-mini);
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  color: var(--color-text-2);
+}
+
+.facts {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+}
+
+.facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--text-micro);
+}
+
+.facts dt {
+  color: var(--color-text-3);
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--color-text-1);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: var(--text-micro);
+  color: var(--color-text-3);
+}
+
+.notes li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  text-wrap: pretty;
+}
+
+.meter {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-3);
+  overflow: hidden;
+}
+
+.meterFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-secondary);
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+.meterFill[data-high] {
+  background: var(--color-warning);
+}
+
+.contextLine {
+  margin: 0;
+  font-size: var(--text-micro);
+  color: var(--color-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.warning {
+  margin: 0;
+  font-size: var(--text-mini);
+  color: var(--color-warning-text);
+  text-wrap: pretty;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.timelineItem {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-0);
+  font-size: var(--text-micro);
+  color: var(--color-text-2);
+}
+
+.timelineKind {
+  flex: 0 0 84px;
+  font-size: var(--text-mini);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-3);
+}
+
+.timelineItem[data-kind='error'] .timelineKind {
+  color: var(--color-error-text);
+}
+
+.timelineSummary {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  margin: 0;
+  font-size: var(--text-micro);
+  color: var(--color-text-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meterFill {
+    transition: none;
+  }
+}
+
+.tabRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 10px 16px 0;
+}
+
+.tabBtn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-1);
+  background: transparent;
+  color: var(--color-text-3);
+  font-size: var(--text-micro);
+  cursor: pointer;
+}
+
+.tabBtn[data-active] {
+  background: var(--color-surface-3);
+  color: var(--color-text-1);
+  border-color: var(--color-border-2);
+}
